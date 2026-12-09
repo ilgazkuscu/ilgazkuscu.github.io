@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignalOS | Ilgaz Kuscu</title>
+  <meta name="description" content="SignalOS is a news-based political forecasting platform that turns news text into event probabilities.">
+  <meta name="author" content="Ilgaz Kuscu">
+  <meta property="og:title" content="SignalOS | Ilgaz Kuscu">
+  <meta property="og:description" content="SignalOS is a news-based political forecasting platform that turns news text into event probabilities.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/deck.css">
+</head>
+<body>
+  <header class="sd-top">
+    <a href="../index.html#section-home">Ilgaz Kuscu</a>
+    <a href="../index.html#section-portfolio">Back to portfolio</a>
+  </header>
+  <main class="sd-stage">
+    <div class="sd-deck" tabindex="0" aria-roledescription="slide deck" aria-label="SignalOS">
+      <section class="sd-slide sd-cover on" aria-label="Slide 1 of 5">
+        <div class="sd-cover-grid"><div>
+          <h1 class="sd-title">SignalOS scored a Brier of 0.068 against the market&#39;s 0.152</h1>
+          <p class="sd-text">SignalOS is a news-based political forecasting platform that turns news text into event probabilities.</p>
+          <p class="sd-text">Built by Ilgaz Kuscu, January 2026 to present. FastAPI, PostgreSQL, React.</p>
+          <p class="sd-text">The deck covers motivation, method, result and open questions.</p>
+        </div><div class="sd-figure"><picture><source srcset="../img/logos/signalos.webp" type="image/webp"><img class="cover-full" src="../img/logos/signalos.jpg" alt="SignalOS" loading="lazy" style="object-fit:contain;padding:0;background:#07130f;"></picture></div></div>
+        <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; SignalOS dashboard</span><span class="sd-track"><span>Motivation</span><span>Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">1 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 2 of 5">
+        <h2 class="sd-title">Outlets that echo one source are not independent evidence</h2>
+        <ul class="sd-bullets"><li>Restricted media often repeat one state-aligned signal</li><li>Counting each copy inflates confidence in one view</li><li>So reports are weighted by how dependent their sources are</li></ul>
+        
+        
+        
+        <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; SignalOS dashboard</span><span class="sd-track"><span class="on">Motivation</span><span>Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">2 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 3 of 5">
+        <h2 class="sd-title">We turn changes in each paper&#39;s language into a probability</h2>
+        <ul class="sd-bullets"><li>LLM-assisted coding turns news text into structured measures</li><li>Each outlet&#39;s language change is standardized, then aggregated</li><li>A hazard-rate model converts the signal into event probabilities</li></ul>
+        
+        
+        
+        <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; SignalOS dashboard</span><span class="sd-track"><span>Motivation</span><span class="on">Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">3 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 4 of 5">
+        <h2 class="sd-title">On U.S.-Iran markets SignalOS beat Polymarket prices</h2>
+        <ul class="sd-bullets"><li>Probability gaps with the market reached 40 percentage points</li><li>One contract: model 12%, market 52%; prices later fell to 12%</li></ul>
+        <div class="sd-tex" data-tex="\mathrm{BS} = \frac{1}{N}\sum_{i=1}^{N}(p_i - o_i)^2,\quad 0.068 \text{ vs } 0.152">\mathrm{BS} = \frac{1}{N}\sum_{i=1}^{N}(p_i - o_i)^2,\quad 0.068 \text{ vs } 0.152</div>
+        <p class="sd-look">Brier score: mean squared error of forecast $p_i$ against outcome $o_i \in \{0,1\}$; lower is better.</p>
+        
+        <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; SignalOS dashboard</span><span class="sd-track"><span>Motivation</span><span>Method</span><span class="on">Result</span><span>Open questions</span></span><span class="sd-page">4 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 5 of 5">
+        <h2 class="sd-title">One escalation is one test, so generalization is open</h2>
+        <ul class="sd-bullets"><li>Testing the same model on new geopolitical events</li><li>Brier-score leaderboard to compare methods over time</li></ul>
+        
+        
+        <p class="sd-link">Dashboard: <a href="https://projectzero-dashboard.vercel.app/showcase">projectzero-dashboard.vercel.app/showcase</a></p><p class="sd-link">Code: <a href="https://github.com/ilgazkuscu">github.com/ilgazkuscu</a></p>
+        <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; SignalOS dashboard</span><span class="sd-track"><span>Motivation</span><span>Method</span><span>Result</span><span class="on">Open questions</span></span><span class="sd-page">5 / 5</span></footer></section>
+    </div>
+    <nav class="sd-nav" aria-label="Slides"><a href="#" data-prev>Previous slide</a><a href="#" data-next>Next slide</a></nav>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="../js/deck.js"></script>
+</body>
+</html>

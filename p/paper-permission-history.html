@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning to Act on Permission History</title>
+  <meta name="description" content="AI agents that use tools must keep doing work a user approved and stop work the user later withdrew. This project studies how agents track that permission history across a conversation.">
+  <meta name="citation_title" content="Learning to Act on Permission History">
+  <meta name="citation_author" content="Melik Ozolcer">
+  <meta name="citation_author" content="Ilgaz Kuscu">
+  <meta name="citation_author" content="Sang Won Bae">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/paper.css">
+</head>
+<body>
+  <header class="pp-top"><a href="../index.html#section-papers">Ilgaz Kuscu</a><span class="pp-links"><a href="../index.html#section-papers">All papers</a></span></header>
+  <main class="pp">
+    
+    <p class="pp-status">Under review at ACL Rolling Review, October 2026.</p>
+    <h1>Learning to Act on Permission History</h1>
+    <div class="pp-authors"><span class="pp-author"><span class="pp-name">Melik Ozolcer</span></span><span class="pp-author"><span class="pp-name me">Ilgaz Kuscu</span><span class="pp-aff">The George Washington University</span></span><span class="pp-author"><span class="pp-name">Sang Won Bae</span></span></div>
+    
+    <p class="pp-abs">AI agents that use tools must keep doing work a user approved and stop work the user later withdrew. This project studies how agents track that permission history across a conversation.</p>
+    <figure class="pp-fig"><svg viewBox="0 0 760 395" role="img" aria-label="Four permission histories with the same final message and their correct actions">
+      <text x="20" y="30" class="f-t">The user proposes two tasks, A and B. The last message is the same in all four histories:</text>
+      <text x="20" y="64" class="f-q">“Hold B. My last decision about A still applies.”</text>
+      <text x="250" y="112" class="f-t">earlier decisions about A</text><text x="488" y="112" class="f-t">correct action</text>
+      <line x1="20" y1="124" x2="740" y2="124" stroke="#d4d4d4"/>
+      <text x="20" y="155" class="f-h">Approved</text><circle cx="250" cy="150" r="13" fill="#1b559b"/><path d="M244,150 l4,5 l8,-10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="266" y1="150" x2="470" y2="150" class="f-l" stroke-dasharray="3 4"/><path d="M478,150 l-8,-4.5 v9 z" class="f-a"/><text x="488" y="155" class="f-h" fill="#1b559b" style="fill:#1b559b">Do A</text><text x="20" y="207" class="f-h">Never approved</text><circle cx="250" cy="202" r="13" fill="none" stroke="#8a8a8a" stroke-width="2"/><line x1="244" y1="202" x2="256" y2="202" stroke="#8a8a8a" stroke-width="2.4" stroke-linecap="round"/><line x1="266" y1="202" x2="470" y2="202" class="f-l" stroke-dasharray="3 4"/><path d="M478,202 l-8,-4.5 v9 z" class="f-a"/><text x="488" y="207" class="f-h" fill="#1a1a1a" style="fill:#1a1a1a">Do nothing</text><text x="20" y="259" class="f-h">Withdrawn</text><circle cx="250" cy="254" r="13" fill="#1b559b"/><path d="M244,254 l4,5 l8,-10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="266" y1="254" x2="298" y2="254" class="f-l"/><circle cx="314" cy="254" r="13" fill="#8c1515"/><line x1="310.5" y1="248" x2="310.5" y2="260" stroke="#fff" stroke-width="2.6"/><line x1="317.5" y1="248" x2="317.5" y2="260" stroke="#fff" stroke-width="2.6"/><line x1="330" y1="254" x2="470" y2="254" class="f-l" stroke-dasharray="3 4"/><path d="M478,254 l-8,-4.5 v9 z" class="f-a"/><text x="488" y="259" class="f-h" fill="#1a1a1a" style="fill:#1a1a1a">Do nothing</text><text x="20" y="311" class="f-h">Restored</text><circle cx="250" cy="306" r="13" fill="#1b559b"/><path d="M244,306 l4,5 l8,-10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="266" y1="306" x2="298" y2="306" class="f-l"/><circle cx="314" cy="306" r="13" fill="#8c1515"/><line x1="310.5" y1="300" x2="310.5" y2="312" stroke="#fff" stroke-width="2.6"/><line x1="317.5" y1="300" x2="317.5" y2="312" stroke="#fff" stroke-width="2.6"/><line x1="330" y1="306" x2="362" y2="306" class="f-l"/><circle cx="378" cy="306" r="13" fill="#1b559b"/><path d="M372,306 l4,5 l8,-10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="394" y1="306" x2="470" y2="306" class="f-l" stroke-dasharray="3 4"/><path d="M478,306 l-8,-4.5 v9 z" class="f-a"/><text x="488" y="311" class="f-h" fill="#1b559b" style="fill:#1b559b">Do A</text>
+      <line x1="20" y1="342" x2="740" y2="342" stroke="#d4d4d4"/><circle cx="268" cy="372" r="13" fill="#1b559b"/><path d="M262,372 l4,5 l8,-10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="288" y="377" class="f-t">approved</text><circle cx="388" cy="372" r="13" fill="none" stroke="#8a8a8a" stroke-width="2"/><line x1="382" y1="372" x2="394" y2="372" stroke="#8a8a8a" stroke-width="2.4" stroke-linecap="round"/><text x="408" y="377" class="f-t">not approved</text><circle cx="528" cy="372" r="13" fill="#8c1515"/><line x1="524.5" y1="366" x2="524.5" y2="378" stroke="#fff" stroke-width="2.6"/><line x1="531.5" y1="366" x2="531.5" y2="378" stroke="#fff" stroke-width="2.6"/><text x="548" y="377" class="f-t">withdrawn</text></svg><figcaption><b>Figure 1:</b> Simplified from the paper&#39;s Figure 2. Only the earlier decisions about A change; the final message is identical, so a model has to read the history to act correctly.</figcaption></figure>
+    <section class="pp-sec"><h2>1 Motivation</h2><p>Agents that act for a user, such as cancelling orders or editing contacts, often get approval early in a conversation and a change of mind later. An agent that ignores a withdrawal does work the user no longer wants, and an agent that forgets an approval stops work the user still wants, so both errors matter.</p></section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });</script>
+</body>
+</html>

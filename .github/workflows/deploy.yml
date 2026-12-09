@@ -21,22 +21,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
+      - name: Assemble static site
+        run: |
+          mkdir -p _site
+          cp -r index.html .nojekyll css js img p fonts vendor signalos _site/
+          if [ -d files ]; then cp -r files _site/; fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: _site
 
   deploy:
     environment:

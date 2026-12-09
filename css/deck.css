@@ -1,0 +1,56 @@
+/* Project decks in the Stanford house style: white, Cardinal headings, unboxed, one claim per slide. */
+:root{--cardinal:#8c1515;--ink:#212427;--rule:#d4d4d4;--muted:#696969;--light:#f4f4f2}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:Helvetica,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--cardinal)}
+.sd-top{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font-size:15px}
+.sd-top a{text-decoration:none;color:var(--ink)}
+.sd-top a:first-child{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;color:var(--cardinal)}
+.sd-top a:hover{text-decoration:underline}
+.sd-stage{display:flex;flex-direction:column;align-items:center;padding:0 24px 24px}
+.sd-deck{position:relative;width:min(100%,calc((100vh - 130px) * 16 / 9));aspect-ratio:16/9;container-type:inline-size;outline:none}
+.sd-slide{position:absolute;inset:0;display:none;padding:2.6cqw 3.75cqw 0}
+.sd-slide.on{display:block}
+.sd-title{margin:0;padding-bottom:.9cqw;border-bottom:1px solid var(--rule);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;font-size:2.92cqw;line-height:1.2;color:var(--cardinal);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-bullets{list-style:square;margin:2cqw 0 0;padding-left:2.2cqw;font-size:1.88cqw;line-height:1.45}
+.sd-bullets li{margin-bottom:.9cqw}
+.sd-bullets li::marker{color:var(--cardinal)}
+.sd-tex{margin:2.6cqw 0 .6cqw;font-size:2.2cqw;text-align:center}
+.sd-look{margin:.8cqw 0 0;font-size:1.67cqw;line-height:1.4;color:var(--ink);text-align:center}
+.sd-link{margin:2.4cqw 0 0;font-size:1.67cqw}
+.sd-cover-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:3.5cqw;align-items:center;height:calc(100% - 7cqw)}
+.sd-cover .sd-title{white-space:normal;font-size:3.6cqw;border-bottom:1px solid var(--rule)}
+.sd-text{margin:1.6cqw 0 0;font-size:1.67cqw;line-height:1.5}
+.sd-figure img,.sd-figure svg{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+.sd-figure .cover-full{aspect-ratio:1/1}
+.sd-foot{position:absolute;left:3.75cqw;right:3.75cqw;bottom:2cqw;display:flex;gap:2cqw;align-items:baseline;font-size:1.15cqw;color:var(--muted)}
+.sd-cite{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-track{display:flex;gap:1.4cqw}
+.sd-track .on{color:var(--cardinal);font-weight:700}
+.sd-page{min-width:4cqw;text-align:right}
+.sd-nav{display:flex;gap:28px;align-items:center;margin-top:10px;font-size:15px}
+.sd-nav a{text-decoration:none}
+.sd-nav a:hover{text-decoration:underline}
+.sd-nav a[aria-disabled=true]{color:var(--rule);pointer-events:none}
+.sd-nav span{color:var(--muted);min-width:56px;text-align:center}
+/* drawing palette for the project art on white */
+:root{--t-bg:#f4f4f2;--t-ink:#212427;--t-mid:#b5b5b5;--t-acc:#8c1515}
+.t-bg{fill:var(--t-bg)}.t-ink{fill:var(--t-ink)}.t-mid{fill:var(--t-mid)}.t-acc{fill:var(--t-acc)}
+.t-ink-s{stroke:var(--t-ink);fill:none}.t-mid-s{stroke:var(--t-mid);stroke-width:2;fill:none}.t-acc-s{stroke:var(--t-acc);stroke-width:3;fill:none}
+.t-txt{fill:var(--ink);font:800 28px sans-serif}
+/* Narrow screens: slides stack and scroll, type at fixed sizes */
+@media (max-width:760px){
+  .sd-deck{width:100%;aspect-ratio:auto;container-type:normal}
+  .sd-slide{position:static;display:block;padding:28px 0 18px;border-bottom:1px solid var(--rule)}
+  .sd-title{font-size:21px;white-space:normal;padding-bottom:8px}
+  .sd-cover .sd-title{font-size:26px}
+  .sd-bullets{font-size:16px;padding-left:20px;margin-top:14px}
+  .sd-bullets li{margin-bottom:8px}
+  .sd-tex{font-size:17px;margin:14px 0 4px;overflow-x:auto}
+  .sd-look,.sd-link,.sd-text{font-size:15px;margin-top:10px}
+  .sd-cover-grid{grid-template-columns:1fr;height:auto;gap:18px}
+  .sd-figure{max-width:260px}
+  .sd-foot{position:static;margin-top:14px;font-size:12px;flex-wrap:wrap;gap:8px 14px}
+  .sd-cite{white-space:normal;flex-basis:100%}
+  .sd-nav{display:none}
+}

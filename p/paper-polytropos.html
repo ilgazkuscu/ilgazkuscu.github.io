@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polytropos: State-Aware Matrix Programming of Photonic Accelerators</title>
+  <meta name="description" content="Photonic accelerators compute matrix operations with light, which changes the cost model of programming them: every reconfiguration of the hardware costs latency and energy. We examine reconfiguration from first principles and propose a state-aware method that skips operations that leave the hardwar">
+  <meta name="citation_title" content="Polytropos: State-Aware Matrix Programming of Photonic Accelerators">
+  <meta name="citation_author" content="A. Suvizi">
+  <meta name="citation_author" content="Ilgaz Kuscu">
+  <meta name="citation_author" content="Guru Venkataramani">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/paper.css">
+</head>
+<body>
+  <header class="pp-top"><a href="../index.html#section-papers">Ilgaz Kuscu</a><span class="pp-links"><a href="pact.html">Slides</a><a href="../index.html#section-papers">All papers</a></span></header>
+  <main class="pp">
+    
+    <p class="pp-status">In preparation for IEEE Computer Architecture Letters (CAL).</p>
+    <h1>Polytropos: State-Aware Matrix Programming of Photonic Accelerators</h1>
+    <div class="pp-authors"><span class="pp-author"><span class="pp-name">A. Suvizi</span></span><span class="pp-author"><span class="pp-name me">Ilgaz Kuscu</span><span class="pp-aff">The George Washington University</span></span><span class="pp-author"><span class="pp-name">Guru Venkataramani</span><span class="pp-aff">The George Washington University</span></span></div>
+    <h6 class="pp-abs-h">Summary</h6>
+    <p class="pp-abs">Photonic accelerators compute matrix operations with light, which changes the cost model of programming them: every reconfiguration of the hardware costs latency and energy. We examine reconfiguration from first principles and propose a state-aware method that skips operations that leave the hardware state unchanged. On target workloads the method reduces latency and energy by about 80%. Replicating published results before comparison revealed discrepancies of up to 3x.</p>
+    <figure class="pp-fig"><svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" class="t-bg"/>
+      <line x1="40" y1="150" x2="170" y2="150" class="t-mid-s" stroke-width="8"/>
+      <polygon points="200,80 260,210 140,210" class="t-ink"/>
+      <line x1="232" y1="160" x2="370" y2="90" class="t-mid-s" stroke-width="6"/><line x1="232" y1="164" x2="370" y2="130" class="t-acc-s" stroke-width="6"/><line x1="232" y1="168" x2="370" y2="170" class="t-mid-s" stroke-width="6"/><line x1="232" y1="172" x2="370" y2="210" class="t-mid-s" stroke-width="6"/></svg><figcaption><b>Figure 1:</b> Schematic of an optical computing element: one input beam split into several outputs.</figcaption></figure>
+    <section class="pp-sec"><h2>1 Key result</h2><p>About 80% lower latency and energy on target workloads, because redundant reconfiguration operations are skipped. The result is preliminary and limited to the target workloads.</p></section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trade Disruption Early Warning | Ilgaz Kuscu</title>
+  <meta name="description" content="This project extracts port-disruption events from news and matches them to IMF PortWatch records.">
+  <meta name="author" content="Ilgaz Kuscu">
+  <meta property="og:title" content="Trade Disruption Early Warning | Ilgaz Kuscu">
+  <meta property="og:description" content="This project extracts port-disruption events from news and matches them to IMF PortWatch records.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/deck.css">
+</head>
+<body>
+  <header class="sd-top">
+    <a href="../index.html#section-home">Ilgaz Kuscu</a>
+    <a href="../index.html#section-portfolio">Back to portfolio</a>
+  </header>
+  <main class="sd-stage">
+    <div class="sd-deck" tabindex="0" aria-roledescription="slide deck" aria-label="Trade Disruption Early Warning">
+      <section class="sd-slide sd-cover on" aria-label="Slide 1 of 5">
+        <div class="sd-cover-grid"><div>
+          <h1 class="sd-title">News flags port disruptions with 95% precision</h1>
+          <p class="sd-text">This project extracts port-disruption events from news and matches them to IMF PortWatch records.</p>
+          <p class="sd-text">Independent project by Ilgaz Kuscu, September 2026 to present. Built on public IMF PortWatch data.</p>
+          <p class="sd-text">The deck covers motivation, method, result and open questions.</p>
+        </div><div class="sd-figure"><picture><source srcset="../img/logos/portwatch.webp" type="image/webp"><img class="cover-full" src="../img/logos/portwatch.png" alt="Trade Disruption Early Warning" loading="lazy" style="object-fit:contain;padding:8%;background:#0e1a2e;"></picture></div></div>
+        <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; built on public IMF PortWatch data</span><span class="sd-track"><span>Motivation</span><span>Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">1 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 2 of 5">
+        <h2 class="sd-title">Import-dependent economies see trade shocks late</h2>
+        <ul class="sd-bullets"><li>Satellite vessel data shows a disruption after it starts</li><li>News often reports it earlier, so news can warn first</li></ul>
+        
+        
+        
+        <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; built on public IMF PortWatch data</span><span class="sd-track"><span class="on">Motivation</span><span>Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">2 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 3 of 5">
+        <h2 class="sd-title">An LLM pipeline extracts disruptions and matches records</h2>
+        <ul class="sd-bullets"><li>Events extracted from news text with an LLM</li><li>Each event matched to a PortWatch disruption record</li></ul>
+        
+        
+        
+        <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; built on public IMF PortWatch data</span><span class="sd-track"><span>Motivation</span><span class="on">Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">3 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 4 of 5">
+        <h2 class="sd-title">95% of matched events agree with PortWatch records</h2>
+        <ul class="sd-bullets"><li>Some disruptions surface before satellite vessel data shows them</li></ul>
+        <div class="sd-tex" data-tex="\text{precision} = \frac{TP}{TP + FP} = 0.95">\text{precision} = \frac{TP}{TP + FP} = 0.95</div>
+        <p class="sd-look">$TP$: matched events PortWatch confirms; $FP$: matched events it does not confirm.</p>
+        
+        <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; built on public IMF PortWatch data</span><span class="sd-track"><span>Motivation</span><span>Method</span><span class="on">Result</span><span>Open questions</span></span><span class="sd-page">4 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 5 of 5">
+        <h2 class="sd-title">Recall against all PortWatch events is not yet measured</h2>
+        <ul class="sd-bullets"><li>Precision alone does not show missed disruptions</li><li>Recall is the next number to report</li></ul>
+        
+        
+        <p class="sd-link">Code: <a href="https://github.com/ilgazkuscu">github.com/ilgazkuscu</a></p>
+        <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; built on public IMF PortWatch data</span><span class="sd-track"><span>Motivation</span><span>Method</span><span>Result</span><span class="on">Open questions</span></span><span class="sd-page">5 / 5</span></footer></section>
+    </div>
+    <nav class="sd-nav" aria-label="Slides"><a href="#" data-prev>Previous slide</a><a href="#" data-next>Next slide</a></nav>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="../js/deck.js"></script>
+</body>
+</html>

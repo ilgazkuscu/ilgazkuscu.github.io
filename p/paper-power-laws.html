@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event-Size Power Laws and Phase Shifts in Israel-Palestine Conflict</title>
+  <meta name="description" content="Casualties per event in many wars follow a power law, and Neil F. Johnson&#39;s fusion-fission model explains why. We ask how the exponent of that law changes during the Israel-Palestine conflict and whether it moves with the space left open to civilians in Gaza. We use 9,453 UCDP GED v26.1 events from ">
+  <meta name="citation_title" content="Event-Size Power Laws and Phase Shifts in Israel-Palestine Conflict">
+  <meta name="citation_author" content="Ilgaz Kuscu">
+  <meta name="citation_author" content="Neil F. Johnson">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/paper.css">
+</head>
+<body>
+  <header class="pp-top"><a href="../index.html#section-papers">Ilgaz Kuscu</a><span class="pp-links"><a href="conflict-power-laws.html">Slides</a><a href="../index.html#section-papers">All papers</a></span></header>
+  <main class="pp">
+    <p class="pp-credit"><img src="../img/papers/ucdp-uu.png" alt="Uppsala University">Data: UCDP Georeferenced Event Dataset v26.1, Uppsala Conflict Data Program, CC BY 4.0</p>
+    <p class="pp-status">In preparation, working paper with Prof. Neil F. Johnson, The George Washington University.</p>
+    <h1>Event-Size Power Laws and Phase Shifts in Israel-Palestine Conflict</h1>
+    <div class="pp-authors"><span class="pp-author"><span class="pp-name me">Ilgaz Kuscu</span><span class="pp-aff">The George Washington University</span></span><span class="pp-author"><span class="pp-name">Neil F. Johnson</span><span class="pp-aff">The George Washington University</span></span></div>
+    <h6 class="pp-abs-h">Abstract</h6>
+    <p class="pp-abs">Casualties per event in many wars follow a power law, and Neil F. Johnson&#39;s fusion-fission model explains why. We ask how the exponent of that law changes during the Israel-Palestine conflict and whether it moves with the space left open to civilians in Gaza. We use 9,453 UCDP GED v26.1 events from 2001 to 2025, 7,510 of them after 7 October 2023, and 18 dated Gaza restriction maps. We estimate the exponent by discrete Hurwitz-zeta maximum likelihood with Clauset-Shalizi-Newman threshold selection, in trailing 91-day windows that use only past events. On a shared threshold the exponent rises from 2.31 in the early period to 2.77 in the late period, so the tail steepened. Open area correlates with the exponent during active combat, a correlation and not a causal estimate.</p>
+    <figure class="pp-fig"><img class="pp-photo" src="../img/papers/pl-map.png" alt="Map of Gaza evacuation-order blocks shaded by number of orders" loading="lazy"><figcaption><b>Figure 1:</b> Gaza evacuation-order blocks shaded by the number of dated orders that covered each block, 8,524 block orders on 155 maps from October 2023 to December 2025; darker means more orders. Blue lines are the Netzarim and Philadelphi corridors.</figcaption></figure>
+    <figure class="pp-fig"><img class="pp-photo" src="../img/papers/pl-ccdf.svg" alt="Log-log event-size distributions for the early and late periods with power-law fits" loading="lazy"><figcaption><b>Figure 2:</b> Share of events with at least $s$ fatalities in the early period (October 2023 to June 2024, 2,633 events) and the late period (July 2024 to December 2025, 4,877 events), with discrete power-law fits above each period&#39;s own threshold.</figcaption></figure>
+    <figure class="pp-fig"><img class="pp-photo" src="../img/papers/pl-alpha-time.svg" alt="Gaza exponent alpha over time with confidence bands" loading="lazy"><figcaption><b>Figure 3:</b> Gaza exponent $\alpha(t)$ over trailing 91-day windows ($s_{\min} = 5$) with 95% bands; each date uses only past events. The dotted line is the fusion-fission benchmark $\alpha = 2.5$.</figcaption></figure>
+    <section class="pp-sec"><h2>1 Key result</h2><p>On a shared threshold ($s_{\min} = 8$) the exponent rises from 2.31 in the early period to 2.77 in the late period (likelihood-ratio $p &lt; 0.01$), so the tail steepened and large events took a smaller share of the violence. The rolling Gaza exponent shows the same rise in Figure 3. With each period&#39;s own threshold the values are 2.95 and 2.77, but that compares different parts of the tail, so it is not evidence of a flatter tail. The late tail fits a truncated power law better than a pure one.</p></section><section class="pp-sec"><h2>2 Second result</h2><p>Open area in the restriction maps correlates with $\alpha$ at $r = -0.62$ across 94 active-combat weeks ($p = 0.02$ with an effective sample of 13). This is a correlation, not a causal estimate.</p></section><section class="pp-sec"><h2>3 Checks against our own results</h2><p>With truce and ceasefire weeks included, the open-area correlation falls to $r = -0.23$ ($p = 0.33$), so it holds only during active combat. UNOSAT satellite counts of damaged structures correlate with the exponent at $r = 0.81$ in levels across 14 passes but $r = 0.19$ in first differences, so the level correlation mostly reflects a shared trend. Regime persistence depends on cadence: on weekly bins the sign of $\Delta\alpha$ repeats in 36.96% of steps, on overlapping daily windows in 56.70%, and part of the second figure comes from the overlap itself.</p></section><section class="pp-sec"><h2>4 Validation</h2><p>The browser estimator reproduces the SciPy reference exponents to within $1.2 \cdot 10^{-7}$ (early) and $4 \cdot 10^{-8}$ (late). Truncation tests use a boundary-corrected likelihood ratio with a $\tfrac{1}{2}\chi^2_1$ null. An automated verification suite passes 42 of 42 checks. The interactive explorer stays private until the paper is out.</p></section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });</script>
+</body>
+</html>

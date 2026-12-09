@@ -1,0 +1,438 @@
+// Builds index.html and p/<id>.html from content.js on the Colorlib Rezume 3.0.3 markup.
+// Edit content.js, then run: node build.js
+"use strict";
+const fs = require("fs");
+global.window = {};
+require("./content.js");
+require("./thumbs.js");
+const S = window.SITE, T = window.THUMBS;
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+const byId = Object.fromEntries(S.projects.map((p) => [p.id, p]));
+const paperIds = new Set(S.publications.map((p) => p.project).filter(Boolean));
+const portfolio = S.projects.filter((p) => !paperIds.has(p.id));
+const art = (id, h = 300) => (T[id] ? T[id](h) : T["imf-geopulse"](h));
+const logoImg = (p, base) => `<picture><source srcset="${base || ""}${esc(p.logo.replace(/\.(png|jpg)$/, ".webp"))}" type="image/webp"><img class="cover-full" src="${base || ""}${esc(p.logo)}" alt="${esc(p.badge || p.title)}" loading="lazy" style="${p.logoFit ? `object-fit:${p.logoFit};padding:${p.logoPad ?? "8%"};` : ""}${p.logoBg ? `background:${p.logoBg};` : ""}${p.logoPos ? `object-position:${p.logoPos};` : ""}"></picture>`;
+const cover = (id, h, base) => { const p = byId[id] || {}; return p.logo ? logoImg(p, base) : art(id, h) + (p.badge ? `<span class="cover-badge">${esc(p.badge)}</span>` : ""); };
+const delay = (i) => (i % 3 ? ` data-aos-delay="${(i % 3) * 100}"` : "");
+
+const toggle = `<button id="darkModeToggle" type="button" class="btn btn-link p-2 ms-2 dark-mode-toggle" aria-label="Dark mode" aria-pressed="false">
+        <svg class="toggle-icon toggle-icon--sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="toggle-icon toggle-icon--moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>`;
+
+function head(title, desc, base) {
+  return `<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Rezume 3.0.3">
+  <title>${esc(title)}</title>
+  <meta name="claude:search" content="A personal research portfolio on the Rezume one-page template: full-height black and white portrait hero, tech stack, filterable project grid with cover art, paper cards, resume, about and contact. Each project has its own page with results. Resembles an academic homepage or online CV with light and dark themes.">
+  <meta name="description" content="${esc(desc)}">
+  <meta name="author" content="Ilgaz Kuscu">
+  <link rel="canonical" href="https://ilgazkuscu.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23222'/%3E%3Ctext x='16' y='21' font-size='13' font-weight='800' text-anchor='middle' fill='%23bac964' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(desc)}">
+  <meta property="og:url" content="https://ilgazkuscu.github.io/">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/img/ilgaz-hero.jpg">
+  <meta property="profile:first_name" content="Ilgaz">
+  <meta property="profile:last_name" content="Kuscu">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function () {
+      var root = document.documentElement, theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+      if (theme === 'dark' || theme === 'light') root.setAttribute('data-bs-theme', theme);
+      root.classList.add('kit-reveal-on');
+    })();
+  </script>
+  <link rel="stylesheet" href="${base}vendor/bootstrap/5.3.8/css/bootstrap.min.css?v=3.0.3">
+  <link rel="stylesheet" href="${base}css/style.min.css?v=3.0.3">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+  <link rel="stylesheet" href="${base}css/custom.css">
+</head>`;
+}
+
+function navbar(base) {
+  const link = (h, t) => `<li class="nav-item"><a class="nav-link" href="${base ? base + "index.html" : ""}#${h}">${t}</a></li>`;
+  return `<a href="#main-content" class="skip-link visually-hidden-focusable">Skip to main content</a>
+  <nav class="navbar navbar-expand-lg site-navbar navbar-light bg-light" id="pb-navbar" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand brand" href="${base}index.html#section-home">Ilgaz <span>Kuscu</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample09" aria-controls="navbarsExample09" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-md-center" id="navbarsExample09">
+        <ul class="navbar-nav">
+          ${link("section-home", "Home")}${link("section-portfolio", "Portfolio")}${link("section-papers", "Papers")}${link("section-resume", "Resume")}${link("section-about", "About")}${link("section-contact", "Contact")}
+        </ul>
+      </div>
+      ${toggle}
+    </div>
+  </nav>`;
+}
+
+function footer(base) {
+  return `<footer class="site-footer">
+    <div class="container">
+      <div class="row mb-5">
+        <p class="col-12 text-center">
+          Copyright &copy; <span class="js-year">${new Date().getFullYear()}</span> All rights reserved | This template is made with <i class="icon-heart text-danger" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank" class="text-primary">Colorlib</a>
+        </p>
+      </div>
+      <div class="row mb-5">
+        <div class="col-md-12 text-center">
+          <p>
+            <a href="${esc(S.person.links.linkedin)}" class="social-item" aria-label="LinkedIn"><span class="icon-linkedin2" aria-hidden="true"></span></a>
+            <a href="${esc(S.person.links.github)}" class="social-item" aria-label="GitHub" style="display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+            <a href="mailto:${esc(S.person.email)}" class="social-item social-svg" style="display:inline-flex;align-items:center;justify-content:center" aria-label="Email"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg></a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="${base}vendor/bootstrap/5.3.8/js/bootstrap.bundle.min.js?v=3.0.3"></script>
+  <script src="${base}js/main.min.js?v=3.0.3"></script>
+  <script src="${base}js/site.js"></script>`;
+}
+
+const sectionHeading = (light, bold, mb = "mb-5") => `<div class="row ${mb}"><div class="col-md-12"><div class="section-heading text-center"><h2>${light} <strong>${bold}</strong></h2></div></div></div>`;
+
+// ---------- index.html ----------
+function home() {
+  const p = S.person;
+  const hero = `<section class="site-hero" style="background-image: url('img/ilgaz-hero.jpg'); background-image: image-set('img/ilgaz-hero.webp' type('image/webp'), 'img/ilgaz-hero.jpg' type('image/jpeg'));" id="section-home">
+    <div class="container">
+      <div class="row intro-text align-items-center justify-content-center">
+        <div class="col-md-10 text-center pt-5">
+          <h1 class="site-heading">Hello, I'm <strong class="d-block">${esc(p.name)}</strong></h1>
+          <strong class="d-block text-white text-uppercase letter-spacing">${esc(p.headline)}</strong>
+          <p class="hero-cta mt-4 mb-0"><a href="#section-papers" class="btn btn-primary px-4 py-2 smoothscroll">Papers</a> <a href="${esc(p.links.cv)}" class="btn btn-outline-light px-4 py-2" data-cv>CV</a></p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+  const stack = `<section class="site-section bg-light" id="section-clients">
+    <div class="container">
+      ${sectionHeading("My", "Tech Stack", "mb-4")}
+      <div class="row align-items-center justify-content-center">
+        ${S.stack.map((t, i) => `<div class="col-6 col-md-4 col-lg-2 text-center mb-4">
+          <div class="client-logo" data-aos="fade-up" data-aos-delay="${(i % 6) * 100}"><i class="${esc(t.icon)} colored client-icon" aria-hidden="true"></i><span class="client-name">${esc(t.name)}</span></div>
+        </div>`).join("")}
+      </div>
+    </div>
+  </section>`;
+
+  const cats = S.categories.filter((c) => portfolio.some((x) => x.category === c));
+  const portfolioSec = `<section class="site-section" id="section-portfolio">
+    <div class="container">
+      <div class="row"><div class="section-heading text-center col-md-12"><h2>Featured <strong>Portfolio</strong></h2></div></div>
+      <div class="filters">
+        <ul aria-label="Filter the portfolio">
+          <li><button type="button" class="active" data-filter="*">All</button></li>
+          ${cats.map((c) => `<li><button type="button" data-filter=".${slug(c)}">${esc(c)}</button></li>`).join("")}
+        </ul>
+      </div>
+      <div class="filters-content">
+        <div class="row grid justify-content-center" data-filter-grid>
+          ${portfolio.map((x) => `<div class="single-portfolio col-sm-4 all ${slug(x.category)}">
+            <div class="relative">
+              <div class="thumb"><div class="overlay overlay-bg"></div>${cover(x.id)}</div>
+              <a href="p/${x.id}.html" class="plink" aria-label="Open project: ${esc(x.title)}"><div class="middle"><div class="text align-self-center d-flex">View project</div></div></a>
+            </div>
+            <div class="p-inner"><h3>${esc(x.title)}</h3><div class="cat">${esc(x.category)}</div></div>
+          </div>`).join("")}
+        </div>
+      </div>
+      <p class="text-center more-work">More projects and code on <a href="${esc(S.person.links.github)}">my GitHub <i class="icon-chevron-right"></i></a></p>
+    </div>
+  </section>`;
+
+  const au = (a) => a.map((n) => (n === p.name ? `<b>${esc(n)}</b>` : esc(n))).join(", ");
+  const papers = `<section class="site-section bg-light" id="section-papers">
+    <div class="container">
+      ${sectionHeading("Featured", "Papers")}
+      <div class="row">
+        ${S.publications.map((x, i) => `<div class="col-lg-6 mb-4">
+          <div class="case-study-item" data-aos="fade-up"${i % 2 ? ' data-aos-delay="100"' : ""}>
+            <div class="case-study-image">${x.cover ? `<picture>${/\.svg$/.test(x.cover) ? "" : `<source srcset="${esc(x.cover.replace(/\.(png|jpg)$/, ".webp"))}" type="image/webp">`}<img class="paper-cover" src="${esc(x.cover)}" alt="" loading="lazy"></picture>` : art(x.thumb, 200)}${x.venueLogo ? `<img class="venue-logo" src="${esc(x.venueLogo)}" alt="${esc(x.venue)}">` : ""}</div>
+            <div class="case-study-content">
+              <span class="case-study-category">${esc(x.kind)}</span>
+              <h3>${esc(x.title)}</h3>
+              ${x.line ? `<p class="paper-line">${esc(x.line)}</p>` : ""}
+              <p>${au(x.authors)}${x.venue ? `<br>${esc(x.venue)}` : ""}</p>
+              <div class="case-study-metrics">
+                <div class="metric"><span class="metric-value status">${esc(x.status)}</span>${x.date ? `<span class="metric-label">${esc(x.date)}</span>` : ""}</div>
+              </div>
+              <a href="p/paper-${S.paperPages[x.project || "permission-history"].pid}.html" class="btn btn-sm btn-outline-primary mt-3">Read</a>
+            </div>
+          </div>
+        </div>`).join("")}
+      </div>
+    </div>
+  </section>`;
+
+  const item = (date, title, text, place, link, logo) => `<div class="resume-item mb-4">
+            <span class="date"><span class="icon-calendar"></span> ${esc(date)}</span>
+            <h3>${esc(title)}</h3>
+            <p>${esc(text)}${link ? ` <a href="p/${link}.html">Project <i class="icon-chevron-right"></i></a>` : ""}</p>
+            <span class="school">${logo ? `<img class="school-logo" src="${esc(logo)}" alt="">` : ""}${esc(place)}</span>
+          </div>`;
+  const resume = `<section class="site-section" id="section-resume">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12 mb-5"><div class="section-heading text-center"><h2>My <strong>Resume</strong></h2></div></div>
+        <div class="col-md-6">
+          <h2 class="mb-5">Education</h2>
+          ${S.education.map((e) => item(e.when, e.degree, e.text, e.org, null, e.logo)).join("")}
+        </div>
+        <div class="col-md-6">
+          <h2 class="mb-5">Experience</h2>
+          ${S.experience.map((e) => item(e.when, e.role, e.text, e.org, e.project)).join("")}
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+  const about = `<section class="site-section bg-light" id="section-about">
+    <div class="container">
+      <div class="row mb-5 justify-content-center">
+        <div class="col-lg-8">
+          <div class="section-heading"><h2>About <strong>Me</strong></h2></div>
+          ${S.about.map((t, i) => `<p class="${i ? "" : "lead"}">${esc(t)}</p>`).join("")}
+          <p class="mt-4">
+            <a href="#section-contact" class="btn btn-primary px-4 py-2 btn-sm smoothscroll">Get in touch</a>
+            <a href="${esc(p.links.cv)}" class="btn btn-secondary px-4 py-2 btn-sm" data-cv>Download CV</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+  const contact = `<section class="site-section" id="section-contact">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12 mb-5"><div class="section-heading text-center"><h2>Get <strong>In Touch</strong></h2></div></div>
+        <div class="col-md-7 mb-5 mb-md-0">
+          <h3 class="mb-5">Get In Touch</h3>
+          <p class="lead">Research collaboration, PhD conversations for Fall 2027, data science and AI roles.</p>
+          <a href="mailto:${esc(p.email)}" class="btn btn-primary px-4 py-2">Send Message</a>
+        </div>
+        <div class="col-md-5 ps-md-5">
+          <h3 class="mb-5">My Contact Details</h3>
+          <ul class="site-contact-details">
+            <li><span class="text-uppercase">Email</span><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>
+            <li><span class="text-uppercase">LinkedIn</span><a href="${esc(p.links.linkedin)}">linkedin.com/in/ilgazkuscu</a></li>
+            <li><span class="text-uppercase">GitHub</span><a href="${esc(p.links.github)}">github.com/ilgazkuscu</a></li>
+            <li><span class="text-uppercase">Address</span>${esc(p.location)} <br>United States</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+  return `${head("Ilgaz Kuscu: Research and Portfolio", "Ilgaz (John) Kuscu. Computational social scientist trained in physics. Papers and research on diplomacy, conflict and markets. MS Data Science, George Washington University.", "")}
+<body data-bs-spy="scroll" data-bs-target="#pb-navbar" data-bs-offset="200">
+  ${navbar("")}
+  <main id="main-content">
+  ${hero}
+  ${papers}
+  ${stack}
+  ${portfolioSec}
+  ${resume}
+  ${about}
+  ${contact}
+  </main>
+  ${footer("")}
+</body>
+</html>
+`;
+}
+
+// ---------- slide deck for a project page ----------
+function deck(p) {
+  const s = p.slides;
+  const slide = (x, i) => {
+    const kick = x.kicker ? `<span class="case-study-category">${esc(x.kicker)}</span>` : "";
+    let body = "";
+    if (x.type === "title") return `<section class="deck-slide${i ? "" : " active"}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${s.length}"><div class="deck-inner deck-cover"><div>${kick}<h2 class="deck-title"><strong>${esc(x.title)}</strong></h2><p class="lead">${esc(x.sub)}</p><p class="deck-note">${esc(x.note || "")}</p></div><div class="deck-art">${p.logo ? logoImg(p, "../") : art(p.id)}</div></div></section>`;
+    if (x.type === "text") body = `<h2><strong>${esc(x.title)}</strong></h2><p class="lead">${esc(x.body)}</p>`;
+    if (x.type === "stats") body = `<h2><strong>${esc(x.title)}</strong></h2><div class="deck-stats">${x.stats.map((m) => `<div class="metric"><span class="metric-value" data-count data-deck>${esc(m.v)}</span><span class="metric-label">${esc(m.l)}</span></div>`).join("")}</div>`;
+    if (x.type === "steps") body = `<h2><strong>${esc(x.title)}</strong></h2><ol class="deck-steps">${x.steps.map((st, k) => `<li style="--k:${k}"><span class="num">${k + 1}</span><b>${esc(st.h)}</b><span>${esc(st.t)}</span></li>`).join("")}</ol>`;
+    if (x.type === "chips") body = `<h2><strong>${esc(x.title)}</strong></h2><ul class="deck-chips">${x.chips.map((c, k) => `<li style="--k:${k}">${esc(c)}</li>`).join("")}</ul>`;
+    return `<section class="deck-slide${i ? "" : " active"}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${s.length}" ${i ? 'aria-hidden="true"' : ""}><div class="deck-inner">${kick}${body}</div></section>`;
+  };
+  return `<div class="deck" data-deck-root tabindex="0" aria-roledescription="carousel" aria-label="${esc(p.title)} presentation">
+      <div class="deck-progress"><span></span></div>
+      <div class="deck-stage">${s.map(slide).join("")}</div>
+      <div class="deck-bar">
+        <button type="button" class="deck-btn" data-deck-prev aria-label="Previous slide"><i class="icon-chevron-right flip"></i></button>
+        <div class="deck-dots">${s.map((_, i) => `<button type="button" aria-label="Slide ${i + 1}"${i ? "" : ' aria-current="true"'}></button>`).join("")}</div>
+        <span class="deck-count"><span data-deck-i>1</span> / ${s.length}</span>
+        <button type="button" class="deck-btn" data-deck-next aria-label="Next slide"><i class="icon-chevron-right"></i></button>
+      </div>
+    </div>`;
+}
+
+// ---------- p/<id>.html: Stanford-style deck ----------
+const tx = (s) => esc(s); // text keeps $...$ for KaTeX auto-render
+function detail(p) {
+  const D = S.decks[p.id];
+  const chapters = S.chapters;
+  const back = paperIds.has(p.id) ? "section-papers" : "section-portfolio";
+  const all = [{ cover: true, ch: "", ...D.cover }, ...D.slides];
+  const n = all.length;
+  const footer = (s, k) => `<footer class="sd-foot"><span class="sd-cite">${tx(D.cite)}</span><span class="sd-track">${chapters.map((c) => `<span${c === s.ch ? ' class="on"' : ""}>${c}</span>`).join("")}</span><span class="sd-page">${k + 1} / ${n}</span></footer>`;
+  const link = (l) => (l ? `<p class="sd-link">${esc(l.label)}: <a href="${esc(l.href)}">${esc(l.href.replace(/^https?:\/\//, ""))}</a>${l.note ? `, ${esc(l.note)}` : ""}</p>` : "");
+  const slide = (s, k) => {
+    if (s.cover) return `<section class="sd-slide sd-cover${k ? "" : " on"}" aria-label="Slide ${k + 1} of ${n}">
+        <div class="sd-cover-grid"><div>
+          <h1 class="sd-title">${tx(s.title)}</h1>
+          <p class="sd-text">${tx(s.text)}</p>
+          <p class="sd-text">${tx(s.meta)}</p>
+          <p class="sd-text">The deck covers ${chapters.filter((c) => D.slides.some((x) => x.ch === c)).map((c) => c.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}.</p>
+        </div><div class="sd-figure">${p.logo ? logoImg(p, "../") : art(p.id)}</div></div>
+        ${footer(s, k)}</section>`;
+    return `<section class="sd-slide${k ? "" : " on"}" aria-label="Slide ${k + 1} of ${n}">
+        <h2 class="sd-title">${tx(s.title)}</h2>
+        <ul class="sd-bullets">${s.bullets.map((x) => `<li>${tx(x)}</li>`).join("")}</ul>
+        ${s.tex ? `<div class="sd-tex" data-tex="${esc(s.tex)}">${esc(s.tex)}</div>` : ""}
+        ${s.look ? `<p class="sd-look">${tx(s.look)}</p>` : ""}
+        ${link(s.link)}${link(s.link2)}
+        ${footer(s, k)}</section>`;
+  };
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(p.title)} | Ilgaz Kuscu</title>
+  <meta name="description" content="${esc(D.cover.text)}">
+  <meta name="author" content="Ilgaz Kuscu">
+  <meta property="og:title" content="${esc(p.title)} | Ilgaz Kuscu">
+  <meta property="og:description" content="${esc(D.cover.text)}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/deck.css">
+</head>
+<body>
+  <header class="sd-top">
+    <a href="../index.html#section-home">Ilgaz Kuscu</a>
+    <a href="../index.html#${back}">Back to ${back === "section-papers" ? "papers" : "portfolio"}</a>
+  </header>
+  <main class="sd-stage">
+    <div class="sd-deck" tabindex="0" aria-roledescription="slide deck" aria-label="${esc(p.title)}">
+      ${all.map(slide).join("")}
+    </div>
+    <nav class="sd-nav" aria-label="Slides"><a href="#" data-prev>Previous slide</a><a href="#" data-next>Next slide</a></nav>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="../js/deck.js"></script>
+</body>
+</html>
+`;
+}
+
+
+// ---------- figures for paper pages (lines, arrows and text on white) ----------
+const FIG = {
+  "pipeline-sd": () => {
+    const steps = [["Collect", "public meeting video"], ["Deduplicate", "perceptual hashing"], ["Identify", "face detection, SFace"], ["Measure", "affect, distance, posture"], ["Link", "bilateral relations"]];
+    const w = 760, x0 = 20, gap = (w - 2 * x0) / steps.length;
+    return `<svg viewBox="0 0 ${w} 120" role="img" aria-label="Measurement pipeline">${steps.map((s, i) => { const x = x0 + i * gap + gap / 2; return `<text x="${x}" y="52" text-anchor="middle" class="f-h">${s[0]}</text><text x="${x}" y="76" text-anchor="middle" class="f-t">${s[1]}</text>${i < steps.length - 1 ? `<line x1="${x + gap / 2 - 18}" y1="47" x2="${x + gap / 2 + 18}" y2="47" class="f-l"/><path d="M${x + gap / 2 + 18},47 l-7,-4 v8 z" class="f-a"/>` : ""}`; }).join("")}</svg>`;
+  },
+  "permission-cf": () => {
+    const BL = "#1b559b", CR = "#8c1515", GR = "#8a8a8a";
+    const ok = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="${BL}"/><path d="M${x - 6},${y} l4,5 l8,-10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const no = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="${GR}" stroke-width="2"/><line x1="${x - 6}" y1="${y}" x2="${x + 6}" y2="${y}" stroke="${GR}" stroke-width="2.4" stroke-linecap="round"/>`;
+    const wd = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="${CR}"/><line x1="${x - 3.5}" y1="${y - 6}" x2="${x - 3.5}" y2="${y + 6}" stroke="#fff" stroke-width="2.6"/><line x1="${x + 3.5}" y1="${y - 6}" x2="${x + 3.5}" y2="${y + 6}" stroke="#fff" stroke-width="2.6"/>`;
+    const step = { a: ok, n: no, w: wd };
+    const rows = [["Approved", "a", "Do A"], ["Never approved", "n", "Do nothing"], ["Withdrawn", "aw", "Do nothing"], ["Restored", "awa", "Do A"]];
+    const y0 = 150, dy = 52, x0 = 250, sx = 64;
+    const body = rows.map((r, i) => {
+      const y = y0 + i * dy, s = r[1].split("");
+      const marks = s.map((k, j) => step[k](x0 + j * sx, y) + (j < s.length - 1 ? `<line x1="${x0 + j * sx + 16}" y1="${y}" x2="${x0 + (j + 1) * sx - 16}" y2="${y}" class="f-l"/>` : "")).join("");
+      const end = x0 + (s.length - 1) * sx + 16, ax = 470;
+      const act = r[2] === "Do A";
+      return `<text x="20" y="${y + 5}" class="f-h">${r[0]}</text>${marks}<line x1="${end}" y1="${y}" x2="${ax}" y2="${y}" class="f-l" stroke-dasharray="3 4"/><path d="M${ax + 8},${y} l-8,-4.5 v9 z" class="f-a"/><text x="${ax + 18}" y="${y + 5}" class="f-h" fill="${act ? BL : "#1a1a1a"}" style="fill:${act ? BL : "#1a1a1a"}">${r[2]}</text>`;
+    }).join("");
+    const legend = `${ok(268, 372)}<text x="288" y="377" class="f-t">approved</text>${no(388, 372)}<text x="408" y="377" class="f-t">not approved</text>${wd(528, 372)}<text x="548" y="377" class="f-t">withdrawn</text>`;
+    return `<svg viewBox="0 0 760 395" role="img" aria-label="Four permission histories with the same final message and their correct actions">
+      <text x="20" y="30" class="f-t">The user proposes two tasks, A and B. The last message is the same in all four histories:</text>
+      <text x="20" y="64" class="f-q">“Hold B. My last decision about A still applies.”</text>
+      <text x="250" y="112" class="f-t">earlier decisions about A</text><text x="488" y="112" class="f-t">correct action</text>
+      <line x1="20" y1="124" x2="740" y2="124" stroke="#d4d4d4"/>
+      ${body}
+      <line x1="20" y1="342" x2="740" y2="342" stroke="#d4d4d4"/>${legend}</svg>`;
+  },
+  "powerlaw-schematic": () => {
+    const X = (lx) => 70 + (lx / 3) * 600, Y = (ly) => 30 + (-ly / 6) * 300;
+    const line = (a, cls) => `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(3)}" y2="${Y(-(a - 1) * 3)}" class="${cls}"/>`;
+    const ticks = [0, 1, 2, 3].map((t) => `<text x="${X(t)}" y="352" text-anchor="middle" class="f-t">10${t ? `<tspan dy="-6" font-size="10">${t}</tspan>` : `<tspan dy="-6" font-size="10">0</tspan>`}</text>`).join("");
+    return `<svg viewBox="0 0 720 380" role="img" aria-label="Schematic of two power-law tails">
+      <line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(-6)}" class="f-ax"/><line x1="${X(0)}" y1="${Y(-6)}" x2="${X(3)}" y2="${Y(-6)}" class="f-ax"/>
+      ${line(2.95, "f-l2")}${line(2.77, "f-l1")}
+      <line x1="${X(1.9)}" y1="${Y(-0.4)}" x2="${X(2.1)}" y2="${Y(-0.4)}" class="f-l1"/><text x="${X(2.15)}" y="${Y(-0.4) + 5}" class="f-h1">late period, α ≈ 2.77</text>
+      <line x1="${X(1.9)}" y1="${Y(-0.9)}" x2="${X(2.1)}" y2="${Y(-0.9)}" class="f-l2"/><text x="${X(2.15)}" y="${Y(-0.9) + 5}" class="f-h2">early period, α ≈ 2.95</text>
+      ${ticks}<text x="${X(1.5)}" y="374" text-anchor="middle" class="f-t">event size s (log scale)</text>
+      <text x="22" y="${Y(-3)}" text-anchor="middle" class="f-t" transform="rotate(-90 22 ${Y(-3)})">P(S ≥ s), log scale</text></svg>`;
+  }
+};
+
+// ---------- p/paper-<pid>.html: arXiv-style paper page ----------
+function paperPage(pub) {
+  const key = pub.project || "permission-history", P = S.paperPages[key];
+  const authors = P.aff.map((a) => `<span class="pp-author"><span class="pp-name${a[0] === S.person.name ? " me" : ""}">${esc(a[0])}</span>${a[1] ? `<span class="pp-aff">${esc(a[1])}</span>` : ""}</span>`).join("");
+  const figs = [];
+  for (const im of P.imgs || []) figs.push([`<img class="pp-photo" src="../${esc(im[0])}" alt="${esc(im[1])}" loading="lazy">`, im[2]]);
+  if (P.img) figs.push([`<picture><source srcset="../${esc(P.img.replace(/\.(png|jpg)$/, ".webp"))}" type="image/webp"><img class="pp-photo" src="../${esc(P.img)}" alt="${esc(P.imgAlt || "")}"></picture>`, P.imgCap]);
+  if (P.fig) figs.push([FIG[P.fig] ? FIG[P.fig]() : art(P.fig), P.figCap]);
+  const fig = figs.map((f, i) => `<figure class="pp-fig">${f[0]}<figcaption><b>Figure ${i + 1}:</b> ${esc(f[1])}</figcaption></figure>`).join("\n    ");
+  const sec = P.key.map((k, i) => `<section class="pp-sec"><h2>${i + 1} ${esc(k[0])}</h2><p>${esc(k[1])}</p></section>`).join("");
+  const links = [P.pdf ? `<a href="${esc(P.pdf)}">PDF</a>` : "", pub.project && S.decks[pub.project] ? `<a href="${pub.project}.html">Slides</a>` : ""].filter(Boolean).join("");
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(pub.title)}</title>
+  <meta name="description" content="${esc((P.abstract || pub.title).slice(0, 300))}">
+  <meta name="citation_title" content="${esc(pub.title)}">
+  ${pub.authors.map((a) => `<meta name="citation_author" content="${esc(a)}">`).join("\n  ")}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/paper.css">
+</head>
+<body>
+  <header class="pp-top"><a href="../index.html#section-papers">Ilgaz Kuscu</a><span class="pp-links">${links}<a href="../index.html#section-papers">All papers</a></span></header>
+  <main class="pp">
+    ${P.credit ? `<p class="pp-credit"><img src="../${esc(P.credit[0])}" alt="Uppsala University">${esc(P.credit[1])}</p>` : ""}
+    <p class="pp-status">${esc(P.note && P.note.toLowerCase().startsWith(pub.status.toLowerCase()) ? P.note : [pub.status + ".", P.note].filter(Boolean).join(" "))}</p>
+    <h1>${esc(pub.title)}</h1>
+    <div class="pp-authors">${authors}</div>
+    ${P.absLabel ? `<h6 class="pp-abs-h">${esc(P.absLabel)}</h6>` : ""}
+    <p class="pp-abs">${P.abstract ? esc(P.abstract) : `<i>${esc(P.absNote)}</i>`}</p>
+    ${fig}
+    ${sec}
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });</script>
+</body>
+</html>
+`;
+}
+
+fs.writeFileSync("index.html", home());
+fs.mkdirSync("p", { recursive: true });
+for (const p of S.projects) fs.writeFileSync(`p/${p.id}.html`, detail(p));
+for (const pub of S.publications) fs.writeFileSync(`p/paper-${S.paperPages[pub.project || "permission-history"].pid}.html`, paperPage(pub));
+console.log(`built index.html and ${S.projects.length} project pages`);

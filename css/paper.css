@@ -1,0 +1,36 @@
+/* Paper pages in the style of an arXiv HTML render: serif text, centered title and authors, abstract, figure, numbered sections. */
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1a1a1a;font-family:"Latin Modern Roman","Computer Modern Serif","STIX Two Text",Georgia,"Times New Roman",serif;font-size:18px;line-height:1.6}
+a{color:#8c1515}
+.pp-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 24px;border-bottom:1px solid #d4d4d4;font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;font-size:15px}
+.pp-top a{text-decoration:none}
+.pp-top a:hover{text-decoration:underline}
+.pp-top>a{font-weight:500}
+.pp-links{display:flex;gap:22px}
+.pp{max-width:760px;margin:0 auto;padding:36px 24px 80px}
+.pp-status{margin:0 0 18px;text-align:center;font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;font-size:14px;color:#696969}
+.pp h1{margin:0 0 22px;text-align:center;font-weight:700;font-size:30px;line-height:1.25}
+.pp-authors{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 44px;margin-bottom:34px;text-align:center}
+.pp-author{display:flex;flex-direction:column}
+.pp-name{font-weight:700}
+.pp-name.me{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.pp-aff{font-size:15px;color:#444}
+.pp-abs-h{margin:0 0 8px;text-align:center;font-size:16px;font-weight:700;font-variant:small-caps;letter-spacing:.03em}
+.pp-abs{margin:0 auto 34px;max-width:640px;text-align:justify;hyphens:auto;font-size:17px}
+.pp-fig{margin:0 0 34px;text-align:center}
+.pp-fig svg{width:100%;height:auto;display:block}
+.pp-fig figcaption{margin-top:10px;font-size:16px;text-align:left}
+.pp-sec h2{margin:30px 0 8px;font-size:22px;font-weight:700}
+.pp-sec p{margin:0;text-align:justify;hyphens:auto}
+.f-h{font:700 17px Georgia,serif;fill:#1a1a1a}.f-t{font:14px Georgia,serif;fill:#444}
+.f-l{stroke:#1a1a1a;stroke-width:1.5}.f-a{fill:#1a1a1a}
+.f-ax{stroke:#1a1a1a;stroke-width:1.2}
+.f-l1{stroke:#8c1515;stroke-width:3}.f-l2{stroke:#1b559b;stroke-width:3;stroke-dasharray:9 6}
+.f-h1{font:15px Georgia,serif;fill:#8c1515}.f-h2{font:15px Georgia,serif;fill:#1b559b}
+.t-bg{fill:#f4f4f2}.t-ink{fill:#1a1a1a}.t-mid{fill:#b5b5b5}.t-acc{fill:#8c1515}
+.t-ink-s{stroke:#1a1a1a;fill:none}.t-mid-s{stroke:#b5b5b5;stroke-width:2;fill:none}.t-acc-s{stroke:#8c1515;stroke-width:3;fill:none}
+@media (max-width:600px){body{font-size:16px}.pp h1{font-size:23px}.pp-abs{font-size:16px}.pp-top{padding:10px 16px;font-size:14px}.pp-links{gap:14px}}
+.pp-photo{display:block;width:100%;height:auto;max-height:640px;object-fit:contain}
+.f-q{font:italic 700 21px Georgia,serif;fill:#1a1a1a}
+.pp-credit{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 14px;font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;font-size:13px;color:#696969}
+.pp-credit img{height:40px;width:auto}

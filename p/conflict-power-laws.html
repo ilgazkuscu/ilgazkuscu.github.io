@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power Laws in Conflict | Ilgaz Kuscu</title>
+  <meta name="description" content="This project estimates how the size distribution of violent events changes during one conflict.">
+  <meta name="author" content="Ilgaz Kuscu">
+  <meta property="og:title" content="Power Laws in Conflict | Ilgaz Kuscu">
+  <meta property="og:description" content="This project estimates how the size distribution of violent events changes during one conflict.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/deck.css">
+</head>
+<body>
+  <header class="sd-top">
+    <a href="../index.html#section-home">Ilgaz Kuscu</a>
+    <a href="../index.html#section-papers">Back to papers</a>
+  </header>
+  <main class="sd-stage">
+    <div class="sd-deck" tabindex="0" aria-roledescription="slide deck" aria-label="Power Laws in Conflict">
+      <section class="sd-slide sd-cover on" aria-label="Slide 1 of 6">
+        <div class="sd-cover-grid"><div>
+          <h1 class="sd-title">The tail of Israel-Palestine violence steepened over time</h1>
+          <p class="sd-text">This project estimates how the size distribution of violent events changes during one conflict.</p>
+          <p class="sd-text">Ilgaz Kuscu and Neil F. Johnson. Event-Size Power Laws and Phase Shifts in Israel-Palestine Conflict. In preparation.</p>
+          <p class="sd-text">The deck covers motivation, method, result and open questions.</p>
+        </div><div class="sd-figure"><svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" class="t-bg"/>
+      <line x1="60" y1="260" x2="350" y2="260" class="t-mid-s"/><line x1="60" y1="30" x2="60" y2="260" class="t-mid-s"/>
+      <circle cx="80" cy="40" r="6" class="t-ink"/><circle cx="105" cy="64" r="6" class="t-ink"/><circle cx="130" cy="88" r="6" class="t-ink"/><circle cx="155" cy="100" r="6" class="t-ink"/><circle cx="180" cy="124" r="6" class="t-ink"/><circle cx="205" cy="148" r="6" class="t-ink"/><circle cx="230" cy="160" r="6" class="t-ink"/><circle cx="255" cy="184" r="6" class="t-ink"/><circle cx="280" cy="208" r="6" class="t-ink"/><circle cx="305" cy="220" r="6" class="t-ink"/><circle cx="330" cy="244" r="6" class="t-ink"/>
+      <line x1="72" y1="36" x2="340" y2="244" class="t-acc-s" stroke-width="4"/></svg></div></div>
+        <footer class="sd-foot"><span class="sd-cite">Kuscu and Johnson, in preparation; Kuscu CV, Dec 2026</span><span class="sd-track"><span>Motivation</span><span>Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">1 / 6</span></footer></section><section class="sd-slide" aria-label="Slide 2 of 6">
+        <h2 class="sd-title">One exponent for a whole war hides calm and escalation</h2>
+        <ul class="sd-bullets"><li>Johnson&#39;s fusion-fission model predicts power-law event sizes</li><li>A single exponent averages over regime changes</li><li>So we estimate the exponent as it moves in time</li></ul>
+        <div class="sd-tex" data-tex="P(s) \propto s^{-\alpha}">P(s) \propto s^{-\alpha}</div>
+        <p class="sd-look">Probability of an event of size $s$; a smaller $\alpha$ means a heavier tail.</p>
+        
+        <footer class="sd-foot"><span class="sd-cite">Kuscu and Johnson, in preparation; Kuscu CV, Dec 2026</span><span class="sd-track"><span class="on">Motivation</span><span>Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">2 / 6</span></footer></section><section class="sd-slide" aria-label="Slide 3 of 6">
+        <h2 class="sd-title">We estimate $\alpha(t)$ on 9,453 UCDP events, no look-ahead</h2>
+        <ul class="sd-bullets"><li>Discrete maximum likelihood, normalized by the Hurwitz zeta function</li><li>The rolling estimator uses only past events, so it runs live</li><li>Sign changes of $\Delta\alpha(t)$ form De Bruijn graphs $B(2, 3)$</li></ul>
+        <div class="sd-tex" data-tex="p(s) = \frac{s^{-\alpha}}{\zeta(\alpha, s_{\min})}">p(s) = \frac{s^{-\alpha}}{\zeta(\alpha, s_{\min})}</div>
+        <p class="sd-look">Discrete power law above the cutoff $s_{\min}$; UCDP events up to December 2025.</p>
+        
+        <footer class="sd-foot"><span class="sd-cite">Kuscu and Johnson, in preparation; Kuscu CV, Dec 2026</span><span class="sd-track"><span>Motivation</span><span class="on">Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">3 / 6</span></footer></section><section class="sd-slide" aria-label="Slide 4 of 6">
+        <h2 class="sd-title">On a shared threshold, $\alpha$ rises from 2.31 to 2.77</h2>
+        <ul class="sd-bullets"><li>A larger exponent gives large events a smaller share</li><li>The earlier 2.95 to 2.77 compared thresholds of 22 and 8</li></ul>
+        <div class="sd-tex" data-tex="s_{\min} = 8:\quad \hat{\alpha}_{\text{early}} = 2.31 \;\rightarrow\; \hat{\alpha}_{\text{late}} = 2.77">s_{\min} = 8:\quad \hat{\alpha}_{\text{early}} = 2.31 \;\rightarrow\; \hat{\alpha}_{\text{late}} = 2.77</div>
+        <p class="sd-look">Likelihood-ratio test, $p &lt; 0.01$; early is October 2023 to June 2024, late is July 2024 to December 2025.</p>
+        
+        <footer class="sd-foot"><span class="sd-cite">Kuscu and Johnson, in preparation; Kuscu CV, Dec 2026</span><span class="sd-track"><span>Motivation</span><span>Method</span><span class="on">Result</span><span>Open questions</span></span><span class="sd-page">4 / 6</span></footer></section><section class="sd-slide" aria-label="Slide 5 of 6">
+        <h2 class="sd-title">Open area tracks $\alpha$ in combat weeks, $r = -0.62$</h2>
+        <ul class="sd-bullets"><li>18 Gaza restriction maps, 94 active-combat weeks</li><li>With ceasefire weeks included, $r = -0.23$</li><li>A correlation, not a cause</li></ul>
+        
+        
+        
+        <footer class="sd-foot"><span class="sd-cite">Kuscu and Johnson, in preparation; Kuscu CV, Dec 2026</span><span class="sd-track"><span>Motivation</span><span>Method</span><span class="on">Result</span><span>Open questions</span></span><span class="sd-page">5 / 6</span></footer></section><section class="sd-slide" aria-label="Slide 6 of 6">
+        <h2 class="sd-title">Does $\alpha(t)$ move before escalation or after it?</h2>
+        <ul class="sd-bullets"><li>Extend the time range further back</li><li>Ukraine-Russia as a second case</li><li>Test whether $\alpha(t)$ forecasts when wars stall or end</li></ul>
+        
+        
+        <p class="sd-link">Code: <a href="https://github.com/ilgazkuscu">github.com/ilgazkuscu</a></p>
+        <footer class="sd-foot"><span class="sd-cite">Kuscu and Johnson, in preparation; Kuscu CV, Dec 2026</span><span class="sd-track"><span>Motivation</span><span>Method</span><span>Result</span><span class="on">Open questions</span></span><span class="sd-page">6 / 6</span></footer></section>
+    </div>
+    <nav class="sd-nav" aria-label="Slides"><a href="#" data-prev>Previous slide</a><a href="#" data-next>Next slide</a></nav>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="../js/deck.js"></script>
+</body>
+</html>

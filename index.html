@@ -1,456 +1,327 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Ilgaz Kuscu | Data & AI</title>
-    <link rel="stylesheet" href="readability.css" />
-    <link rel="stylesheet" href="higgs-explorer.css" />
-  </head>
-  <body>
-    <main>
-      <section class="hero" id="intro">
-        <div>
-          <small>WASHINGTON, DC · M.S. DATA SCIENCE, GWU</small>
-          <h1>I build the bridge between data and decisions.</h1>
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Rezume 3.0.3">
+  <title>Ilgaz Kuscu: Research and Portfolio</title>
+  <meta name="claude:search" content="A personal research portfolio on the Rezume one-page template: full-height black and white portrait hero, tech stack, filterable project grid with cover art, paper cards, resume, about and contact. Each project has its own page with results. Resembles an academic homepage or online CV with light and dark themes.">
+  <meta name="description" content="Ilgaz (John) Kuscu. Computational social scientist trained in physics. Papers and research on diplomacy, conflict and markets. MS Data Science, George Washington University.">
+  <meta name="author" content="Ilgaz Kuscu">
+  <link rel="canonical" href="https://ilgazkuscu.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23222'/%3E%3Ctext x='16' y='21' font-size='13' font-weight='800' text-anchor='middle' fill='%23bac964' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Ilgaz Kuscu: Research and Portfolio">
+  <meta property="og:description" content="Ilgaz (John) Kuscu. Computational social scientist trained in physics. Papers and research on diplomacy, conflict and markets. MS Data Science, George Washington University.">
+  <meta property="og:url" content="https://ilgazkuscu.github.io/">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/img/ilgaz-hero.jpg">
+  <meta property="profile:first_name" content="Ilgaz">
+  <meta property="profile:last_name" content="Kuscu">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function () {
+      var root = document.documentElement, theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+      if (theme === 'dark' || theme === 'light') root.setAttribute('data-bs-theme', theme);
+      root.classList.add('kit-reveal-on');
+    })();
+  </script>
+  <link rel="stylesheet" href="vendor/bootstrap/5.3.8/css/bootstrap.min.css?v=3.0.3">
+  <link rel="stylesheet" href="css/style.min.css?v=3.0.3">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#pb-navbar" data-bs-offset="200">
+  <a href="#main-content" class="skip-link visually-hidden-focusable">Skip to main content</a>
+  <nav class="navbar navbar-expand-lg site-navbar navbar-light bg-light" id="pb-navbar" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand brand" href="index.html#section-home">Ilgaz <span>Kuscu</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample09" aria-controls="navbarsExample09" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-md-center" id="navbarsExample09">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#section-home">Home</a></li><li class="nav-item"><a class="nav-link" href="#section-portfolio">Portfolio</a></li><li class="nav-item"><a class="nav-link" href="#section-papers">Papers</a></li><li class="nav-item"><a class="nav-link" href="#section-resume">Resume</a></li><li class="nav-item"><a class="nav-link" href="#section-about">About</a></li><li class="nav-item"><a class="nav-link" href="#section-contact">Contact</a></li>
+        </ul>
+      </div>
+      <button id="darkModeToggle" type="button" class="btn btn-link p-2 ms-2 dark-mode-toggle" aria-label="Dark mode" aria-pressed="false">
+        <svg class="toggle-icon toggle-icon--sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="toggle-icon toggle-icon--moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </nav>
+  <main id="main-content">
+  <section class="site-hero" style="background-image: url('img/ilgaz-hero.jpg'); background-image: image-set('img/ilgaz-hero.webp' type('image/webp'), 'img/ilgaz-hero.jpg' type('image/jpeg'));" id="section-home">
+    <div class="container">
+      <div class="row intro-text align-items-center justify-content-center">
+        <div class="col-md-10 text-center pt-5">
+          <h1 class="site-heading">Hello, I'm <strong class="d-block">Ilgaz Kuscu</strong></h1>
+          <strong class="d-block text-white text-uppercase letter-spacing">Computational social scientist trained in physics</strong>
+          <p class="hero-cta mt-4 mb-0"><a href="#section-papers" class="btn btn-primary px-4 py-2 smoothscroll">Papers</a> <a href="files/Ilgaz_Kuscu_CV.pdf" class="btn btn-outline-light px-4 py-2" data-cv>CV</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="site-section bg-light" id="section-papers">
+    <div class="container">
+      <div class="row mb-5"><div class="col-md-12"><div class="section-heading text-center"><h2>Featured <strong>Papers</strong></h2></div></div></div>
+      <div class="row">
+        <div class="col-lg-6 mb-4">
+          <div class="case-study-item" data-aos="fade-up">
+            <div class="case-study-image"><picture><source srcset="img/papers/sd-reagan-hussein.webp" type="image/webp"><img class="paper-cover" src="img/papers/sd-reagan-hussein.jpg" alt="" loading="lazy"></picture></div>
+            <div class="case-study-content">
+              <span class="case-study-category">Conference paper</span>
+              <h3>Seeing Diplomacy: Measuring American Presidential Behavior in 3,500 Bilateral Meeting Videos</h3>
+              <p class="paper-line">A computer-vision dataset of about 3,500 bilateral meeting videos and 35,000+ photos of 1,750 world leaders.</p>
+              <p>Cantay Caliskan, <b>Ilgaz Kuscu</b><br>Southern Political Science Association (SPSA) Annual Meeting</p>
+              <div class="case-study-metrics">
+                <div class="metric"><span class="metric-value status">Accepted</span><span class="metric-label">2027</span></div>
+              </div>
+              <a href="p/paper-seeing-diplomacy.html" class="btn btn-sm btn-outline-primary mt-3">Read</a>
+            </div>
+          </div>
+        </div><div class="col-lg-6 mb-4">
+          <div class="case-study-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="case-study-image"><picture><img class="paper-cover" src="img/papers/ph-cover.svg" alt="" loading="lazy"></picture></div>
+            <div class="case-study-content">
+              <span class="case-study-category">Submitted manuscript</span>
+              <h3>Learning to Act on Permission History</h3>
+              <p class="paper-line">Teaching AI agents to remember which approvals still stand: act on approved work, skip what was withdrawn.</p>
+              <p>Melik Ozolcer, <b>Ilgaz Kuscu</b>, Sang Won Bae<br>ACL Rolling Review</p>
+              <div class="case-study-metrics">
+                <div class="metric"><span class="metric-value status">Under review</span><span class="metric-label">Oct 2026</span></div>
+              </div>
+              <a href="p/paper-permission-history.html" class="btn btn-sm btn-outline-primary mt-3">Read</a>
+            </div>
+          </div>
+        </div><div class="col-lg-6 mb-4">
+          <div class="case-study-item" data-aos="fade-up">
+            <div class="case-study-image"><svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" class="t-bg"/>
+      <line x1="40" y1="150" x2="170" y2="150" class="t-mid-s" stroke-width="8"/>
+      <polygon points="200,80 260,210 140,210" class="t-ink"/>
+      <line x1="232" y1="160" x2="370" y2="90" class="t-mid-s" stroke-width="6"/><line x1="232" y1="164" x2="370" y2="130" class="t-acc-s" stroke-width="6"/><line x1="232" y1="168" x2="370" y2="170" class="t-mid-s" stroke-width="6"/><line x1="232" y1="172" x2="370" y2="210" class="t-mid-s" stroke-width="6"/></svg></div>
+            <div class="case-study-content">
+              <span class="case-study-category">Research paper</span>
+              <h3>Polytropos: State-Aware Matrix Programming of Photonic Accelerators</h3>
+              <p class="paper-line">Programming photonic accelerators by hardware state, which cuts latency and energy about 80% on target workloads.</p>
+              <p>A. Suvizi, <b>Ilgaz Kuscu</b>, Guru Venkataramani<br>IEEE Computer Architecture Letters (CAL)</p>
+              <div class="case-study-metrics">
+                <div class="metric"><span class="metric-value status">In preparation</span></div>
+              </div>
+              <a href="p/paper-polytropos.html" class="btn btn-sm btn-outline-primary mt-3">Read</a>
+            </div>
+          </div>
+        </div><div class="col-lg-6 mb-4">
+          <div class="case-study-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="case-study-image"><picture><source srcset="img/papers/pl-cover.webp" type="image/webp"><img class="paper-cover" src="img/papers/pl-cover.png" alt="" loading="lazy"></picture></div>
+            <div class="case-study-content">
+              <span class="case-study-category">Working paper</span>
+              <h3>Event-Size Power Laws and Phase Shifts in Israel-Palestine Conflict</h3>
+              <p class="paper-line">Time-varying power-law exponents on 9,453 UCDP events, tested against Johnson&#39;s fusion-fission model and 18 Gaza restriction maps.</p>
+              <p><b>Ilgaz Kuscu</b>, Neil F. Johnson</p>
+              <div class="case-study-metrics">
+                <div class="metric"><span class="metric-value status">In preparation</span></div>
+              </div>
+              <a href="p/paper-power-laws.html" class="btn btn-sm btn-outline-primary mt-3">Read</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="site-section bg-light" id="section-clients">
+    <div class="container">
+      <div class="row mb-4"><div class="col-md-12"><div class="section-heading text-center"><h2>My <strong>Tech Stack</strong></h2></div></div></div>
+      <div class="row align-items-center justify-content-center">
+        <div class="col-6 col-md-4 col-lg-2 text-center mb-4">
+          <div class="client-logo" data-aos="fade-up" data-aos-delay="0"><i class="devicon-python-plain colored client-icon" aria-hidden="true"></i><span class="client-name">Python</span></div>
+        </div><div class="col-6 col-md-4 col-lg-2 text-center mb-4">
+          <div class="client-logo" data-aos="fade-up" data-aos-delay="100"><i class="devicon-pytorch-original colored client-icon" aria-hidden="true"></i><span class="client-name">PyTorch</span></div>
+        </div><div class="col-6 col-md-4 col-lg-2 text-center mb-4">
+          <div class="client-logo" data-aos="fade-up" data-aos-delay="200"><i class="devicon-scikitlearn-plain colored client-icon" aria-hidden="true"></i><span class="client-name">scikit-learn</span></div>
+        </div><div class="col-6 col-md-4 col-lg-2 text-center mb-4">
+          <div class="client-logo" data-aos="fade-up" data-aos-delay="300"><i class="devicon-pandas-plain colored client-icon" aria-hidden="true"></i><span class="client-name">pandas</span></div>
+        </div><div class="col-6 col-md-4 col-lg-2 text-center mb-4">
+          <div class="client-logo" data-aos="fade-up" data-aos-delay="400"><i class="devicon-numpy-plain colored client-icon" aria-hidden="true"></i><span class="client-name">NumPy</span></div>
+        </div><div class="col-6 col-md-4 col-lg-2 text-center mb-4">
+          <div class="client-logo" data-aos="fade-up" data-aos-delay="500"><i class="devicon-opencv-plain colored client-icon" aria-hidden="true"></i><span class="client-name">OpenCV</span></div>
+        </div><div class="col-6 col-md-4 col-lg-2 text-center mb-4">
+          <div class="client-logo" data-aos="fade-up" data-aos-delay="0"><i class="devicon-postgresql-plain colored client-icon" aria-hidden="true"></i><span class="client-name">PostgreSQL</span></div>
+        </div><div class="col-6 col-md-4 col-lg-2 text-center mb-4">
+          <div class="client-logo" data-aos="fade-up" data-aos-delay="100"><i class="devicon-fastapi-plain colored client-icon" aria-hidden="true"></i><span class="client-name">FastAPI</span></div>
+        </div><div class="col-6 col-md-4 col-lg-2 text-center mb-4">
+          <div class="client-logo" data-aos="fade-up" data-aos-delay="200"><i class="devicon-react-original colored client-icon" aria-hidden="true"></i><span class="client-name">React</span></div>
+        </div><div class="col-6 col-md-4 col-lg-2 text-center mb-4">
+          <div class="client-logo" data-aos="fade-up" data-aos-delay="300"><i class="devicon-playwright-plain colored client-icon" aria-hidden="true"></i><span class="client-name">Playwright</span></div>
+        </div><div class="col-6 col-md-4 col-lg-2 text-center mb-4">
+          <div class="client-logo" data-aos="fade-up" data-aos-delay="400"><i class="devicon-docker-plain colored client-icon" aria-hidden="true"></i><span class="client-name">Docker</span></div>
+        </div><div class="col-6 col-md-4 col-lg-2 text-center mb-4">
+          <div class="client-logo" data-aos="fade-up" data-aos-delay="500"><i class="devicon-r-plain colored client-icon" aria-hidden="true"></i><span class="client-name">R</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="site-section" id="section-portfolio">
+    <div class="container">
+      <div class="row"><div class="section-heading text-center col-md-12"><h2>Featured <strong>Portfolio</strong></h2></div></div>
+      <div class="filters">
+        <ul aria-label="Filter the portfolio">
+          <li><button type="button" class="active" data-filter="*">All</button></li>
+          <li><button type="button" data-filter=".predictive-analytics">Predictive Analytics</button></li><li><button type="button" data-filter=".ai-automation">AI Automation</button></li><li><button type="button" data-filter=".physics-and-computing">Physics and Computing</button></li><li><button type="button" data-filter=".machine-learning">Machine Learning</button></li><li><button type="button" data-filter=".forecasting">Forecasting</button></li>
+        </ul>
+      </div>
+      <div class="filters-content">
+        <div class="row grid justify-content-center" data-filter-grid>
+          <div class="single-portfolio col-sm-4 all predictive-analytics">
+            <div class="relative">
+              <div class="thumb"><div class="overlay overlay-bg"></div><picture><source srcset="img/logos/signalos.webp" type="image/webp"><img class="cover-full" src="img/logos/signalos.jpg" alt="SignalOS" loading="lazy" style="object-fit:contain;padding:0;background:#07130f;"></picture></div>
+              <a href="p/signalos.html" class="plink" aria-label="Open project: SignalOS"><div class="middle"><div class="text align-self-center d-flex">View project</div></div></a>
+            </div>
+            <div class="p-inner"><h3>SignalOS</h3><div class="cat">Predictive Analytics</div></div>
+          </div><div class="single-portfolio col-sm-4 all ai-automation">
+            <div class="relative">
+              <div class="thumb"><div class="overlay overlay-bg"></div><picture><source srcset="img/logos/applyos.webp" type="image/webp"><img class="cover-full" src="img/logos/applyos.jpg" alt="Apply OS" loading="lazy" style="object-fit:contain;padding:0;background:#eef0f2;"></picture></div>
+              <a href="p/applyos.html" class="plink" aria-label="Open project: Apply OS"><div class="middle"><div class="text align-self-center d-flex">View project</div></div></a>
+            </div>
+            <div class="p-inner"><h3>Apply OS</h3><div class="cat">AI Automation</div></div>
+          </div><div class="single-portfolio col-sm-4 all physics-and-computing">
+            <div class="relative">
+              <div class="thumb"><div class="overlay overlay-bg"></div><picture><source srcset="img/logos/cern.webp" type="image/webp"><img class="cover-full" src="img/logos/cern.png" alt="CERN · ATLAS Open Data" loading="lazy" style=""></picture></div>
+              <a href="p/atlas.html" class="plink" aria-label="Open project: ATLAS Higgs Diphoton Analysis"><div class="middle"><div class="text align-self-center d-flex">View project</div></div></a>
+            </div>
+            <div class="p-inner"><h3>ATLAS Higgs Diphoton Analysis</h3><div class="cat">Physics and Computing</div></div>
+          </div><div class="single-portfolio col-sm-4 all forecasting">
+            <div class="relative">
+              <div class="thumb"><div class="overlay overlay-bg"></div><picture><source srcset="img/logos/portwatch.webp" type="image/webp"><img class="cover-full" src="img/logos/portwatch.png" alt="Trade Disruption Early Warning" loading="lazy" style="object-fit:contain;padding:8%;background:#0e1a2e;"></picture></div>
+              <a href="p/portwatch.html" class="plink" aria-label="Open project: Trade Disruption Early Warning"><div class="middle"><div class="text align-self-center d-flex">View project</div></div></a>
+            </div>
+            <div class="p-inner"><h3>Trade Disruption Early Warning</h3><div class="cat">Forecasting</div></div>
+          </div><div class="single-portfolio col-sm-4 all machine-learning">
+            <div class="relative">
+              <div class="thumb"><div class="overlay overlay-bg"></div><picture><source srcset="img/logos/un.webp" type="image/webp"><img class="cover-full" src="img/logos/un.png" alt="United Nations Hackathon" loading="lazy" style=""></picture></div>
+              <a href="p/oasis.html" class="plink" aria-label="Open project: OASIS, Pooled Fresh-Food Routing"><div class="middle"><div class="text align-self-center d-flex">View project</div></div></a>
+            </div>
+            <div class="p-inner"><h3>OASIS, Pooled Fresh-Food Routing</h3><div class="cat">Machine Learning</div></div>
+          </div><div class="single-portfolio col-sm-4 all forecasting">
+            <div class="relative">
+              <div class="thumb"><div class="overlay overlay-bg"></div><picture><source srcset="img/logos/us.webp" type="image/webp"><img class="cover-full" src="img/logos/us.png" alt="U.S. GDP Nowcasting" loading="lazy" style=""></picture></div>
+              <a href="p/gdp-nowcast.html" class="plink" aria-label="Open project: U.S. GDP Nowcasting"><div class="middle"><div class="text align-self-center d-flex">View project</div></div></a>
+            </div>
+            <div class="p-inner"><h3>U.S. GDP Nowcasting</h3><div class="cat">Forecasting</div></div>
+          </div><div class="single-portfolio col-sm-4 all forecasting">
+            <div class="relative">
+              <div class="thumb"><div class="overlay overlay-bg"></div><picture><source srcset="img/logos/imf.webp" type="image/webp"><img class="cover-full" src="img/logos/imf.png" alt="IMF GeoPulse" loading="lazy" style=""></picture></div>
+              <a href="p/imf-geopulse.html" class="plink" aria-label="Open project: IMF GeoPulse"><div class="middle"><div class="text align-self-center d-flex">View project</div></div></a>
+            </div>
+            <div class="p-inner"><h3>IMF GeoPulse</h3><div class="cat">Forecasting</div></div>
+          </div>
+        </div>
+      </div>
+      <p class="text-center more-work">More projects and code on <a href="https://github.com/ilgazkuscu">my GitHub <i class="icon-chevron-right"></i></a></p>
+    </div>
+  </section>
+  <section class="site-section" id="section-resume">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12 mb-5"><div class="section-heading text-center"><h2>My <strong>Resume</strong></h2></div></div>
+        <div class="col-md-6">
+          <h2 class="mb-5">Education</h2>
+          <div class="resume-item mb-4">
+            <span class="date"><span class="icon-calendar"></span> Expected May 2027</span>
+            <h3>MS Data Science</h3>
+            <p>Financial Advisor, GWU Data Science Association. Founder, DataPol Club.</p>
+            <span class="school">The George Washington University</span>
+          </div><div class="resume-item mb-4">
+            <span class="date"><span class="icon-calendar"></span> Completed Nov 2024</span>
+            <h3>BS Physics</h3>
+            <p>Research on ATLAS Open Data (CERN): rebuilt the Higgs diphoton analysis.</p>
+            <span class="school">Ludwig Maximilian University of Munich</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <h2 class="mb-5">Experience</h2>
+          <div class="resume-item mb-4">
+            <span class="date"><span class="icon-calendar"></span> Oct 2026 - present</span>
+            <h3>Graduate Research Assistant</h3>
+            <p>Optical-domain computing with Profs. Guru Venkataramani and Suresh Subramaniam. Preliminary: up to 80% lower energy and latency for a MIMO algorithm. <a href="p/pact.html">Project <i class="icon-chevron-right"></i></a></p>
+            <span class="school">GWU Electrical and Computer Engineering</span>
+          </div><div class="resume-item mb-4">
+            <span class="date"><span class="icon-calendar"></span> Jun 2026 - present</span>
+            <h3>Research Assistant (remote)</h3>
+            <p>With Prof. Cantay Caliskan. Built the image and validation pipelines behind a multimodal study of 3,500 presidential meeting videos, accepted at SPSA 2027. <a href="p/seeing-diplomacy.html">Project <i class="icon-chevron-right"></i></a></p>
+            <span class="school">University of Rochester</span>
+          </div><div class="resume-item mb-4">
+            <span class="date"><span class="icon-calendar"></span> Jan 2026 - present</span>
+            <h3>Builder, SignalOS</h3>
+            <p>AI platform that reads the news through a model and turns it into signals for prediction markets. React, FastAPI, PostgreSQL. <a href="p/signalos.html">Project <i class="icon-chevron-right"></i></a></p>
+            <span class="school">Independent project</span>
+          </div><div class="resume-item mb-4">
+            <span class="date"><span class="icon-calendar"></span> Apr 2024 - Nov 2024</span>
+            <h3>Research Assistant</h3>
+            <p>Rebuilt the 2015-2016 Higgs diphoton analysis: up to 20× faster processing, about 50% more usable data. <a href="p/atlas.html">Project <i class="icon-chevron-right"></i></a></p>
+            <span class="school">LMU Munich, ATLAS Open Data (CERN)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="site-section bg-light" id="section-about">
+    <div class="container">
+      <div class="row mb-5 justify-content-center">
+        <div class="col-lg-8">
+          <div class="section-heading"><h2>About <strong>Me</strong></h2></div>
+          <p class="lead">I&#39;m from Turkey and have lived across the Middle East, Europe and the US. I follow the region&#39;s politics closely and read the same event in Turkish, English and German news.</p><p class="">I care about getting to the ground truth, under any circumstance. So I measure it: how leaders behave on camera, how violence is distributed, what the news said before the market moved.</p><p class="">Physics at LMU Munich and data science at GW are how I do it.</p>
+          <p class="mt-4">
+            <a href="#section-contact" class="btn btn-primary px-4 py-2 btn-sm smoothscroll">Get in touch</a>
+            <a href="files/Ilgaz_Kuscu_CV.pdf" class="btn btn-secondary px-4 py-2 btn-sm" data-cv>Download CV</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="site-section" id="section-contact">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12 mb-5"><div class="section-heading text-center"><h2>Get <strong>In Touch</strong></h2></div></div>
+        <div class="col-md-7 mb-5 mb-md-0">
+          <h3 class="mb-5">Get In Touch</h3>
+          <p class="lead">Research collaboration, PhD conversations for Fall 2027, data science and AI roles.</p>
+          <a href="mailto:ilgazkuscu@gmail.com" class="btn btn-primary px-4 py-2">Send Message</a>
+        </div>
+        <div class="col-md-5 ps-md-5">
+          <h3 class="mb-5">My Contact Details</h3>
+          <ul class="site-contact-details">
+            <li><span class="text-uppercase">Email</span><a href="mailto:ilgazkuscu@gmail.com">ilgazkuscu@gmail.com</a></li>
+            <li><span class="text-uppercase">LinkedIn</span><a href="https://www.linkedin.com/in/ilgazkuscu">linkedin.com/in/ilgazkuscu</a></li>
+            <li><span class="text-uppercase">GitHub</span><a href="https://github.com/ilgazkuscu">github.com/ilgazkuscu</a></li>
+            <li><span class="text-uppercase">Address</span>Washington, DC <br>United States</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row mb-5">
+        <p class="col-12 text-center">
+          Copyright &copy; <span class="js-year">2026</span> All rights reserved | This template is made with <i class="icon-heart text-danger" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank" class="text-primary">Colorlib</a>
+        </p>
+      </div>
+      <div class="row mb-5">
+        <div class="col-md-12 text-center">
           <p>
-            Physics-trained data scientist with a CERN background. I build
-            analytics platforms, AI workflows, forecasting systems, and
-            machine-learning products.
-          </p>
-          <p class="skill-heading">Core strengths</p>
-          <div class="skill-tags">
-            <span>Data engineering</span><span>Data quality</span
-            ><span>AI systems</span><span>Forecasting</span
-            ><span>Physics research</span>
-          </div>
-          <nav>
-            <a href="#signal">Explore projects ↓</a
-            ><a
-              href="https://www.linkedin.com/in/ilgazkuscu"
-              target="_blank"
-              rel="noreferrer"
-              >LinkedIn ↗</a
-            ><a
-              href="https://github.com/ilgazkuscu"
-              target="_blank"
-              rel="noreferrer"
-              >GitHub ↗</a
-            >
-          </nav>
-        </div>
-        <aside class="portrait">
-          <img src="headshot.png" alt="Ilgaz Kuscu" />
-        </aside>
-      </section>
-      <section id="signal">
-        <small>AI ANALYTICS PLATFORM</small>
-        <h2>SignalOS</h2>
-        <h3>
-          A geopolitical headline can reprice a market before a human analyst
-          has read the second source.
-        </h3>
-        <dl>
-          <dt>Built</dt>
-          <dd>
-            Reads news, watches prediction markets, and highlights important
-            signals with evidence.
-          </dd>
-          <dt>Result</dt>
-          <dd>
-            Preserves the source-backed sequence behind each belief update and
-            compares it with the outside market view.
-          </dd>
-          <dt>Why it matters</dt>
-          <dd>
-            Turns scattered headlines into a decision-ready view of what changed
-            and why.
-          </dd>
-        </dl>
-        <p class="skill-heading">Skills &amp; techniques used</p>
-        <div class="skill-tags">
-          <span>AI systems</span><span>LLM evaluation</span
-          ><span>Data engineering</span><span>API integration</span
-          ><span>Backtesting</span>
-        </div>
-        <p class="tools">Next.js · TypeScript · Python · FastAPI</p>
-        <a
-          class="primary"
-          href="https://signalos-showcase.vercel.app/showcase"
-          target="_blank"
-          rel="noreferrer"
-          >Live demo ↗</a
-        >
-        <a
-          href="https://github.com/ilgazkuscu/SignalOS"
-          target="_blank"
-          rel="noreferrer"
-          >GitHub ↗</a
-        >
-      </section>
-      <section id="automation">
-        <small>AI WORKFLOW AUTOMATION</small>
-        <h2>AI application<br />automation</h2>
-        <h3>
-          A high-fit role can close while someone is still rebuilding the same
-          application from scratch.
-        </h3>
-        <dl>
-          <dt>Built</dt>
-          <dd>
-            Turns a candidate profile and role into tailored materials,
-            recruiter outreach, and submission steps.
-          </dd>
-          <dt>Result</dt>
-          <dd>
-            Reduced manual work with discovery, fit scoring, routing, duplicate
-            prevention, and checks.
-          </dd>
-          <dt>Why it matters</dt>
-          <dd>
-            Shows how AI can support a full workflow, not just generate text.
-          </dd>
-        </dl>
-        <p class="skill-heading">Skills &amp; techniques used</p>
-        <div class="skill-tags">
-          <span>AI agents</span><span>Workflow automation</span
-          ><span>Fit scoring</span><span>Quality checks</span
-          ><span>Process orchestration</span>
-        </div>
-        <p class="tools">
-          AI agents · APIs · Workflow automation · Structured data
-        </p>
-        <a
-          class="primary"
-          href="https://frontend-topaz-seven-028954eu8b.vercel.app/auto-apply?present=1"
-          target="_blank"
-          rel="noreferrer"
-          >Live demo ↗</a
-        >
-      </section>
-      <section id="cern">
-        <small>SCIENTIFIC COMPUTING</small>
-        <h2>CERN / ATLAS<br />Higgs analysis</h2>
-        <h3>
-          Where physics meets data engineering: reconstructing the Higgs signal
-          from high-energy collision data.
-        </h3>
-        <dl>
-          <dt>Built</dt>
-          <dd>
-            Validated ATLAS Open Data and reproduced the Higgs boson signal.
-          </dd>
-          <dt>Result</dt>
-          <dd>
-            Explored Higgs-to-diphoton and four-lepton workflows, compared
-            pandas with Awkward Array, and tested the effect of individual event
-            selections.
-          </dd>
-          <dt>Why it matters</dt>
-          <dd>
-            Shows I can work where physics, data quality, and engineering meet
-            to recover reliable signals from complex data.
-          </dd>
-        </dl>
-        <p class="skill-heading">Skills &amp; techniques used</p>
-        <div class="skill-tags">
-          <span>Particle physics</span><span>Data quality</span
-          ><span>Data engineering</span><span>Reproducible research</span
-          ><span>Performance optimization</span>
-        </div>
-        <div
-          class="higgs-explorer"
-          id="higgsExplorer"
-          aria-label="Interactive Higgs explorer"
-        >
-          <div class="higgs-top">
-            <div>
-              <small>INTERACTIVE EDUCATIONAL SIMULATION</small>
-              <h4>Play with the Higgs</h4>
-              <p>
-                Choose a decay channel, set a beam energy, then accumulate
-                simulated collision events.
-              </p>
-            </div>
-            <span class="higgs-status" id="peakStatus"
-              >More collisions → clearer signal</span
-            >
-          </div>
-          <div class="higgs-stage" aria-hidden="true">
-            <span class="beam left"></span><span class="beam right"></span
-            ><span class="proton left"></span><span class="proton right"></span
-            ><span class="collision"></span><span class="track one"></span
-            ><span class="track two"></span><span class="track three"></span
-            ><span class="track four"></span>
-          </div>
-          <div class="higgs-controls">
-            <div class="energy-control">
-              <label for="beamEnergy"
-                >Beam energy
-                <span class="energy-readout" id="energyValue"
-                  >13 TeV</span
-                ></label
-              ><input
-                id="beamEnergy"
-                type="range"
-                min="7"
-                max="14"
-                value="13"
-                step="1"
-              />
-            </div>
-            <button class="higgs-button" id="runHiggs" type="button">
-              Run collisions
-            </button>
-          </div>
-          <div class="channel-row" role="group" aria-label="Decay channel">
-            <span class="channel-label">Decay channel</span
-            ><button
-              type="button"
-              class="channel"
-              data-channel="diphoton"
-              aria-pressed="true"
-            >
-              Diphoton γγ</button
-            ><button
-              type="button"
-              class="channel"
-              data-channel="fourlepton"
-              aria-pressed="false"
-            >
-              Four leptons 4ℓ
-            </button>
-          </div>
-          <div class="higgs-histogram">
-            <div class="higgs-histogram-head">
-              <span><strong id="eventCount">0</strong> simulated events</span
-              ><span>Invariant mass distribution</span>
-            </div>
-            <canvas
-              aria-label="Simulated invariant mass histogram with a Higgs-like peak near 125 GeV"
-            ></canvas>
-          </div>
-          <p class="higgs-note">
-            <b>How to read this:</b> more simulated collisions make the peak
-            near 125 GeV easier to see. This is a portfolio interaction inspired
-            by the analysis workflow, not a real ATLAS event display.
+            <a href="https://www.linkedin.com/in/ilgazkuscu" class="social-item" aria-label="LinkedIn"><span class="icon-linkedin2" aria-hidden="true"></span></a>
+            <a href="https://github.com/ilgazkuscu" class="social-item" aria-label="GitHub" style="display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+            <a href="mailto:ilgazkuscu@gmail.com" class="social-item social-svg" style="display:inline-flex;align-items:center;justify-content:center" aria-label="Email"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg></a>
           </p>
         </div>
-        <p class="tools">Python · pandas · NumPy · ATLAS Open Data</p>
-        <a
-          class="primary"
-          href="https://github.com/ilgazkuscu/CERN-THESIS"
-          target="_blank"
-          rel="noreferrer"
-          >GitHub ↗</a
-        >
-        <a
-          href="https://github.com/ilgazkuscu/CERN-THESIS/blob/main/notebooks/canonical/02-hyy-diphoton.ipynb"
-          target="_blank"
-          rel="noreferrer"
-          >Notebook ↗</a
-        >
-      </section>
-      <section id="housing">
-        <small>MARKET ANALYSIS</small>
-        <h2>U.S. housing<br />market analysis</h2>
-        <h3>
-          A city can add listings and still become less affordable, making raw
-          supply counts a misleading signal.
-        </h3>
-        <dl>
-          <dt>Built</dt>
-          <dd>Combined metro-level listing data with Census indicators.</dd>
-          <dt>Result</dt>
-          <dd>
-            Compared 2024 metro-level house-price and supply indicators in an R
-            Markdown analysis.
-          </dd>
-          <dt>Why it matters</dt>
-          <dd>Turns messy real-world data into a clear market insight.</dd>
-        </dl>
-        <p class="skill-heading">Skills &amp; techniques used</p>
-        <div class="skill-tags">
-          <span>Data quality</span><span>Data integration</span
-          ><span>R Markdown</span><span>Exploratory analysis</span
-          ><span>Market analysis</span>
-        </div>
-        <p class="tools">R · R Markdown · housing indicators</p>
-        <a
-          class="primary"
-          href="https://github.com/ilgazkuscu/housing-price-vs-supply-2024"
-          target="_blank"
-          rel="noreferrer"
-          >GitHub ↗</a
-        >
-      </section>
-      <section id="ab">
-        <small>GROWTH ANALYTICS · SOURCE CONSOLIDATION PENDING</small>
-        <h2>Marketing<br />A/B test analysis</h2>
-        <h3>
-          A campaign can look successful in a dashboard even when the lift is
-          just statistical noise.
-        </h3>
-        <dl>
-          <dt>Built</dt>
-          <dd>
-            Preserved a portfolio summary of an ad-versus-PSA experiment while
-            the original analysis source is being located.
-          </dd>
-          <dt>Result</dt>
-          <dd>No public, reproducible result is currently claimed.</dd>
-          <dt>Why it matters</dt>
-          <dd>
-            The project stays unpinned until its data, assumptions, and
-            statistical tests can be reproduced.
-          </dd>
-        </dl>
-        <p class="skill-heading">Skills &amp; techniques used</p>
-        <div class="skill-tags">
-          <span>Experiment analysis</span><span>Statistical inference</span
-          ><span>Conversion analytics</span><span>Business impact</span
-          ><span>Data storytelling</span>
-        </div>
-        <p class="tools">Python · Experiment analysis · Statistical testing</p>
-      </section>
-      <section id="gdp">
-        <small>FORECASTING · REPOSITORY PREPARED LOCALLY</small>
-        <h2>U.S. GDP<br />nowcasting</h2>
-        <h3>
-          The value of a GDP forecast is highest before the official release,
-          when leaders still have time to act.
-        </h3>
-        <dl>
-          <dt>Built</dt>
-          <dd>
-            Compared naive, ARIMA, and ARIMAX baselines using industrial
-            production, retail sales, and initial unemployment claims.
-          </dd>
-          <dt>Result</dt>
-          <dd>
-            Prepared a tested local repository around the original team notebook
-            and its three-indicator FRED pipeline.
-          </dd>
-          <dt>Why it matters</dt>
-          <dd>
-            Shows the baseline clearly while documenting that current FRED data
-            is not a vintage-aware real-time backtest.
-          </dd>
-        </dl>
-        <p class="skill-heading">Skills &amp; techniques used</p>
-        <div class="skill-tags">
-          <span>Time-series forecasting</span><span>Economic analysis</span
-          ><span>Model validation</span><span>Macroeconomic data</span
-          ><span>Decision support</span>
-        </div>
-        <p class="tools">Python · ARIMA/ARIMAX · statsmodels</p>
-      </section>
-      <section id="accidents">
-        <small>OPERATIONAL RISK DASHBOARD</small>
-        <h2>U.S. accident<br />severity prediction</h2>
-        <h3>
-          Built with one goal: turn national crash data into earlier safety
-          signals that could help make American roads safer and save lives.
-        </h3>
-        <dl>
-          <dt>Built</dt>
-          <dd>
-            A machine-learning model and interactive dashboard for severity
-            patterns.
-          </dd>
-          <dt>Result</dt>
-          <dd>
-            The current sampled baseline reports <b>0.664 F1</b> and
-            <b>0.766 ROC AUC</b>; temporal and geographic holdouts remain future
-            validation work.
-          </dd>
-          <dt>Why it matters</dt>
-          <dd>Turns national-scale data into a usable decision tool.</dd>
-        </dl>
-        <p class="skill-heading">Skills &amp; techniques used</p>
-        <div class="skill-tags">
-          <span>Machine learning</span><span>Risk modeling</span
-          ><span>Large-scale data</span><span>Model evaluation</span
-          ><span>Interactive dashboards</span>
-        </div>
-        <p class="tools">
-          Python · Random Forest · scikit-learn · Plotly Dash
-        </p>
-        <a
-          class="primary"
-          href="https://us-accident-dashboard-900674456860.us-east1.run.app/"
-          target="_blank"
-          rel="noreferrer"
-          >Live demo ↗</a
-        >
-        <a
-          href="https://github.com/ilgazkuscu/US-Accidents-2016-2023-"
-          target="_blank"
-          rel="noreferrer"
-          >GitHub ↗</a
-        >
-      </section>
-      <section class="contact" id="contact">
-        <small>CONTACT</small>
-        <h2>Build systems that make the next decision <i>clearer.</i></h2>
-        <p>
-          Interested in data products, AI workflows, forecasting, and applied
-          research where better evidence changes what people can do next.
-        </p>
-        <div class="skill-tags">
-          <span>Data products</span><span>AI workflows</span
-          ><span>Forecasting</span><span>Applied research</span>
-        </div>
-        <a class="primary" href="mailto:ilgazkuscu@gmail.com">Email Ilgaz ↗</a>
-        <a
-          href="https://www.linkedin.com/in/ilgazkuscu"
-          target="_blank"
-          rel="noreferrer"
-          >LinkedIn ↗</a
-        >
-      </section>
-    </main>
-    <script>
-      (() => {
-        const deck = document.querySelector("main"),
-          slides = [...document.querySelectorAll("section")],
-          reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
-        document.addEventListener("keydown", (e) => {
-          if (
-            [
-              "ArrowDown",
-              "PageDown",
-              "ArrowUp",
-              "PageUp",
-              "Home",
-              "End",
-            ].includes(e.key)
-          ) {
-            const i = Math.max(
-                0,
-                slides.findIndex((s) => {
-                  const r = s.getBoundingClientRect();
-                  return (
-                    r.top < deck.clientHeight * 0.55 &&
-                    r.bottom > deck.clientHeight * 0.45
-                  );
-                }),
-              ),
-              go = (n) => {
-                e.preventDefault();
-                slides[n]?.scrollIntoView({
-                  behavior: reduce ? "auto" : "smooth",
-                });
-              };
-            if (["ArrowDown", "PageDown"].includes(e.key))
-              go(Math.min(i + 1, slides.length - 1));
-            if (["ArrowUp", "PageUp"].includes(e.key)) go(Math.max(i - 1, 0));
-            if (e.key === "Home") go(0);
-            if (e.key === "End") go(slides.length - 1);
-          }
-        });
-      })();
-    </script>
-    <script type="module" src="/higgs-explorer.js"></script>
-  </body>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap/5.3.8/js/bootstrap.bundle.min.js?v=3.0.3"></script>
+  <script src="js/main.min.js?v=3.0.3"></script>
+  <script src="js/site.js"></script>
+</body>
 </html>
