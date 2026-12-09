@@ -140,3 +140,8 @@
 .paper-cover{display:block;width:100%;height:200px;object-fit:cover;object-position:center 12%}
 .venue-logo{position:absolute;left:14px;bottom:14px;height:40px;width:auto;background:#fff;border-radius:4px;padding:4px 6px}
 .site-footer .social-item{vertical-align:middle}
+.research-lead{max-width:760px;margin-left:auto;margin-right:auto}
+.research-h{font-size:1.15rem;font-weight:500;margin-bottom:.6rem}
+.research-threads p{font-size:.98rem}
+.research-next{font-weight:500}
+.research-tools{font-size:.95rem}

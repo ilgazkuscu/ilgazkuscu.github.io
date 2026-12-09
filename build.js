@@ -11,7 +11,8 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const byId = Object.fromEntries(S.projects.map((p) => [p.id, p]));
 const paperIds = new Set(S.publications.map((p) => p.project).filter(Boolean));
-const portfolio = S.projects.filter((p) => !paperIds.has(p.id));
+const portfolio = S.projects.filter((p) => !paperIds.has(p.id)).sort((a, b) => (S.portfolioOrder || []).indexOf(a.id) - (S.portfolioOrder || []).indexOf(b.id));
+if (S.paperOrder) S.publications.sort((a, b) => S.paperOrder.indexOf(a.project) - S.paperOrder.indexOf(b.project));
 const art = (id, h = 300) => (T[id] ? T[id](h) : T["imf-geopulse"](h));
 const logoImg = (p, base) => `<picture><source srcset="${base || ""}${esc(p.logo.replace(/\.(png|jpg)$/, ".webp"))}" type="image/webp"><img class="cover-full" src="${base || ""}${esc(p.logo)}" alt="${esc(p.badge || p.title)}" loading="lazy" style="${p.logoFit ? `object-fit:${p.logoFit};padding:${p.logoPad ?? "8%"};` : ""}${p.logoBg ? `background:${p.logoBg};` : ""}${p.logoPos ? `object-position:${p.logoPos};` : ""}"></picture>`;
 const cover = (id, h, base) => { const p = byId[id] || {}; return p.logo ? logoImg(p, base) : art(id, h) + (p.badge ? `<span class="cover-badge">${esc(p.badge)}</span>` : ""); };
@@ -70,7 +71,7 @@ function navbar(base) {
       </button>
       <div class="collapse navbar-collapse justify-content-md-center" id="navbarsExample09">
         <ul class="navbar-nav">
-          ${link("section-home", "Home")}${link("section-portfolio", "Portfolio")}${link("section-papers", "Papers")}${link("section-resume", "Resume")}${link("section-about", "About")}${link("section-contact", "Contact")}
+          ${link("section-home", "Home")}${link("section-research", "Research")}${link("section-papers", "Papers")}${link("section-portfolio", "Portfolio")}${link("section-resume", "Resume")}${link("section-about", "About")}${link("section-contact", "Contact")}
         </ul>
       </div>
       ${toggle}
@@ -157,6 +158,23 @@ function home() {
   </section>`;
 
   const au = (a) => a.map((n) => (n === p.name ? `<b>${esc(n)}</b>` : esc(n))).join(", ");
+  const R = S.research;
+  const research = `<section class="site-section" id="section-research">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="section-heading text-center mb-4"><h2>My <strong>Research</strong></h2></div>
+          <p class="lead text-center research-lead">${esc(R.lead)}</p>
+          <div class="row research-threads mt-5">
+            ${R.threads.map((t) => `<div class="col-md-4 mb-4"><h3 class="research-h">${esc(t.title)}</h3><p>${esc(t.text)}</p><a class="plink" href="${esc(t.href)}">${esc(t.cta)} <i class="icon-chevron-right" aria-hidden="true"></i></a></div>`).join("")}
+          </div>
+          <p class="research-next text-center mt-3 mb-1">${esc(R.next)}</p>
+          <p class="research-tools text-center text-muted mb-0">${esc(R.tools)}</p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
   const papers = `<section class="site-section bg-light" id="section-papers">
     <div class="container">
       ${sectionHeading("Featured", "Papers")}
@@ -245,6 +263,7 @@ function home() {
   ${navbar("")}
   <main id="main-content">
   ${hero}
+  ${research}
   ${papers}
   ${stack}
   ${portfolioSec}

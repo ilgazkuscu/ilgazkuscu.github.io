@@ -251,6 +251,19 @@ window.SITE = {
     }
   ],
 
+  research: {
+    lead: "I study how states and armed groups behave, using records that were never treated as data before: meeting videos, conflict event logs and evacuation maps.",
+    threads: [
+      { title: "Diplomacy on camera", text: "How leaders act in bilateral meetings, measured from 3,500 videos. Within a leader, facial and verbal positivity are unrelated (r = 0.03), so transcripts miss a separate channel.", href: "p/paper-seeing-diplomacy.html", cta: "Paper" },
+      { title: "The shape of violence", text: "How the size distribution of violent events changes during a war, and whether it moves with the space left to civilians in Gaza.", href: "p/paper-power-laws.html", cta: "Paper" },
+      { title: "News before markets", text: "Whether shifts in news language show up before prediction-market prices move.", href: "p/signalos.html", cta: "Project" }
+    ],
+    next: "Next, I want to use the timing of evacuation orders and summits as natural experiments, to move from correlation to cause.",
+    tools: "From physics I bring the tools: maximum likelihood, power laws, Markov chains, and the habit of trying to break my own results."
+  },
+  paperOrder: ["seeing-diplomacy", "conflict-power-laws", null, "pact"],
+  portfolioOrder: ["signalos", "portwatch", "imf-geopulse", "oasis", "gdp-nowcast", "applyos", "atlas"],
+
   publications: [
     {
       kind: "Conference paper",
