@@ -225,7 +225,7 @@ function home() {
       <div class="row mb-5 justify-content-center">
         <div class="col-lg-8">
           <div class="section-heading"><h2>About <strong>Me</strong></h2></div>
-          ${S.about.map((t, i) => `<p class="${i ? "" : "lead"}">${esc(t)}</p>`).join("")}
+          <ul class="about-bullets">${S.about.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
           <ul class="community-list">
             ${(S.community || []).map((x) => `<li><strong>${esc(x.name)}</strong>${x.tag ? ` <span class="community-tag">${esc(x.tag)}</span>` : ""}<br>${esc(x.text)}</li>`).join("")}
           </ul>
