@@ -31,8 +31,8 @@ window.SITE = {
   ],
 
   about: [
-    "I'm from Turkey and have lived in the Middle East, Germany and the US. I read the same event in Turkish, English and German news.",
-    "I look for the ground truth in data, under any circumstance: news, crises, markets, math. So I measure it: how leaders behave on camera, how violence is distributed, what the news said before the market moved. Physics at LMU Munich and data science at GW are how I do it.",
+    "Born in Manisa, Turkey, I moved to Germany for university in 2017 and now live in the US. I follow events in North America, Europe and the Middle East closely and compare how each side reports them.",
+    "Physics taught me to read data, much like mathematics, as a language for understanding the world. Ten channels repeating one source are not ten independent measurements, so I look for the ground truth under any circumstance, in news, crises, markets and math. I measure how leaders behave on camera, how violence is distributed, and what the news said before the market moved.",
     "Four languages and counting, Spanish is the newest. In DC you will find me at Station DC and Data2DC, meeting the people who work with data here."
   ],
 
