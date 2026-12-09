@@ -21,6 +21,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Build pages from content.js
+        run: node build.js
+
       - name: Assemble static site
         run: |
           mkdir -p _site

@@ -6,4 +6,4 @@ Source for [ilgazkuscu.github.io](https://ilgazkuscu.github.io), built on the Co
 - `build.js` turns it into `index.html`, the project decks `p/<id>.html` and the paper pages `p/paper-<id>.html`.
 - `signalos/` is the separate SignalOS page.
 
-Edit `content.js`, then run `npm run build` and commit the generated files. `npm test` rebuilds and fails if the committed HTML is out of date.
+To change any text, edit `content.js` on GitHub (pencil icon) and commit. The deploy workflow runs `node build.js` and publishes the result, so the generated HTML does not need to be committed by hand.
