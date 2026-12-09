@@ -314,6 +314,9 @@ function detail(p) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(p.title)} | Ilgaz Kuscu</title>
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilgazkuscu.github.io/p/${p.id}.html">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(p.logo || "img/ilgaz-hero.jpg")}">
   <meta name="description" content="${esc(D.cover.text)}">
   <meta name="author" content="Ilgaz Kuscu">
   <meta property="og:title" content="${esc(p.title)} | Ilgaz Kuscu">
@@ -403,7 +406,13 @@ function paperPage(pub) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(pub.title)}</title>
+  <title>${esc(pub.title)} | Ilgaz Kuscu</title>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${esc(pub.title)}">
+  <meta property="og:description" content="${esc((P.abstract || pub.line || pub.title).slice(0, 200))}">
+  <meta property="og:url" content="https://ilgazkuscu.github.io/p/paper-${P.pid}.html">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(pub.cover && !/\.svg$/.test(pub.cover) ? pub.cover : "img/ilgaz-hero.jpg")}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="${esc((P.abstract || pub.title).slice(0, 300))}">
   <meta name="citation_title" content="${esc(pub.title)}">
   ${pub.authors.map((a) => `<meta name="citation_author" content="${esc(a)}">`).join("\n  ")}
