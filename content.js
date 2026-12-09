@@ -16,6 +16,7 @@ window.SITE = {
     links: {
       github: "https://github.com/ilgazkuscu",
       linkedin: "https://www.linkedin.com/in/ilgazkuscu",
+      orcid: "https://orcid.org/0009-0006-0860-7327",
       cv: "files/Ilgaz_Kuscu_CV.pdf"
     }
   },
