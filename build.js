@@ -147,7 +147,7 @@ function home() {
           ${portfolio.map((x) => `<div class="single-portfolio col-sm-4 all ${slug(x.category)}">
             <div class="relative">
               <div class="thumb"><div class="overlay overlay-bg"></div>${cover(x.id)}</div>
-              <a href="p/${x.id}.html" class="plink" aria-label="Open project: ${esc(x.title)}"><div class="middle"><div class="text align-self-center d-flex">View project</div></div></a>
+              <a href="p/project-${x.id}.html" class="plink" aria-label="Open project: ${esc(x.title)}"><div class="middle"><div class="text align-self-center d-flex">View project</div></div></a>
             </div>
             <div class="p-inner"><h3>${esc(x.title)}</h3><div class="cat">${esc(x.category)}</div></div>
           </div>`).join("")}
@@ -465,5 +465,48 @@ function paperPage(pub) {
 fs.writeFileSync("index.html", home());
 fs.mkdirSync("p", { recursive: true });
 for (const p of S.projects) fs.writeFileSync(`p/${p.id}.html`, detail(p));
+// ---------- p/project-<id>.html: arXiv-style project page ----------
+function projectPage(p) {
+  const M = (S.projectPages || {})[p.id] || {};
+  const ok = (t) => t && !/^To be defined|^Scope to be defined/.test(t);
+  const abs = [ok(p.question) ? p.question : "", ok(p.data) ? "Data: " + p.data : "", ok(p.method) ? p.method : ""].filter(Boolean).join(" ");
+  const fig = M.img ? `<figure class="pp-fig"><img class="pp-photo" src="../${esc(M.img[0])}" alt="${esc(M.img[1])}" loading="lazy"><figcaption><b>Figure 1:</b> ${esc(M.img[2])}</figcaption></figure>` : "";
+  const secs = [["Key result", p.results], ["Limits", p.limitations]].filter((s) => s[1] && !/^Not started|^Starts /.test(s[1]));
+  const links = [M.code ? `<a href="${esc(M.code)}">Code</a>` : "", S.decks[p.id] ? `<a href="${p.id}.html">Slides</a>` : "", p.id === "signalos" ? `<a href="https://projectzero-dashboard.vercel.app/showcase">Dashboard</a>` : ""].filter(Boolean).join("");
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(p.title)} | Ilgaz Kuscu</title>
+  <meta name="description" content="${esc(p.summary)}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${esc(p.title)} | Ilgaz Kuscu">
+  <meta property="og:description" content="${esc(p.summary)}">
+  <meta property="og:url" content="https://ilgazkuscu.github.io/p/project-${p.id}.html">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(M.img ? M.img[0] : p.logo || "img/ilgaz-hero.jpg")}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/paper.css">
+</head>
+<body>
+  <header class="pp-top"><a href="../index.html#section-portfolio">Ilgaz Kuscu</a><span class="pp-links">${links}<a href="../index.html#section-portfolio">All projects</a></span></header>
+  <main class="pp">
+    <p class="pp-status">${esc(p.category)}. ${esc(M.status || "")}</p>
+    <h1>${esc(p.title)}</h1>
+    <div class="pp-authors"><span class="pp-author"><span class="pp-name me">Ilgaz Kuscu</span>${M.aff ? `<span class="pp-aff">${esc(M.aff)}</span>` : ""}</span></div>
+    <h6 class="pp-abs-h">Abstract</h6>
+    <p class="pp-abs">${esc(abs || p.summary)}</p>
+    ${fig}
+    ${secs.map((s, i) => `<section class="pp-sec"><h2>${i + 1} ${esc(s[0])}</h2><p>${esc(s[1])}</p></section>`).join("")}
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });</script>
+</body>
+</html>
+`;
+}
+for (const p of portfolio) fs.writeFileSync(`p/project-${p.id}.html`, projectPage(p));
 for (const pub of S.publications) fs.writeFileSync(`p/paper-${S.paperPages[pub.project || "permission-history"].pid}.html`, paperPage(pub));
 console.log(`built index.html and ${S.projects.length} project pages`);

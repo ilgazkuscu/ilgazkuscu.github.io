@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATLAS Higgs Diphoton Analysis | Ilgaz Kuscu</title>
+  <meta name="description" content="Rebuilding the 2015-2016 Higgs to two photons analysis as a fast, reusable workflow.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ATLAS Higgs Diphoton Analysis | Ilgaz Kuscu">
+  <meta property="og:description" content="Rebuilding the 2015-2016 Higgs to two photons analysis as a fast, reusable workflow.">
+  <meta property="og:url" content="https://ilgazkuscu.github.io/p/project-atlas.html">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/img/projects/atlas-diphoton.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/paper.css">
+</head>
+<body>
+  <header class="pp-top"><a href="../index.html#section-portfolio">Ilgaz Kuscu</a><span class="pp-links"><a href="https://github.com/ilgazkuscu/CERN-THESIS">Code</a><a href="atlas.html">Slides</a><a href="../index.html#section-portfolio">All projects</a></span></header>
+  <main class="pp">
+    <p class="pp-status">Physics and Computing. Completed November 2024.</p>
+    <h1>ATLAS Higgs Diphoton Analysis</h1>
+    <div class="pp-authors"><span class="pp-author"><span class="pp-name me">Ilgaz Kuscu</span><span class="pp-aff">LMU Munich, ATLAS Open Data</span></span></div>
+    <h6 class="pp-abs-h">Abstract</h6>
+    <p class="pp-abs">Can a published particle physics analysis be rebuilt as a transparent workflow that anyone can rerun on open data? Data: ATLAS Open Data, 2015-2016 proton collisions at 13 TeV, 10 fb⁻¹. Refactored event processing for hierarchical data with Awkward Array in place of pandas, and built an automated validation pipeline for pre-release ATLAS Open Data.</p>
+    <figure class="pp-fig"><img class="pp-photo" src="../img/projects/atlas-diphoton.png" alt="Diphoton invariant mass spectrum with signal plus background fit" loading="lazy"><figcaption><b>Figure 1:</b> Diphoton invariant-mass spectrum from ATLAS Open Data (13 TeV, 10 fb$^{-1}$) after photon identification, transverse-momentum, isolation and pseudorapidity cuts, with a fourth-order polynomial background and a signal-plus-background fit at $m_H = 125$ GeV. The lower panel shows data minus background.</figcaption></figure>
+    <section class="pp-sec"><h2>1 Key result</h2><p>Reconstructed the diphoton invariant-mass spectrum and fitted a signal-plus-background model with the Higgs peak near 125 GeV. During the project the Awkward Array rewrite ran up to 20× faster than the pandas workflow, and the quality fixes kept about 50% more usable events.</p></section><section class="pp-sec"><h2>2 Limits</h2><p>A reproduction of a known result on open data, not a new physics measurement. The speed-up was measured on the LMU cluster; the public repository does not yet contain a reproducible benchmark.</p></section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });</script>
+</body>
+</html>

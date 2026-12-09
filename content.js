@@ -164,10 +164,10 @@ window.SITE = {
       metrics: [{ v: "20×", l: "faster processing, best case" }, { v: "50%", l: "more usable data" }, { v: "125 GeV", l: "diphoton mass peak reconstructed" }],
       question: "Can a published particle physics analysis be rebuilt as a transparent workflow that anyone can rerun on open data?",
       method: "Refactored event processing for hierarchical data with Awkward Array in place of pandas, and built an automated validation pipeline for pre-release ATLAS Open Data.",
-      data: "ATLAS Open Data, 2015-2016 proton collisions, billions of events.",
+      data: "ATLAS Open Data, 2015-2016 proton collisions at 13 TeV, 10 fb⁻¹.",
       contribution: "I rewrote the event-processing pipeline and built the validation workflow. Validation found that newly processed datasets produced fewer usable events and weaker fits, which led to stronger quality filtering.",
-      results: "Processing up to 20× faster than the original pandas workflow. About 50% more usable data after the quality fixes. Separated the weak Higgs signal from background and reconstructed the diphoton mass peak near 125 GeV.",
-      limitations: "A reproduction of a known result on open data, not a new physics measurement.",
+      results: "Reconstructed the diphoton invariant-mass spectrum and fitted a signal-plus-background model with the Higgs peak near 125 GeV. During the project the Awkward Array rewrite ran up to 20× faster than the pandas workflow, and the quality fixes kept about 50% more usable events.",
+      limitations: "A reproduction of a known result on open data, not a new physics measurement. The speed-up was measured on the LMU cluster; the public repository does not yet contain a reproducible benchmark.",
       reproducibility: "Built for reruns and scrutiny on public ATLAS Open Data.",
       implications: "The habit I carry into every project: validate the data before trusting the model.",
       stack: ["Python", "uproot", "Awkward Array", "NumPy", "matplotlib", "ROOT"]
@@ -256,10 +256,19 @@ window.SITE = {
     threads: [
       { title: "Diplomacy on camera", text: "How leaders act in bilateral meetings, measured from 3,500 videos. Within a leader, facial and verbal positivity are unrelated (r = 0.03), so transcripts miss a separate channel.", href: "p/paper-seeing-diplomacy.html", cta: "Paper" },
       { title: "The shape of violence", text: "How the size distribution of violent events changes during a war, and whether it moves with the space left to civilians in Gaza.", href: "p/paper-power-laws.html", cta: "Paper" },
-      { title: "News before markets", text: "Whether shifts in news language show up before prediction-market prices move.", href: "p/signalos.html", cta: "Project" }
+      { title: "News before markets", text: "Whether shifts in news language show up before prediction-market prices move.", href: "p/project-signalos.html", cta: "Project" }
     ],
     next: "Next, I want to use the timing of evacuation orders and summits as natural experiments, to move from correlation to cause.",
     tools: "From physics I bring the tools: maximum likelihood, power laws, Markov chains, and the habit of trying to break my own results."
+  },
+  projectPages: {
+    signalos: { aff: "Independent project", code: "https://github.com/ilgazkuscu/SignalOS", status: "In active development since January 2026." },
+    portwatch: { aff: "", code: "", status: "Applied project." },
+    "imf-geopulse": { aff: "The George Washington University, capstone", code: "", status: "Starts Spring 2027." },
+    oasis: { aff: "United Nations hackathon", code: "", status: "Hackathon project." },
+    "gdp-nowcast": { aff: "", code: "", status: "Applied project." },
+    applyos: { aff: "Independent project", code: "", status: "Piloting with first users at GW." },
+    atlas: { aff: "LMU Munich, ATLAS Open Data", code: "https://github.com/ilgazkuscu/CERN-THESIS", status: "Completed November 2024.", img: ["img/projects/atlas-diphoton.png", "Diphoton invariant mass spectrum with signal plus background fit", "Diphoton invariant-mass spectrum from ATLAS Open Data (13 TeV, 10 fb$^{-1}$) after photon identification, transverse-momentum, isolation and pseudorapidity cuts, with a fourth-order polynomial background and a signal-plus-background fit at $m_H = 125$ GeV. The lower panel shows data minus background."] }
   },
   paperOrder: ["seeing-diplomacy", "conflict-power-laws", null, "pact"],
   portfolioOrder: ["signalos", "portwatch", "imf-geopulse", "oasis", "gdp-nowcast", "applyos", "atlas"],

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignalOS | Ilgaz Kuscu</title>
+  <meta name="description" content="A platform that reads the news through a model and turns it into signals for prediction markets.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SignalOS | Ilgaz Kuscu">
+  <meta property="og:description" content="A platform that reads the news through a model and turns it into signals for prediction markets.">
+  <meta property="og:url" content="https://ilgazkuscu.github.io/p/project-signalos.html">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/img/logos/signalos.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/paper.css">
+</head>
+<body>
+  <header class="pp-top"><a href="../index.html#section-portfolio">Ilgaz Kuscu</a><span class="pp-links"><a href="https://github.com/ilgazkuscu/SignalOS">Code</a><a href="signalos.html">Slides</a><a href="https://projectzero-dashboard.vercel.app/showcase">Dashboard</a><a href="../index.html#section-portfolio">All projects</a></span></header>
+  <main class="pp">
+    <p class="pp-status">Predictive Analytics. In active development since January 2026.</p>
+    <h1>SignalOS</h1>
+    <div class="pp-authors"><span class="pp-author"><span class="pp-name me">Ilgaz Kuscu</span><span class="pp-aff">Independent project</span></span></div>
+    <h6 class="pp-abs-h">Abstract</h6>
+    <p class="pp-abs">News moves prediction markets, but it arrives fragmented and in many voices. Can a system that standardizes how each outlet&#39;s language changes produce signals before the market moves? Data: News text from multiple outlets and prediction-market questions and prices. LLM-assisted extraction turns unstructured news and prediction-market information into structured signals. The system measures change in each newspaper&#39;s language, aggregates across outlets, and replays history to trace each signal to a market question and compare it with what the market did next.</p>
+    
+    <section class="pp-sec"><h2>1 Key result</h2><p>Brier score 0.068 against the market&#39;s 0.152 on the U.S.-Iran escalation, with probability gaps of up to 40 percentage points. On one Polymarket contract the model said 12% while the market priced 52%; prices later converged to 12%. Now testing on new geopolitical events.</p></section><section class="pp-sec"><h2>2 Limits</h2><p>Results so far come from one family of events. Testing on other events is the next step before the result can be called general.</p></section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });</script>
+</body>
+</html>
