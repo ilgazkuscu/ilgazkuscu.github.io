@@ -181,7 +181,7 @@ function home() {
       <div class="row">
         ${S.publications.map((x, i) => `<div class="col-lg-6 mb-4">
           <div class="case-study-item" data-aos="fade-up"${i % 2 ? ' data-aos-delay="100"' : ""}>
-            <div class="case-study-image">${x.cover ? `<picture>${/\.svg$/.test(x.cover) ? "" : `<source srcset="${esc(x.cover.replace(/\.(png|jpg)$/, ".webp"))}" type="image/webp">`}<img class="paper-cover" src="${esc(x.cover)}" alt="" loading="lazy"></picture>` : art(x.thumb, 200)}${x.venueLogo ? `<img class="venue-logo" src="${esc(x.venueLogo)}" alt="${esc(x.venue)}">` : ""}</div>
+            <div class="case-study-image">${x.cover ? `<picture>${/\.svg$/.test(x.cover) ? "" : `<source srcset="${esc(x.cover.replace(/\.(png|jpg)$/, ".webp"))}" type="image/webp">`}<img class="paper-cover" src="${esc(x.cover)}" alt="" loading="lazy"${x.coverPos ? ` style="object-position:${esc(x.coverPos)}"` : ""}></picture>` : art(x.thumb, 200)}${x.venueLogo ? `<img class="venue-logo" src="${esc(x.venueLogo)}" alt="${esc(x.venue)}">` : ""}</div>
             <div class="case-study-content">
               <span class="case-study-category">${esc(x.kind)}</span>
               <h3>${esc(x.title)}</h3>

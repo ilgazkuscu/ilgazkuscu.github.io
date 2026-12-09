@@ -287,7 +287,7 @@ window.SITE = {
       authors: ["Cantay Caliskan", "Ilgaz Kuscu"],
       title: "Seeing Diplomacy: Measuring American Presidential Behavior in 3,500 Bilateral Meeting Videos",
       venue: "Southern Political Science Association (SPSA) Annual Meeting", date: "2027",
-      status: "Accepted", thumb: "seeing-diplomacy", venueLogo: "", cover: "img/papers/sd-reagan-hussein.jpg",
+      status: "Accepted", thumb: "seeing-diplomacy", venueLogo: "img/logos/spsa.png", cover: "img/papers/sd-reagan-hussein.jpg",
       line: "A computer-vision dataset of about 3,500 bilateral meeting videos and 35,000+ photos of 1,750 world leaders.",
       abstract: "Treats presidential diplomatic video as behavioral data. A multimodal framework combining face recognition, facial emotion analysis, speech transcription and multimodal LLMs measures affect, distance, body language, hierarchy and signals of cooperation and tension, and tests whether they track the state of bilateral relations beyond what leaders say.",
       project: "seeing-diplomacy"
@@ -297,7 +297,7 @@ window.SITE = {
       authors: ["Melik Ozolcer", "Ilgaz Kuscu", "Sang Won Bae"],
       title: "Learning to Act on Permission History",
       venue: "ACL Rolling Review", date: "Oct 2026",
-      status: "Under review", thumb: "permission-history", venueLogo: "", cover: "img/papers/ph-cover.svg",
+      status: "Under review", thumb: "permission-history", venueLogo: "img/logos/acl.svg", cover: "img/papers/ph-cover.svg",
       line: "Teaching AI agents to remember which approvals still stand: act on approved work, skip what was withdrawn.",
       abstract: "",
       project: null
@@ -307,7 +307,7 @@ window.SITE = {
       authors: ["A. Suvizi", "Ilgaz Kuscu", "Guru Venkataramani"],
       title: "Polytropos: State-Aware Matrix Programming of Photonic Accelerators",
       venue: "IEEE Computer Architecture Letters (CAL)", date: "",
-      status: "In preparation", thumb: "pact", venueLogo: "", cover: "",
+      status: "In preparation", thumb: "pact", venueLogo: "img/logos/ieee.svg", cover: "img/papers/polytropos-cover.jpg", coverPos: "center 55%",
       line: "Programming photonic accelerators by hardware state, which cuts latency and energy about 80% on target workloads.",
       abstract: "",
       project: "pact"
