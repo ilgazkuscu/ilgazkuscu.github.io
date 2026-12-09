@@ -145,3 +145,6 @@
 .research-threads p{font-size:.98rem}
 .research-next{font-weight:500}
 .research-tools{font-size:.95rem}
+.community-list{list-style:none;padding:0;margin:1.75rem 0 0;border-top:1px solid var(--bs-border-color)}
+.community-list li{padding:.75rem 0;border-bottom:1px solid var(--bs-border-color)}
+.community-tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--bs-primary);margin-left:.4rem}

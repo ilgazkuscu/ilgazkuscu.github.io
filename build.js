@@ -226,6 +226,9 @@ function home() {
         <div class="col-lg-8">
           <div class="section-heading"><h2>About <strong>Me</strong></h2></div>
           ${S.about.map((t, i) => `<p class="${i ? "" : "lead"}">${esc(t)}</p>`).join("")}
+          <ul class="community-list">
+            ${(S.community || []).map((x) => `<li><strong>${esc(x.name)}</strong>${x.tag ? ` <span class="community-tag">${esc(x.tag)}</span>` : ""}<br>${esc(x.text)}</li>`).join("")}
+          </ul>
           <p class="mt-4">
             <a href="#section-contact" class="btn btn-primary px-4 py-2 btn-sm smoothscroll">Get in touch</a>
             <a href="${esc(p.links.cv)}" class="btn btn-secondary px-4 py-2 btn-sm" data-cv>Download CV</a>
