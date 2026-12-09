@@ -31,8 +31,8 @@ window.SITE = {
   ],
 
   about: [
-    "Born in Manisa, Turkey, I moved to Germany for university in 2017 and now live in the US. I follow events in North America, Europe and the Middle East closely and compare how each side reports them.",
-    "Physics taught me to read data, much like mathematics, as a language for understanding the world. Ten channels repeating one source are not ten independent measurements, so I look for the ground truth under any circumstance, in news, crises, markets and math. I measure how leaders behave on camera, how violence is distributed, and what the news said before the market moved.",
+    "I'm from Istanbul. I moved to Germany for university in 2017 and now live in the US. I follow events in North America, Europe and the Middle East closely and compare how each side reports them.",
+    "In physics a result counts only after independent measurements agree. I hold politics to the same rule: a claim has to survive sources that do not share a feed, and the data when there is one. That rule is behind everything on this page, from thousands of diplomatic videos to 9,453 conflict events.",
     "Four languages and counting, Spanish is the newest. In DC you will find me at Station DC and Data2DC, meeting the people who work with data here."
   ],
 
