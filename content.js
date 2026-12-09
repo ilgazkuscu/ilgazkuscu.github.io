@@ -31,9 +31,9 @@ window.SITE = {
   ],
 
   about: [
-    "I'm from Turkey and have lived across the Middle East, Europe and the US. I follow the region's politics closely and read the same event in Turkish, English and German news.",
-    "I care about getting to the ground truth, under any circumstance. So I measure it: how leaders behave on camera, how violence is distributed, what the news said before the market moved.",
-    "Physics at LMU Munich and data science at GW are how I do it."
+    "I'm from Turkey and have lived in the Middle East, Germany and the US. I read the same event in Turkish, English and German news.",
+    "I look for the ground truth in data, under any circumstance: news, crises, markets, math. So I measure it: how leaders behave on camera, how violence is distributed, what the news said before the market moved. Physics at LMU Munich and data science at GW are how I do it.",
+    "Four languages and counting, Spanish is the newest. In DC you will find me at Station DC and Data2DC, meeting the people who work with data here."
   ],
 
   categories: ["Predictive Analytics", "AI Automation", "Computational Social Science", "AI Systems", "Physics and Computing", "Machine Learning", "Forecasting"],
@@ -254,7 +254,7 @@ window.SITE = {
   community: [
     { name: "DataPol Club", tag: "Launching soon", text: "A GWU club where data science, international relations and history students work through ongoing crises together." },
     { name: "GW Finance Club", tag: "Member", text: "Advised the president on projects with the IMF and World Bank Group." },
-    { name: "Outside work", tag: "", text: "Piano, chess, golf and strength training. Learning Spanish." }
+    { name: "Outside work", tag: "", text: "Piano, chess, golf and strength training." }
   ],
   research: {
     lead: "I study how states and armed groups behave, using records that were never treated as data before: meeting videos, conflict event logs and evacuation maps.",
