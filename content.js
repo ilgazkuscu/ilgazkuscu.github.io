@@ -254,7 +254,7 @@ window.SITE = {
   community: [
     { name: "DataPol Club", tag: "Launching soon", text: "A GWU club where data science, international relations and history students work through ongoing crises together." },
     { name: "GW Finance Club", tag: "Member", text: "Advised the president on projects with the IMF and World Bank Group." },
-    { name: "Outside work", tag: "", text: "Golf, strength training, and following the news in Turkish, English and German." }
+    { name: "Outside work", tag: "", text: "Golf and strength training." }
   ],
   research: {
     lead: "I study how states and armed groups behave, using records that were never treated as data before: meeting videos, conflict event logs and evacuation maps.",
