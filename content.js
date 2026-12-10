@@ -260,10 +260,11 @@ window.SITE = {
     { name: "Outside work", tag: "", text: "Piano, chess, golf and strength training." }
   ],
   interests: [
-    { name: "Politics", text: "How leaders and armed groups behave in crises, measured from meeting videos, conflict event logs and evacuation maps." },
-    { name: "Information", text: "How news repeats across outlets, and when it moves before prediction-market prices." },
-    { name: "Photonics", text: "How to program optical accelerators so that reconfiguring the hardware does not dominate the cost." },
-    { name: "LLM models", text: "How language-model agents use earlier context, such as permissions a user granted and later withdrew." }
+    { name: "Political Science", text: "How leaders and armed groups behave in crises, measured from meeting videos, conflict event logs and evacuation maps." },
+    { name: "Information and Markets", text: "How news repeats across outlets, and when it moves before prediction-market prices." },
+    { name: "Physics and Networks", text: "Statistical models of collective behavior, from Higgs searches in ATLAS Open Data at CERN to power laws and fusion-fission networks in conflict." },
+    { name: "Photonic Computing", text: "How to program optical accelerators so that reconfiguring the hardware does not dominate the cost." },
+    { name: "LLM Agents", text: "How language-model agents use earlier context, such as permissions a user granted and later withdrew." }
   ],
   research: {
     lead: "Truth: whatever survives every source. In diplomacy it hides behind the official statement, in markets it is entangled with noise, in a war it sits in the tail of the distribution. I build the measurements that pull it out.",
