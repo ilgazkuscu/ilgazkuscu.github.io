@@ -260,14 +260,14 @@ window.SITE = {
     { name: "Outside work", tag: "", text: "Piano, chess, golf and strength training." }
   ],
   research: {
-    lead: "I use data to get to the ground truth of political crises: how states and armed groups behave, how violence evolves, and how information moves before people act. My work crosses political science, statistical physics and computer engineering, because each crisis question needed a tool from a different field.",
+    lead: "Truth: whatever survives every source. In diplomacy it hides behind the official statement, in markets it is entangled with noise, in a war it sits in the tail of the distribution. I build the measurements that pull it out.",
     threads: [
-      { title: "Crises and conflict", text: "Measuring what leaders do on camera, beyond what they say, and how the shape of violence shifts during a war, from meeting videos, conflict event logs and evacuation maps.", href: "#section-papers", cta: "Papers" },
-      { title: "Information and markets", text: "Weighting news for source dependence, since ten outlets repeating one source are not ten observations, and testing whether it moves before prediction-market prices.", href: "p/project-signalos.html", cta: "Project" },
-      { title: "Computing hardware", text: "As a graduate research assistant in GWU's electrical and computer engineering group, I work on photonic accelerators; a state-aware reconfiguration method cut latency and energy about 80% on target workloads.", href: "p/paper-polytropos.html", cta: "Paper" }
+      { title: "Faces, not statements", text: "What leaders do on camera when the communiqué says something else, and how the tail of violence moves during a war. Read from 3,500 meeting videos, conflict event logs and evacuation maps.", href: "#section-papers", cta: "Papers" },
+      { title: "Signal in the noise", text: "Ten outlets repeating one source are one observation. SignalOS weights the news for that, then puts its estimate up against prediction-market prices.", href: "p/project-signalos.html", cta: "Project" },
+      { title: "Light, rewired", text: "Light multiplies matrices fast; reprogramming the chip is what costs. Polytropos programs photonic accelerators by hardware state and skips redundant reconfigurations, cutting latency and energy about 80% on target workloads.", href: "p/paper-polytropos.html", cta: "Polytropos" }
     ],
     next: "Next, I want to use the timing of evacuation orders and summits as natural experiments, to move from correlation to cause.",
-    tools: "From physics I bring the tools: maximum likelihood, power laws, Markov chains, and the habit of trying to break my own results."
+    tools: "Toolkit: statistics, machine learning, computer vision and LLMs, and the habit of trying to break my own results."
   },
   projectPages: {
     signalos: { aff: "Independent project", code: "https://github.com/ilgazkuscu/SignalOS", status: "In active development since January 2026." },
