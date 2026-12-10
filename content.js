@@ -264,7 +264,7 @@ window.SITE = {
     { name: "Information and Markets", text: "How news repeats across outlets, and when it moves before prediction-market prices." },
     { name: "Physics and Networks", text: "Statistical models of collective behavior, from Higgs searches in ATLAS Open Data at CERN to power laws and fusion-fission networks in conflict." },
     { name: "Photonic Computing", text: "How to program optical accelerators so that reconfiguring the hardware does not dominate the cost." },
-    { name: "LLM Agents", text: "How language-model agents use earlier context, such as permissions a user granted and later withdrew." }
+    { name: "Data Science", text: "The pipelines and statistical models behind the other four areas, from conflict event logs and news streams to collision data." }
   ],
   research: {
     lead: "Truth: whatever survives every source. In diplomacy it hides behind the official statement, in markets it is entangled with noise, in a war it sits in the tail of the distribution. I build the measurements that pull it out.",
