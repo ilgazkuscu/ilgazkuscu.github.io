@@ -259,6 +259,12 @@ window.SITE = {
     { name: "GW Finance Club", tag: "Member", text: "Advised the president on projects with the IMF and World Bank Group." },
     { name: "Outside work", tag: "", text: "Piano, chess, golf and strength training." }
   ],
+  interests: [
+    { name: "Politics", text: "How leaders and armed groups behave in crises, measured from meeting videos, conflict event logs and evacuation maps." },
+    { name: "Information", text: "How news repeats across outlets, and when it moves before prediction-market prices." },
+    { name: "Photonics", text: "How to program optical accelerators so that reconfiguring the hardware does not dominate the cost." },
+    { name: "LLM models", text: "How language-model agents use earlier context, such as permissions a user granted and later withdrew." }
+  ],
   research: {
     lead: "Truth: whatever survives every source. In diplomacy it hides behind the official statement, in markets it is entangled with noise, in a war it sits in the tail of the distribution. I build the measurements that pull it out.",
     threads: [

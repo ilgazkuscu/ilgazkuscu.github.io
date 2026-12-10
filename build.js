@@ -162,14 +162,11 @@ function home() {
   const research = `<section class="site-section" id="section-research">
     <div class="container">
       <div class="row justify-content-center">
-        <div class="col-lg-10">
-          <div class="section-heading text-center mb-4"><h2>My <strong>Research</strong></h2></div>
-          <p class="lead text-center research-lead">${esc(R.lead)}</p>
-          <div class="row research-threads mt-5">
-            ${R.threads.map((t) => `<div class="col-md-4 mb-4"><h3 class="research-h">${esc(t.title)}</h3><p>${esc(t.text)}</p><a class="plink" href="${esc(t.href)}">${esc(t.cta)} <i class="icon-chevron-right" aria-hidden="true"></i></a></div>`).join("")}
-          </div>
-          <p class="research-next text-center mt-3 mb-1">${esc(R.next)}</p>
-          <p class="research-tools text-center text-muted mb-0">${esc(R.tools)}</p>
+        <div class="col-lg-8">
+          <div class="section-heading text-center mb-4"><h2>Research <strong>Interests</strong></h2></div>
+          <ul class="interest-list">
+            ${(S.interests || []).map((t) => `<li><strong>${esc(t.name)}:</strong> ${esc(t.text)}</li>`).join("")}
+          </ul>
         </div>
       </div>
     </div>
@@ -188,7 +185,7 @@ function home() {
               ${x.line ? `<p class="paper-line">${esc(x.line)}</p>` : ""}
               <p>${au(x.authors)}${x.venue ? `<br>${esc(x.venue)}` : ""}</p>
               <div class="case-study-metrics">
-                <div class="metric"><span class="metric-value status">${esc(x.status)}</span>${x.date ? `<span class="metric-label">${esc(x.date)}</span>` : ""}</div>
+                <div class="metric"><span class="metric-value status${x.status === "Accepted" ? " status-ok" : ""}">${x.status === "Accepted" ? `<span class="status-check" aria-hidden="true">✓</span> ` : ""}${esc(x.status)}</span>${x.date ? `<span class="metric-label">${esc(x.date)}</span>` : ""}</div>
               </div>
               <a href="p/paper-${S.paperPages[x.project || "permission-history"].pid}.html" class="btn btn-sm btn-outline-primary mt-3">Read</a>
             </div>

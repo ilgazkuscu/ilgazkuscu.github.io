@@ -152,3 +152,8 @@
 .community-tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--bs-primary);margin-left:.4rem}
 .about-bullets{list-style:square;padding-left:1.2rem;margin:0;font-size:1.05rem}
 .about-bullets li{padding:.3rem 0}
+.interest-list{list-style:square;padding-left:1.2rem;margin:0;font-size:1.05rem}
+.interest-list li{padding:.45rem 0}
+.interest-list strong{font-weight:600}
+.case-study-item .metric .metric-value.status.status-ok,.case-study-item .metric .metric-value.status.status-ok .status-check{color:#198754 !important}
+.status-check{font-weight:700}
