@@ -260,11 +260,11 @@ window.SITE = {
     { name: "Outside work", tag: "", text: "Piano, chess, golf and strength training." }
   ],
   research: {
-    lead: "I study how states and armed groups behave, using records that were never treated as data before: meeting videos, conflict event logs and evacuation maps.",
+    lead: "I use data to get to the ground truth of political crises: how states and armed groups behave, how violence evolves, and how information moves before people act. My work crosses political science, statistical physics and computer engineering, because each crisis question needed a tool from a different field.",
     threads: [
-      { title: "Diplomacy on camera", text: "How leaders act in bilateral meetings, measured from 3,500 videos. Within a leader, facial and verbal positivity are unrelated (r = 0.03), so transcripts miss a separate channel.", href: "p/paper-seeing-diplomacy.html", cta: "Paper" },
-      { title: "The shape of violence", text: "How the size distribution of violent events changes during a war, and whether it moves with the space left to civilians in Gaza.", href: "p/paper-power-laws.html", cta: "Paper" },
-      { title: "News before markets", text: "Whether shifts in news language show up before prediction-market prices move.", href: "p/project-signalos.html", cta: "Project" }
+      { title: "Crises and conflict", text: "Measuring what leaders do on camera, beyond what they say, and how the shape of violence shifts during a war, from meeting videos, conflict event logs and evacuation maps.", href: "#section-papers", cta: "Papers" },
+      { title: "Information and markets", text: "Weighting news for source dependence, since ten outlets repeating one source are not ten observations, and testing whether it moves before prediction-market prices.", href: "p/project-signalos.html", cta: "Project" },
+      { title: "Computing hardware", text: "As a graduate research assistant in GWU's electrical and computer engineering group, I work on photonic accelerators; a state-aware reconfiguration method cut latency and energy about 80% on target workloads.", href: "p/paper-polytropos.html", cta: "Paper" }
     ],
     next: "Next, I want to use the timing of evacuation orders and summits as natural experiments, to move from correlation to cause.",
     tools: "From physics I bring the tools: maximum likelihood, power laws, Markov chains, and the habit of trying to break my own results."
@@ -297,7 +297,7 @@ window.SITE = {
       authors: ["Melik Ozolcer", "Ilgaz Kuscu", "Sang Won Bae"],
       title: "Learning to Act on Permission History",
       venue: "ACL Rolling Review", date: "Oct 2026",
-      status: "Under review", thumb: "permission-history", venueLogo: "img/logos/acl.svg", cover: "img/papers/ph-cover.svg",
+      status: "Under review", thumb: "permission-history", venueLogo: "img/logos/acl-arr.svg", cover: "img/papers/ph-cover.svg",
       line: "Teaching AI agents to remember which approvals still stand: act on approved work, skip what was withdrawn.",
       abstract: "",
       project: null
