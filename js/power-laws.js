@@ -290,7 +290,7 @@ const EXPLORER_URL = "";
     // Subtle sea context on northwest side
     const seaLbl = el("text", {
       x: 24, y: 88, fill: "#7a8da1",
-      "font-family": "Georgia, serif", "font-style": "italic", "font-size": 10.5
+      "font-family": "Helvetica Neue, Helvetica, Arial, sans-serif", "font-style": "italic", "font-size": 10.5
     }, svg);
     seaLbl.textContent = "Mediterranean Sea";
 

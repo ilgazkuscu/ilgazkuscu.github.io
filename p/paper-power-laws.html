@@ -23,29 +23,37 @@
 <body class="pl-page">
   <header class="pp-top"><a href="../index.html#section-papers">Ilgaz Kuscu</a><span class="pp-links"><a href="conflict-power-laws.html">Slides</a><a href="../index.html#section-papers">All papers</a></span></header>
   <main class="pl-main">
-    <section class="pl-header">
-      <p class="pl-badge">Working Paper (with Prof. Neil F. Johnson, George Washington University)</p>
-      <h1>Event-Size Power Laws and Phase Shifts in Israel-Palestine Conflict</h1>
-      <div class="pp-authors"><span class="pp-author"><span class="pp-name me">Ilgaz Kuscu</span><span class="pp-aff">The George Washington University</span></span><span class="pp-author"><span class="pp-name">Neil F. Johnson</span><span class="pp-aff">The George Washington University</span></span></div>
-      <div class="pl-meta pl-num">
-        <span>Date range: <b>2001-2025</b></span>
-        <span>Dataset: <b>UCDP GED v26.1 strict</b></span>
-        <span>Sample: <b>n = 9,453 events</b></span>
-        <span>Maps: <b>18 dated Gaza stages</b></span>
+    <section class="pl-arxiv-grid">
+      <div class="pl-arxiv-left">
+        <p class="pl-badge">Working Paper (with Prof. Neil F. Johnson, George Washington University)</p>
+        <h1>Event-Size Power Laws and Phase Shifts in Israel-Palestine Conflict</h1>
+        <p class="pl-authors"><span class="pl-author-name me">Ilgaz Kuscu</span>, <span class="pl-author-name">Neil F. Johnson</span><span class="pl-aff-line">The George Washington University</span></p>
+        <p class="pl-abs"><span class="pl-abs-label">Abstract:</span> We examine how event-size fatality distributions in the Israel-Palestine conflict shift over time and co-vary with Gaza spatial restrictions, evaluating patterns against Neil F. Johnson&#39;s fusion-fission model of insurgency. Using <code>9,453</code> UCDP GED v26.1 events from <code>2001-08-09</code> to <code>2025-12-30</code> (<code>7,510</code> events after <code>2023-10-07</code> and <code>7,048</code> in the Gaza Strip) paired with <code>18</code> Gaza restriction maps, we estimate exponents by Hurwitz-zeta maximum likelihood with Clauset-Shalizi-Newman threshold selection, no-look-ahead trailing <code>91</code>-day windows (<code>797</code> days), and De Bruijn <code>B(2, 3)</code> sign-transition graphs. Between <code>2023-10-07</code> to <code>2024-06-30</code> (<code>2,633</code> events) and <code>2024-07-01</code> to <code>2025-12-30</code> (<code>4,877</code> events), the threshold drops from <code>x_min = 22</code> (<code>alpha = 2.95</code>, <code>SE = 0.13</code>, <code>n_tail = 218</code>, <code>GOF p = 0.65</code>) to <code>x_min = 8</code> (<code>alpha = 2.77</code>, <code>SE = 0.07</code>, <code>n_tail = 724</code>, <code>GOF p &lt; 0.01</code>, truncation cap <code>s_c = 52.62</code>), while on a shared threshold <code>x_min = 8</code> the slope increases from <code>2.31</code> to <code>2.77</code> (<code>LR = 33.91</code>, <code>p &lt; 0.01</code>), a shift consistent with Neil F. Johnson&#39;s fusion-fission dynamics rather than proof of mechanism. Across <code>94</code> combat weeks, Gaza open area <code>A_open</code> correlates with <code>alpha</code> at <code>r = -0.62</code> (<code>N_eff = 13.00</code>, <code>p = 0.02</code>), and across <code>15</code> combat maps at <code>r = -0.56</code> (<code>p = 0.03</code>), whereas including ceasefire reopenings reduces the association to <code>r = -0.23</code> across <code>115</code> weeks (<code>p = 0.33</code>) and <code>r = -0.32</code> across <code>18</code> maps (<code>p = 0.20</code>). On <code>B(2, 3)</code> graphs of <code>Delta alpha</code> sign histories, non-overlapping weekly bins (<code>92</code> transitions) persist in <code>36.96%</code> of steps (<code>H = 0.85</code> bits), whereas overlapping trailing <code>91</code>-day daily windows (<code>746</code> transitions) persist in <code>56.70%</code> of steps (<code>H = 0.96</code> bits). All spatial-tail associations reported here are observational correlations, not causal estimates.</p>
+        <table class="pl-meta-table">
+          <tbody>
+            <tr><td class="m-key">Date range:</td><td class="m-val">2001-2025 (2001-08-09 to 2025-12-30)</td></tr>
+            <tr><td class="m-key">Dataset:</td><td class="m-val">UCDP GED v26.1 strict (n = 9,453 events; 7,510 post-Oct 7; 7,048 Gaza Strip)</td></tr>
+            <tr><td class="m-key">Spatial series:</td><td class="m-val">18 dated Gaza restriction maps (WGS 84 geodesic total 365.01 km&sup2;)</td></tr>
+          </tbody>
+        </table>
+        <p id="pl-explorer-msg" class="pl-explorer-msg" hidden>The password-gated interactive explorer (<code>tail_explorer.html</code>) is reserved for committee review and is not linked publicly until deployment. Set <code>EXPLORER_URL</code> in <code>js/power-laws.js</code> once hosted.</p>
+        <div id="pl-manifest-box" class="pl-manifest" hidden></div>
       </div>
-      <div class="pl-actions">
-        <a id="pl-explorer-btn" class="pl-btn pl-btn-primary" href="#pl-explorer-msg">Interactive Explorer (Committee Access)</a>
-        <button id="pl-manifest-btn" type="button" class="pl-btn" aria-expanded="false" aria-controls="pl-manifest-box">Export Manifest</button>
-      </div>
-      <p id="pl-explorer-msg" class="pl-explorer-msg" hidden>The password-gated interactive explorer (<code>tail_explorer.html</code>) is reserved for committee review and is not linked publicly until deployment. Set <code>EXPLORER_URL</code> in <code>js/power-laws.js</code> once hosted.</p>
-      <div id="pl-manifest-box" class="pl-manifest" hidden></div>
-    </section>
 
-    <section class="pl-sec no-top">
-      <div class="pl-abstract-wrap">
-        <h6 class="pp-abs-h">Abstract</h6>
-        <p class="pp-abs">We examine how event-size fatality distributions in the Israel-Palestine conflict shift over time and co-vary with Gaza spatial restrictions, evaluating patterns against Neil F. Johnson&#39;s fusion-fission model of insurgency. Using <code>9,453</code> UCDP GED v26.1 events from <code>2001-08-09</code> to <code>2025-12-30</code> (<code>7,510</code> events after <code>2023-10-07</code> and <code>7,048</code> in the Gaza Strip) paired with <code>18</code> Gaza restriction maps, we estimate exponents by Hurwitz-zeta maximum likelihood with Clauset-Shalizi-Newman threshold selection, no-look-ahead trailing <code>91</code>-day windows (<code>797</code> days), and De Bruijn <code>B(2, 3)</code> sign-transition graphs. Between <code>2023-10-07</code> to <code>2024-06-30</code> (<code>2,633</code> events) and <code>2024-07-01</code> to <code>2025-12-30</code> (<code>4,877</code> events), the threshold drops from <code>x_min = 22</code> (<code>alpha = 2.95</code>, <code>SE = 0.13</code>, <code>n_tail = 218</code>, <code>GOF p = 0.65</code>) to <code>x_min = 8</code> (<code>alpha = 2.77</code>, <code>SE = 0.07</code>, <code>n_tail = 724</code>, <code>GOF p &lt; 0.01</code>, truncation cap <code>s_c = 52.62</code>), while on a shared threshold <code>x_min = 8</code> the slope increases from <code>2.31</code> to <code>2.77</code> (<code>LR = 33.91</code>, <code>p &lt; 0.01</code>), a shift consistent with Neil F. Johnson&#39;s fusion-fission dynamics rather than proof of mechanism. Across <code>94</code> combat weeks, Gaza open area <code>A_open</code> correlates with <code>alpha</code> at <code>r = -0.62</code> (<code>N_eff = 13.00</code>, <code>p = 0.02</code>), and across <code>15</code> combat maps at <code>r = -0.56</code> (<code>p = 0.03</code>), whereas including ceasefire reopenings reduces the association to <code>r = -0.23</code> across <code>115</code> weeks (<code>p = 0.33</code>) and <code>r = -0.32</code> across <code>18</code> maps (<code>p = 0.20</code>). On <code>B(2, 3)</code> graphs of <code>Delta alpha</code> sign histories, non-overlapping weekly bins (<code>92</code> transitions) persist in <code>36.96%</code> of steps (<code>H = 0.85</code> bits), whereas overlapping trailing <code>91</code>-day daily windows (<code>746</code> transitions) persist in <code>56.70%</code> of steps (<code>H = 0.96</code> bits). All spatial-tail associations reported here are observational correlations, not causal estimates.</p>
-      </div>
+      <aside class="pl-sidebox" aria-label="Access and verification">
+        <h2 class="pl-sidebox-h">Access Paper</h2>
+        <div class="pl-actions">
+          <a id="pl-explorer-btn" class="pl-btn pl-btn-primary" href="#pl-explorer-msg">Interactive Explorer (Committee Access)</a>
+          <button id="pl-manifest-btn" type="button" class="pl-btn" aria-expanded="false" aria-controls="pl-manifest-box">Export Manifest</button>
+        </div>
+        <ul class="pl-side-kv">
+          <li><span>Status</span><strong>Working paper</strong></li>
+          <li><span>Events</span><strong>9,453</strong></li>
+          <li><span>Rolling span</span><strong>797 days</strong></li>
+          <li><span>Verification</span><strong>42 / 42 checks</strong></li>
+          <li><span>SciPy diff</span><strong>2.80e-14</strong></li>
+        </ul>
+      </aside>
     </section>
 
     <section class="pl-sec" aria-labelledby="pl-preview-h">

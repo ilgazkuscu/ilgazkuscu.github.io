@@ -1,8 +1,9 @@
-/* Editorial arXiv-HTML research preview styles for p/paper-power-laws.html.
+/* arXiv-style preprint research preview for p/paper-power-laws.html.
+   100% Helvetica/Arial typography, tabular numerals, clean left-aligned selection, zero em dashes.
    Palette: #ffffff bg, #212427 ink, #696969 muted, #8c1515 late/accent, #1b559b early/secondary, #d4d4d4 hairline. */
 :root {
   --pl-bg: #ffffff;
-  --pl-panel: #f4f4f2;
+  --pl-panel: #f7f7f7;
   --pl-ink: #212427;
   --pl-muted: #696969;
   --pl-late: #8c1515;
@@ -10,116 +11,207 @@
   --pl-early: #1b559b;
   --pl-rule: #d4d4d4;
   --pl-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --pl-serif: "Latin Modern Roman", "Computer Modern Serif", "STIX Two Text", Georgia, "Times New Roman", serif;
 }
 
 body.pl-page {
+  margin: 0;
   background: var(--pl-bg);
   color: var(--pl-ink);
-  font-family: var(--pl-serif);
-  font-size: 17px;
-  line-height: 1.6;
+  font-family: var(--pl-sans);
+  font-size: 15.5px;
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.pl-page ::selection {
+  background: rgba(27, 85, 155, 0.18);
+  color: var(--pl-ink);
+}
+
+.pl-page .pp-top {
+  border-top: 3px solid var(--pl-late);
+  font-family: var(--pl-sans);
+  font-size: 14px;
 }
 
 .pl-main {
-  max-width: 860px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 28px 24px 80px;
-}
-
-.pl-sans,
-.pl-meta,
-.pl-actions,
-.pl-badge,
-.pl-kicker,
-.pl-readout,
-.pl-table,
-.pl-controls,
-.pl-map-stats,
-.pl-note-box,
-.pl-manifest,
-.pl-details summary {
-  font-family: var(--pl-sans);
+  padding: 24px 24px 72px;
 }
 
 .pl-num {
   font-variant-numeric: tabular-nums;
 }
 
-/* 1. Header & Status Badge */
-.pl-header {
-  text-align: center;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--pl-rule);
+/* 1. arXiv Preprint Two-Column Top Block (Main Column + Right Access Box) */
+.pl-arxiv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 252px;
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 4px;
+}
+
+.pl-arxiv-left {
+  min-width: 0;
 }
 
 .pl-badge {
   display: inline-block;
-  margin: 0 0 14px;
-  padding: 4px 10px;
+  margin: 0 0 10px;
+  padding: 3px 8px;
   border: 1px solid var(--pl-late);
   color: var(--pl-late);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 
-.pl-header h1 {
-  margin: 0 0 18px;
-  font-size: 30px;
-  line-height: 1.22;
+.pl-arxiv-left h1 {
+  margin: 0 0 10px;
+  font-family: var(--pl-sans);
+  font-size: 27px;
+  line-height: 1.24;
   font-weight: 700;
   color: var(--pl-ink);
+  text-align: left;
+  letter-spacing: -0.01em;
 }
 
-.pl-header .pp-authors {
-  margin-bottom: 18px;
+.pl-authors {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--pl-ink);
+  text-align: left;
 }
 
-.pl-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px 20px;
-  margin: 0 auto 18px;
-  padding: 10px 0;
-  border-top: 1px solid var(--pl-rule);
-  border-bottom: 1px solid var(--pl-rule);
+.pl-authors a,
+.pl-authors .pl-author-name {
+  color: var(--pl-early);
+  font-weight: 500;
+}
+
+.pl-authors .pl-author-name.me {
+  color: var(--pl-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.pl-aff-line {
+  display: block;
+  margin-top: 2px;
   font-size: 13px;
   color: var(--pl-muted);
 }
 
-.pl-meta span b {
+/* 2. arXiv Verbatim Abstract (100% Helvetica, left-aligned, clean selection) */
+.pl-abs {
+  margin: 0 0 16px;
+  padding: 0;
+  font-family: var(--pl-sans);
+  font-size: 15px;
+  line-height: 1.62;
   color: var(--pl-ink);
+  text-align: left;
+  hyphens: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-abs-label {
+  font-weight: 700;
+  color: var(--pl-ink);
+  margin-right: 4px;
+}
+
+.pl-abs code,
+.pl-fig figcaption code,
+.pl-table code,
+.pl-meta-table code {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* arXiv-style key-value metadata table below abstract */
+.pl-meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.45;
+  border-top: 1px solid var(--pl-rule);
+}
+
+.pl-meta-table td {
+  padding: 5px 10px 5px 0;
+  vertical-align: top;
+  border-bottom: 1px solid #ececec;
+}
+
+.pl-meta-table td.m-key {
+  width: 112px;
+  color: var(--pl-muted);
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.pl-meta-table td.m-val {
+  color: var(--pl-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Right-hand arXiv Access & Verification box */
+.pl-sidebox {
+  border: 1px solid var(--pl-rule);
+  border-top: 2px solid var(--pl-late);
+  background: var(--pl-panel);
+  padding: 14px 14px 12px;
+  font-size: 13px;
+}
+
+.pl-sidebox-h {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pl-ink);
 }
 
 .pl-actions {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 14px;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
 .pl-btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
+  justify-content: center;
+  width: 100%;
+  padding: 8px 10px;
   font-family: var(--pl-sans);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid var(--pl-ink);
   background: var(--pl-bg);
   color: var(--pl-ink);
   cursor: pointer;
+  text-align: center;
 }
 
 .pl-btn:hover {
-  background: var(--pl-panel);
+  background: #eeeeee;
   text-decoration: none;
 }
 
@@ -135,21 +227,45 @@ body.pl-page {
   color: #ffffff;
 }
 
-.pl-explorer-msg {
-  margin: 12px auto 0;
-  max-width: 620px;
-  padding: 8px 12px;
+.pl-side-kv {
+  margin: 0;
+  padding: 10px 0 0;
+  list-style: none;
   border-top: 1px solid var(--pl-rule);
-  border-bottom: 1px solid var(--pl-rule);
+  font-size: 12px;
+  color: var(--pl-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-side-kv li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.pl-side-kv strong {
+  color: var(--pl-ink);
+  font-weight: 600;
+}
+
+.pl-explorer-msg {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border-left: 2px solid var(--pl-late);
   background: var(--pl-panel);
-  font-family: var(--pl-sans);
   font-size: 13px;
   color: var(--pl-muted);
-  text-align: left;
+}
+
+.pl-explorer-msg code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: var(--pl-ink);
 }
 
 .pl-manifest {
-  margin: 16px auto 0;
+  margin: 14px 0 0;
   padding: 14px 16px;
   border-top: 1px solid var(--pl-ink);
   border-bottom: 1px solid var(--pl-rule);
@@ -170,7 +286,7 @@ body.pl-page {
 }
 
 .pl-manifest-head strong {
-  font-size: 13px;
+  font-size: 12.5px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--pl-late);
@@ -181,6 +297,12 @@ body.pl-page {
   color: var(--pl-muted);
   line-height: 1.5;
   word-break: break-all;
+}
+
+.pl-manifest-meta code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  color: var(--pl-ink);
 }
 
 .pl-manifest table {
@@ -212,15 +334,9 @@ body.pl-page {
 
 /* Sections */
 .pl-sec {
-  margin-top: 32px;
+  margin-top: 28px;
   padding-top: 20px;
   border-top: 1px solid var(--pl-rule);
-}
-
-.pl-sec.no-top {
-  margin-top: 24px;
-  padding-top: 0;
-  border-top: 0;
 }
 
 .pl-sec-head {
@@ -230,9 +346,9 @@ body.pl-page {
 .pl-kicker {
   display: block;
   margin: 0 0 4px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--pl-late);
 }
@@ -246,44 +362,15 @@ body.pl-page {
   color: var(--pl-ink);
 }
 
-/* 2. Abstract */
-.pl-abstract-wrap {
-  max-width: 720px;
-  margin: 0 auto;
-}
-
-.pl-abstract-wrap .pp-abs-h {
-  margin-bottom: 10px;
-}
-
-.pl-abstract-wrap .pp-abs {
-  max-width: none;
-  margin: 0;
-  font-size: 16.5px;
-  line-height: 1.65;
-  text-align: justify;
-}
-
-.pl-abstract-wrap code,
-.pl-fig figcaption code,
-.pl-table code {
-  font-family: var(--pl-sans);
-  font-size: 0.94em;
-  font-variant-numeric: tabular-nums;
-  background: none;
-  padding: 0;
-  color: var(--pl-ink);
-}
-
 /* 3. Interactive Preview Blocks */
 .pl-module {
-  margin-top: 24px;
+  margin-top: 22px;
   padding-top: 18px;
   border-top: 1px solid var(--pl-rule);
 }
 
 .pl-module:first-of-type {
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .pl-mod-head {
@@ -298,13 +385,12 @@ body.pl-page {
 .pl-mod-head h3 {
   margin: 0;
   font-family: var(--pl-sans);
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--pl-ink);
 }
 
 .pl-mod-tag {
-  font-family: var(--pl-sans);
   font-size: 12px;
   color: var(--pl-muted);
 }
@@ -375,7 +461,6 @@ body.pl-page {
   flex-wrap: wrap;
   gap: 8px 18px;
   margin-top: 8px;
-  font-family: var(--pl-sans);
   font-size: 12px;
   color: var(--pl-muted);
 }
@@ -534,7 +619,6 @@ body.pl-page {
 
 .pl-caption-note {
   margin: 10px 0 0;
-  font-family: var(--pl-sans);
   font-size: 12px;
   color: var(--pl-muted);
   line-height: 1.45;
@@ -547,7 +631,6 @@ body.pl-page {
   align-items: center;
   gap: 10px 16px;
   margin-bottom: 12px;
-  font-family: var(--pl-sans);
   font-size: 13.5px;
 }
 
@@ -584,8 +667,7 @@ body.pl-page {
 
 .pl-ff-disclaimer {
   display: inline-block;
-  margin-top: 6px;
-  font-family: var(--pl-sans);
+  margin-top: 4px;
   font-size: 12px;
   font-weight: 600;
   color: var(--pl-late);
@@ -606,7 +688,6 @@ body.pl-page {
 
 .pl-fig figcaption {
   margin-top: 8px;
-  font-family: var(--pl-sans);
   font-size: 13.5px;
   line-height: 1.5;
   color: var(--pl-muted);
@@ -686,7 +767,7 @@ body.pl-page {
 }
 
 .pl-table td.col-topic {
-  width: 24%;
+  width: 22%;
   font-weight: 700;
   color: var(--pl-ink);
 }
@@ -702,7 +783,6 @@ body.pl-page {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--pl-sans);
   font-size: 12.5px;
   color: var(--pl-muted);
 }
@@ -713,12 +793,16 @@ body.pl-page {
 }
 
 /* Mobile 390px responsiveness */
-@media (max-width: 720px) {
+@media (max-width: 780px) {
   .pl-main {
-    padding: 20px 14px 56px;
+    padding: 18px 14px 56px;
   }
-  .pl-header h1 {
-    font-size: 23px;
+  .pl-arxiv-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .pl-arxiv-left h1 {
+    font-size: 22px;
   }
   .pl-readout {
     grid-template-columns: repeat(2, minmax(0, 1fr));

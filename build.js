@@ -416,7 +416,7 @@ const FIG = {
 const mdCode = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 
 function powerLawsPaperPage(pub, P) {
-  const authors = P.aff.map((a) => `<span class="pp-author"><span class="pp-name${a[0] === S.person.name ? " me" : ""}">${esc(a[0])}</span>${a[1] ? `<span class="pp-aff">${esc(a[1])}</span>` : ""}</span>`).join("");
+  const authorLine = P.aff.map((a) => `<span class="pl-author-name${a[0] === S.person.name ? " me" : ""}">${esc(a[0])}</span>`).join(", ");
   const topLinks = [P.pdf ? `<a href="${esc(P.pdf)}">PDF</a>` : "", pub.project && S.decks[pub.project] ? `<a href="${pub.project}.html">Slides</a>` : ""].filter(Boolean).join("");
   const staticFigs = (P.staticFigs || []).map((f, i) => `<figure class="pl-fig"><img src="../${esc(f[0])}" alt="${esc(f[1])}" loading="lazy"><figcaption><b>Figure ${i + 1}:</b> ${mdCode(f[2])}</figcaption></figure>`).join("\n      ");
   const fig3 = P.fig3 ? `<details class="pl-details"><summary>Spatial Coupling Sensitivity (Figure 3)</summary><figure class="pl-fig"><img src="../${esc(P.fig3[0])}" alt="${esc(P.fig3[1])}" loading="lazy"><figcaption><b>Figure 3:</b> ${mdCode(P.fig3[2])}</figcaption></figure></details>` : "";
@@ -445,29 +445,37 @@ function powerLawsPaperPage(pub, P) {
 <body class="pl-page">
   <header class="pp-top"><a href="../index.html#section-papers">Ilgaz Kuscu</a><span class="pp-links">${topLinks}<a href="../index.html#section-papers">All papers</a></span></header>
   <main class="pl-main">
-    <section class="pl-header">
-      <p class="pl-badge">${esc(P.badge || "Working Paper (with Prof. Neil F. Johnson, George Washington University)")}</p>
-      <h1>${esc(pub.title)}</h1>
-      <div class="pp-authors">${authors}</div>
-      <div class="pl-meta pl-num">
-        <span>Date range: <b>2001-2025</b></span>
-        <span>Dataset: <b>UCDP GED v26.1 strict</b></span>
-        <span>Sample: <b>n = 9,453 events</b></span>
-        <span>Maps: <b>18 dated Gaza stages</b></span>
+    <section class="pl-arxiv-grid">
+      <div class="pl-arxiv-left">
+        <p class="pl-badge">${esc(P.badge || "Working Paper (with Prof. Neil F. Johnson, George Washington University)")}</p>
+        <h1>${esc(pub.title)}</h1>
+        <p class="pl-authors">${authorLine}<span class="pl-aff-line">The George Washington University</span></p>
+        <p class="pl-abs"><span class="pl-abs-label">${esc(P.absLabel || "Abstract")}:</span> ${mdCode(P.abstract)}</p>
+        <table class="pl-meta-table">
+          <tbody>
+            <tr><td class="m-key">Date range:</td><td class="m-val">2001-2025 (2001-08-09 to 2025-12-30)</td></tr>
+            <tr><td class="m-key">Dataset:</td><td class="m-val">UCDP GED v26.1 strict (n = 9,453 events; 7,510 post-Oct 7; 7,048 Gaza Strip)</td></tr>
+            <tr><td class="m-key">Spatial series:</td><td class="m-val">18 dated Gaza restriction maps (WGS 84 geodesic total 365.01 km&sup2;)</td></tr>
+          </tbody>
+        </table>
+        <p id="pl-explorer-msg" class="pl-explorer-msg" hidden>The password-gated interactive explorer (<code>tail_explorer.html</code>) is reserved for committee review and is not linked publicly until deployment. Set <code>EXPLORER_URL</code> in <code>js/power-laws.js</code> once hosted.</p>
+        <div id="pl-manifest-box" class="pl-manifest" hidden></div>
       </div>
-      <div class="pl-actions">
-        <a id="pl-explorer-btn" class="pl-btn pl-btn-primary" href="#pl-explorer-msg">Interactive Explorer (Committee Access)</a>
-        <button id="pl-manifest-btn" type="button" class="pl-btn" aria-expanded="false" aria-controls="pl-manifest-box">Export Manifest</button>
-      </div>
-      <p id="pl-explorer-msg" class="pl-explorer-msg" hidden>The password-gated interactive explorer (<code>tail_explorer.html</code>) is reserved for committee review and is not linked publicly until deployment. Set <code>EXPLORER_URL</code> in <code>js/power-laws.js</code> once hosted.</p>
-      <div id="pl-manifest-box" class="pl-manifest" hidden></div>
-    </section>
 
-    <section class="pl-sec no-top">
-      <div class="pl-abstract-wrap">
-        <h6 class="pp-abs-h">${esc(P.absLabel || "Abstract")}</h6>
-        <p class="pp-abs">${mdCode(P.abstract)}</p>
-      </div>
+      <aside class="pl-sidebox" aria-label="Access and verification">
+        <h2 class="pl-sidebox-h">Access Paper</h2>
+        <div class="pl-actions">
+          <a id="pl-explorer-btn" class="pl-btn pl-btn-primary" href="#pl-explorer-msg">Interactive Explorer (Committee Access)</a>
+          <button id="pl-manifest-btn" type="button" class="pl-btn" aria-expanded="false" aria-controls="pl-manifest-box">Export Manifest</button>
+        </div>
+        <ul class="pl-side-kv">
+          <li><span>Status</span><strong>Working paper</strong></li>
+          <li><span>Events</span><strong>9,453</strong></li>
+          <li><span>Rolling span</span><strong>797 days</strong></li>
+          <li><span>Verification</span><strong>42 / 42 checks</strong></li>
+          <li><span>SciPy diff</span><strong>2.80e-14</strong></li>
+        </ul>
+      </aside>
     </section>
 
     <section class="pl-sec" aria-labelledby="pl-preview-h">
