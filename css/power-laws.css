@@ -1,16 +1,15 @@
-/* arXiv-style preprint research preview for p/paper-power-laws.html.
-   100% Helvetica/Arial typography, tabular numerals, clean left-aligned selection, zero em dashes.
+/* Authentic arXiv preprint style (lightweight Helvetica, 14px body, clean hairlines, zero em dashes).
    Palette: #ffffff bg, #212427 ink, #696969 muted, #8c1515 late/accent, #1b559b early/secondary, #d4d4d4 hairline. */
 :root {
   --pl-bg: #ffffff;
-  --pl-panel: #f7f7f7;
+  --pl-panel: #f8f8f8;
   --pl-ink: #212427;
   --pl-muted: #696969;
   --pl-late: #8c1515;
   --pl-late-dark: #5e0d0d;
   --pl-early: #1b559b;
   --pl-rule: #d4d4d4;
-  --pl-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --pl-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
 }
 
 body.pl-page {
@@ -18,36 +17,42 @@ body.pl-page {
   background: var(--pl-bg);
   color: var(--pl-ink);
   font-family: var(--pl-sans);
-  font-size: 15.5px;
-  line-height: 1.58;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.56;
   -webkit-font-smoothing: antialiased;
 }
 
 body.pl-page ::selection {
-  background: rgba(27, 85, 155, 0.18);
+  background: rgba(27, 85, 155, 0.16);
   color: var(--pl-ink);
 }
 
 .pl-page .pp-top {
   border-top: 3px solid var(--pl-late);
   font-family: var(--pl-sans);
-  font-size: 14px;
+  font-size: 13.5px;
+  font-weight: 400;
+}
+
+.pl-page .pp-top > a {
+  font-weight: 500;
 }
 
 .pl-main {
   max-width: 960px;
   margin: 0 auto;
-  padding: 24px 24px 72px;
+  padding: 22px 24px 72px;
 }
 
 .pl-num {
   font-variant-numeric: tabular-nums;
 }
 
-/* 1. arXiv Preprint Two-Column Top Block (Main Column + Right Access Box) */
+/* 1. arXiv Preprint Two-Column Top Block */
 .pl-arxiv-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 252px;
+  grid-template-columns: minmax(0, 1fr) 244px;
   gap: 28px;
   align-items: start;
   padding-bottom: 4px;
@@ -60,43 +65,42 @@ body.pl-page ::selection {
 .pl-badge {
   display: inline-block;
   margin: 0 0 10px;
-  padding: 3px 8px;
-  border: 1px solid var(--pl-late);
+  padding: 2px 8px;
+  border: 1px solid #d9b8b8;
   color: var(--pl-late);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 .pl-arxiv-left h1 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-family: var(--pl-sans);
-  font-size: 27px;
-  line-height: 1.24;
-  font-weight: 700;
-  color: var(--pl-ink);
+  font-size: 23px;
+  line-height: 1.28;
+  font-weight: 500;
+  color: #111111;
   text-align: left;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
 }
 
 .pl-authors {
-  margin: 0 0 14px;
-  font-size: 15px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 400;
   line-height: 1.45;
   color: var(--pl-ink);
   text-align: left;
 }
 
-.pl-authors a,
 .pl-authors .pl-author-name {
   color: var(--pl-early);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .pl-authors .pl-author-name.me {
   color: var(--pl-ink);
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
@@ -105,17 +109,19 @@ body.pl-page ::selection {
 .pl-aff-line {
   display: block;
   margin-top: 2px;
-  font-size: 13px;
+  font-size: 12.5px;
+  font-weight: 400;
   color: var(--pl-muted);
 }
 
-/* 2. arXiv Verbatim Abstract (100% Helvetica, left-aligned, clean selection) */
+/* 2. arXiv Verbatim Abstract (14px regular Helvetica, crisp selection) */
 .pl-abs {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   padding: 0;
   font-family: var(--pl-sans);
-  font-size: 15px;
-  line-height: 1.62;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.58;
   color: var(--pl-ink);
   text-align: left;
   hyphens: none;
@@ -123,15 +129,16 @@ body.pl-page ::selection {
 }
 
 .pl-abs-label {
-  font-weight: 700;
-  color: var(--pl-ink);
+  font-weight: 600;
+  color: #111111;
   margin-right: 4px;
 }
 
 .pl-abs code,
 .pl-fig figcaption code,
 .pl-table code,
-.pl-meta-table code {
+.pl-meta-table code,
+.pl-param-strip code {
   font-family: inherit;
   font-size: inherit;
   font-weight: inherit;
@@ -145,21 +152,22 @@ body.pl-page ::selection {
 .pl-meta-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 12.5px;
+  font-weight: 400;
   line-height: 1.45;
   border-top: 1px solid var(--pl-rule);
 }
 
 .pl-meta-table td {
-  padding: 5px 10px 5px 0;
+  padding: 4px 10px 4px 0;
   vertical-align: top;
-  border-bottom: 1px solid #ececec;
+  border-bottom: 1px solid #eeeeee;
 }
 
 .pl-meta-table td.m-key {
-  width: 112px;
+  width: 104px;
   color: var(--pl-muted);
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -168,29 +176,29 @@ body.pl-page ::selection {
   font-variant-numeric: tabular-nums;
 }
 
-/* Right-hand arXiv Access & Verification box */
+/* Right-hand arXiv Access Paper box */
 .pl-sidebox {
   border: 1px solid var(--pl-rule);
   border-top: 2px solid var(--pl-late);
   background: var(--pl-panel);
-  padding: 14px 14px 12px;
-  font-size: 13px;
+  padding: 12px 13px 10px;
+  font-size: 12.5px;
 }
 
 .pl-sidebox-h {
-  margin: 0 0 10px;
-  font-size: 12px;
-  font-weight: 700;
+  margin: 0 0 9px;
+  font-size: 11.5px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--pl-ink);
 }
 
 .pl-actions {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 7px;
+  margin-bottom: 10px;
 }
 
 .pl-btn {
@@ -198,12 +206,12 @@ body.pl-page ::selection {
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 8px 10px;
+  padding: 7px 10px;
   font-family: var(--pl-sans);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
-  border: 1px solid var(--pl-ink);
+  border: 1px solid #b8b8b8;
   background: var(--pl-bg);
   color: var(--pl-ink);
   cursor: pointer;
@@ -211,7 +219,7 @@ body.pl-page ::selection {
 }
 
 .pl-btn:hover {
-  background: #eeeeee;
+  background: #efefef;
   text-decoration: none;
 }
 
@@ -229,7 +237,7 @@ body.pl-page ::selection {
 
 .pl-side-kv {
   margin: 0;
-  padding: 10px 0 0;
+  padding: 8px 0 0;
   list-style: none;
   border-top: 1px solid var(--pl-rule);
   font-size: 12px;
@@ -241,37 +249,37 @@ body.pl-page ::selection {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  padding: 3px 0;
+  padding: 2.5px 0;
 }
 
 .pl-side-kv strong {
   color: var(--pl-ink);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .pl-explorer-msg {
-  margin: 12px 0 0;
-  padding: 8px 12px;
+  margin: 10px 0 0;
+  padding: 8px 11px;
   border-left: 2px solid var(--pl-late);
   background: var(--pl-panel);
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--pl-muted);
 }
 
 .pl-explorer-msg code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--pl-ink);
 }
 
 .pl-manifest {
-  margin: 14px 0 0;
-  padding: 14px 16px;
+  margin: 12px 0 0;
+  padding: 12px 14px;
   border-top: 1px solid var(--pl-ink);
   border-bottom: 1px solid var(--pl-rule);
   background: var(--pl-panel);
   text-align: left;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--pl-ink);
 }
 
@@ -280,20 +288,21 @@ body.pl-page ::selection {
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  margin-bottom: 10px;
-  padding-bottom: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
   border-bottom: 1px solid var(--pl-rule);
 }
 
 .pl-manifest-head strong {
-  font-size: 12.5px;
+  font-size: 12px;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--pl-late);
 }
 
 .pl-manifest-meta {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   color: var(--pl-muted);
   line-height: 1.5;
   word-break: break-all;
@@ -308,19 +317,25 @@ body.pl-page ::selection {
 .pl-manifest table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 11.5px;
 }
 
 .pl-manifest th,
 .pl-manifest td {
-  padding: 5px 8px 5px 0;
+  padding: 4px 8px 4px 0;
   border-bottom: 1px solid var(--pl-rule);
   text-align: left;
+  font-weight: 400;
+}
+
+.pl-manifest th {
+  font-weight: 600;
+  color: var(--pl-muted);
 }
 
 .pl-manifest td.hash {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--pl-muted);
   word-break: break-all;
 }
@@ -334,20 +349,20 @@ body.pl-page ::selection {
 
 /* Sections */
 .pl-sec {
-  margin-top: 28px;
-  padding-top: 20px;
+  margin-top: 26px;
+  padding-top: 18px;
   border-top: 1px solid var(--pl-rule);
 }
 
 .pl-sec-head {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
 }
 
 .pl-kicker {
   display: block;
-  margin: 0 0 4px;
-  font-size: 11.5px;
-  font-weight: 700;
+  margin: 0 0 3px;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--pl-late);
@@ -356,16 +371,41 @@ body.pl-page ::selection {
 .pl-sec-head h2 {
   margin: 0;
   font-family: var(--pl-sans);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.28;
+  color: #111111;
+}
+
+/* Simple Parameter -> Output Strip */
+.pl-param-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  border-left: 2px solid var(--pl-rule);
+  background: #fafafa;
+  font-size: 12.5px;
+  color: var(--pl-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-param-strip b {
   color: var(--pl-ink);
+  font-weight: 500;
+}
+
+.pl-param-arrow {
+  color: var(--pl-late);
+  font-weight: 500;
 }
 
 /* 3. Interactive Preview Blocks */
 .pl-module {
   margin-top: 22px;
-  padding-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid var(--pl-rule);
 }
 
@@ -378,16 +418,16 @@ body.pl-page ::selection {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 8px 16px;
-  margin-bottom: 10px;
+  gap: 6px 14px;
+  margin-bottom: 8px;
 }
 
 .pl-mod-head h3 {
   margin: 0;
   font-family: var(--pl-sans);
-  font-size: 15.5px;
-  font-weight: 700;
-  color: var(--pl-ink);
+  font-size: 15px;
+  font-weight: 600;
+  color: #111111;
 }
 
 .pl-mod-tag {
@@ -398,8 +438,8 @@ body.pl-page ::selection {
 .pl-readout {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px 16px;
-  padding: 10px 12px;
+  gap: 8px 14px;
+  padding: 8px 11px;
   margin-bottom: 10px;
   border-top: 1px solid var(--pl-rule);
   border-bottom: 1px solid var(--pl-rule);
@@ -413,9 +453,10 @@ body.pl-page ::selection {
 
 .pl-ro-label {
   display: block;
-  font-size: 11px;
+  font-size: 10.5px;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--pl-muted);
 }
 
@@ -426,8 +467,8 @@ body.pl-page ::selection {
 .pl-ro-val {
   display: block;
   margin-top: 2px;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--pl-ink);
   white-space: nowrap;
   overflow: hidden;
@@ -459,9 +500,9 @@ body.pl-page ::selection {
 .pl-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
-  margin-top: 8px;
-  font-size: 12px;
+  gap: 6px 16px;
+  margin-top: 7px;
+  font-size: 11.5px;
   color: var(--pl-muted);
 }
 
@@ -473,33 +514,34 @@ body.pl-page ::selection {
 
 .pl-swatch {
   display: inline-block;
-  width: 16px;
+  width: 15px;
   height: 2px;
 }
 
-.pl-swatch.late { background: var(--pl-late); height: 2.5px; }
-.pl-swatch.ci { background: rgba(140, 21, 21, 0.22); height: 9px; }
+.pl-swatch.late { background: var(--pl-late); height: 2px; }
+.pl-swatch.ci { background: rgba(140, 21, 21, 0.22); height: 8px; }
 .pl-swatch.ref { border-top: 1.5px dashed #696969; height: 0; }
-.pl-swatch.area { background: var(--pl-early); height: 2.5px; }
-.pl-swatch.cease { background: rgba(27, 85, 155, 0.14); height: 9px; border: 1px solid rgba(27, 85, 155, 0.35); }
+.pl-swatch.area { background: var(--pl-early); height: 2px; }
+.pl-swatch.cease { background: rgba(27, 85, 155, 0.14); height: 8px; border: 1px solid rgba(27, 85, 155, 0.35); }
+.pl-swatch.sim { width: 7px; height: 7px; border-radius: 50%; background: var(--pl-ink); }
 
-/* 4-Step Spatial Footprint Preview */
+/* Controls */
 .pl-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 7px;
+  margin-bottom: 10px;
 }
 
 .pl-step-btn {
-  padding: 5px 10px;
+  padding: 4px 9px;
   border: 1px solid var(--pl-rule);
   background: var(--pl-bg);
   color: var(--pl-ink);
   font-family: var(--pl-sans);
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
   font-variant-numeric: tabular-nums;
 }
@@ -515,31 +557,43 @@ body.pl-page ::selection {
 }
 
 .pl-play-btn {
-  padding: 5px 11px;
-  border: 1px solid var(--pl-ink);
-  background: var(--pl-bg);
-  color: var(--pl-ink);
+  padding: 4px 11px;
+  border: 1px solid var(--pl-late);
+  background: var(--pl-late);
+  color: #ffffff;
   font-family: var(--pl-sans);
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .pl-play-btn:hover {
+  background: var(--pl-late-dark);
+  border-color: var(--pl-late-dark);
+}
+
+.pl-play-btn.ghost {
+  border-color: #b8b8b8;
+  background: var(--pl-bg);
+  color: var(--pl-ink);
+}
+
+.pl-play-btn.ghost:hover {
   background: var(--pl-panel);
 }
 
 .pl-scrubber {
-  flex: 1 1 120px;
+  flex: 1 1 130px;
   min-width: 110px;
   accent-color: var(--pl-late);
   cursor: pointer;
 }
 
+/* 4-Step Spatial Footprint Preview */
 .pl-map-grid {
   display: grid;
-  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  gap: 18px;
   align-items: start;
 }
 
@@ -556,29 +610,29 @@ body.pl-page ::selection {
 }
 
 .pl-map-stats {
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .pl-map-title {
-  margin: 0 0 4px;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--pl-ink);
+  margin: 0 0 3px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111111;
 }
 
 .pl-map-sub {
-  margin: 0 0 12px;
-  font-size: 13px;
+  margin: 0 0 10px;
+  font-size: 12.5px;
   color: var(--pl-muted);
 }
 
 .pl-area-bar {
   display: flex;
   width: 100%;
-  height: 16px;
+  height: 14px;
   border: 1px solid var(--pl-rule);
   overflow: hidden;
-  margin: 6px 0 8px;
+  margin: 5px 0 8px;
 }
 
 .pl-bar-open {
@@ -592,7 +646,7 @@ body.pl-page ::selection {
 }
 
 .pl-kv-list {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--pl-rule);
@@ -602,9 +656,9 @@ body.pl-page ::selection {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--pl-rule);
-  font-size: 13.5px;
+  padding: 6px 0;
+  border-bottom: 1px solid #eaeaea;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -614,12 +668,13 @@ body.pl-page ::selection {
 
 .pl-kv-list li strong {
   color: var(--pl-ink);
+  font-weight: 500;
   text-align: right;
 }
 
 .pl-caption-note {
-  margin: 10px 0 0;
-  font-size: 12px;
+  margin: 8px 0 0;
+  font-size: 11.5px;
   color: var(--pl-muted);
   line-height: 1.45;
 }
@@ -629,19 +684,19 @@ body.pl-page ::selection {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 16px;
-  margin-bottom: 12px;
-  font-size: 13.5px;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
 }
 
 .pl-ff-controls label {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--pl-ink);
 }
 
 .pl-ff-slider {
-  flex: 1 1 200px;
-  max-width: 320px;
+  flex: 1 1 180px;
+  max-width: 280px;
   accent-color: var(--pl-late);
   cursor: pointer;
 }
@@ -649,7 +704,7 @@ body.pl-page ::selection {
 .pl-ff-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-  gap: 18px;
+  gap: 16px;
   align-items: start;
 }
 
@@ -667,15 +722,14 @@ body.pl-page ::selection {
 
 .pl-ff-disclaimer {
   display: inline-block;
-  margin-top: 4px;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 500;
   color: var(--pl-late);
 }
 
 /* 4. Static Figures & Collapsible Fig 3 */
 .pl-fig {
-  margin: 18px 0 28px;
+  margin: 16px 0 24px;
 }
 
 .pl-fig img {
@@ -687,26 +741,28 @@ body.pl-page ::selection {
 }
 
 .pl-fig figcaption {
-  margin-top: 8px;
-  font-size: 13.5px;
+  margin-top: 7px;
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1.5;
   color: var(--pl-muted);
 }
 
 .pl-fig figcaption b {
   color: var(--pl-ink);
+  font-weight: 600;
 }
 
 .pl-details {
-  margin-top: 16px;
+  margin-top: 14px;
   border-top: 1px solid var(--pl-rule);
   border-bottom: 1px solid var(--pl-rule);
 }
 
 .pl-details summary {
-  padding: 11px 0;
-  font-size: 14px;
-  font-weight: 700;
+  padding: 10px 0;
+  font-size: 13.5px;
+  font-weight: 600;
   color: var(--pl-ink);
   cursor: pointer;
   list-style: none;
@@ -721,7 +777,7 @@ body.pl-page ::selection {
 
 .pl-details summary::after {
   content: "+";
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 400;
   color: var(--pl-late);
 }
@@ -731,7 +787,7 @@ body.pl-page ::selection {
 }
 
 .pl-details .pl-fig {
-  margin: 6px 0 18px;
+  margin: 6px 0 16px;
 }
 
 /* 5. Methodological Rigor & Negative Controls Table */
@@ -743,14 +799,15 @@ body.pl-page ::selection {
 .pl-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
 
 .pl-table th,
 .pl-table td {
-  padding: 10px 12px 10px 0;
+  padding: 9px 12px 9px 0;
   border-bottom: 1px solid var(--pl-rule);
   vertical-align: top;
   text-align: left;
@@ -759,17 +816,17 @@ body.pl-page ::selection {
 .pl-table th {
   border-top: 1px solid var(--pl-ink);
   border-bottom: 1px solid var(--pl-ink);
-  font-size: 11.5px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--pl-muted);
 }
 
 .pl-table td.col-topic {
-  width: 22%;
-  font-weight: 700;
-  color: var(--pl-ink);
+  width: 21%;
+  font-weight: 500;
+  color: #111111;
 }
 
 .pl-table td.col-stat {
@@ -777,32 +834,32 @@ body.pl-page ::selection {
 }
 
 .pl-credit-foot {
-  margin-top: 28px;
-  padding-top: 14px;
+  margin-top: 24px;
+  padding-top: 12px;
   border-top: 1px solid var(--pl-rule);
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--pl-muted);
 }
 
 .pl-credit-foot img {
-  height: 30px;
+  height: 28px;
   width: auto;
 }
 
 /* Mobile 390px responsiveness */
 @media (max-width: 780px) {
   .pl-main {
-    padding: 18px 14px 56px;
+    padding: 16px 14px 52px;
   }
   .pl-arxiv-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    gap: 16px;
   }
   .pl-arxiv-left h1 {
-    font-size: 22px;
+    font-size: 20px;
   }
   .pl-readout {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -812,15 +869,15 @@ body.pl-page ::selection {
     grid-template-columns: minmax(0, 1fr);
   }
   .pl-map-canvas {
-    max-width: 280px;
+    max-width: 260px;
     margin: 0 auto;
   }
   .pl-table th,
   .pl-table td {
     padding: 8px 8px 8px 0;
-    font-size: 12.5px;
+    font-size: 12px;
   }
   .pl-table td.col-topic {
-    width: 32%;
+    width: 31%;
   }
 }

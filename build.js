@@ -487,13 +487,22 @@ function powerLawsPaperPage(pub, P) {
       <div class="pl-module">
         <div class="pl-mod-head">
           <h3>No-Look-Ahead Timeline: Gaza $\\alpha(t)$ and $A_{\\text{open}}(t)$</h3>
-          <span class="pl-mod-tag pl-num">797 days (2023-10-27 to 2025-12-31), trailing 91-day window, $x_{\\min} = 5$</span>
+          <span class="pl-mod-tag pl-num">797 days (2023-10-27 to 2025-12-31)</span>
+        </div>
+        <div class="pl-param-strip">
+          <span><b>Parameters:</b> trailing <code>91</code>-day causal window, fixed $x_{\\min} = 5$</span>
+          <span class="pl-param-arrow">-&gt;</span>
+          <span><b>Output:</b> daily Gaza $\\alpha(t)$, 95% CI, and synced geodesic $A_{\\text{open}}(t)$</span>
+        </div>
+        <div class="pl-controls">
+          <button id="pl-tl-play" type="button" class="pl-play-btn">Play</button>
+          <input id="pl-tl-scrub" class="pl-scrubber" type="range" min="0" max="796" step="1" value="796" aria-label="Scrub 797-day causal timeline">
         </div>
         <div class="pl-readout" aria-live="polite">
           <div class="pl-ro-item"><span class="pl-ro-label">Date</span><span id="pl-ro-date" class="pl-ro-val">Dec 31, 2025</span></div>
           <div class="pl-ro-item"><span class="pl-ro-label">Gaza $\\alpha(t)$</span><span id="pl-ro-alpha" class="pl-ro-val accent">2.67</span></div>
           <div class="pl-ro-item"><span class="pl-ro-label">95% CI</span><span id="pl-ro-ci" class="pl-ro-val">2.18 to 3.15</span></div>
-          <div class="pl-ro-item"><span class="pl-ro-label">Open Area $A_{\\text{open}}(t)$</span><span id="pl-ro-area" class="pl-ro-val early">154.14 km^2</span></div>
+          <div class="pl-ro-item"><span class="pl-ro-label">Open Area $A_{\\text{open}}(t)$</span><span id="pl-ro-area" class="pl-ro-val early">154.14 km&sup2;</span></div>
         </div>
         <div id="pl-timeline-svg-wrap" class="pl-chart-box"></div>
         <div class="pl-legend">
@@ -508,7 +517,12 @@ function powerLawsPaperPage(pub, P) {
       <div class="pl-module">
         <div class="pl-mod-head">
           <h3>4-Step Spatial Footprint Preview</h3>
-          <span class="pl-mod-tag pl-num">WGS 84 geodesic area conservation: $365.01\\text{ km}^2$</span>
+          <span class="pl-mod-tag pl-num">WGS 84 geodesic conservation: $365.01\\text{ km}^2$</span>
+        </div>
+        <div class="pl-param-strip">
+          <span><b>Parameter:</b> milestone date (<code>4</code> dated Gaza stages)</span>
+          <span class="pl-param-arrow">-&gt;</span>
+          <span><b>Output:</b> open area $A_{\\text{open}}$ vs restricted footprint and trailing $\\alpha(t)$</span>
         </div>
         <div class="pl-controls">
           <button id="pl-map-play" type="button" class="pl-play-btn">Play</button>
@@ -525,9 +539,9 @@ function powerLawsPaperPage(pub, P) {
               <div id="pl-bar-rest" class="pl-bar-rest" style="width:5.12%"></div>
             </div>
             <ul class="pl-kv-list">
-              <li><span>Non-restricted $A_{\\text{open}}$</span><strong id="pl-st-open">346.32 km^2 (94.9%)</strong></li>
-              <li><span>Restricted footprint</span><strong id="pl-st-rest">18.69 km^2 (5.1%)</strong></li>
-              <li><span>Conserved total</span><strong id="pl-st-total">365.01 km^2 (WGS 84 geodesic)</strong></li>
+              <li><span>Non-restricted $A_{\\text{open}}$</span><strong id="pl-st-open">346.32 km&sup2; (94.9%)</strong></li>
+              <li><span>Restricted footprint</span><strong id="pl-st-rest">18.69 km&sup2; (5.1%)</strong></li>
+              <li><span>Conserved total</span><strong id="pl-st-total">365.01 km&sup2; (WGS 84 geodesic)</strong></li>
               <li><span>Regime</span><strong id="pl-st-regime">Active combat</strong></li>
               <li><span>Trailing 91-day $\\alpha(t)$</span><strong id="pl-st-alpha">Warmup (&lt; 21 d guardrail)</strong></li>
             </ul>
@@ -541,7 +555,14 @@ function powerLawsPaperPage(pub, P) {
           <h3>Abstract Fusion-Fission Toy Simulator</h3>
           <span class="pl-ff-disclaimer">Abstract mean-field model illustration, not troop movement.</span>
         </div>
+        <div class="pl-param-strip">
+          <span><b>Parameter:</b> fragmentation rate $\\nu$ (<code>0.04</code> to <code>0.24</code>), merge prob $1 - \\nu$</span>
+          <span class="pl-param-arrow">-&gt;</span>
+          <span><b>Output:</b> exponential cutoff $s_c = -1/\\ln c$ bends the $\\alpha = 2.50$ tail downward</span>
+        </div>
         <div class="pl-ff-controls pl-num">
+          <button id="pl-ff-play" type="button" class="pl-play-btn">Play</button>
+          <button id="pl-ff-reset" type="button" class="pl-play-btn ghost">Reset</button>
           <label for="pl-ff-nu">Fragmentation rate $\\nu$:</label>
           <input id="pl-ff-nu" class="pl-ff-slider" type="range" min="0.04" max="0.24" step="0.01" value="0.08">
           <strong id="pl-ff-nu-val">0.08</strong>
@@ -550,7 +571,7 @@ function powerLawsPaperPage(pub, P) {
           <div class="pl-ro-item"><span class="pl-ro-label">Cutoff $s_c = -1/\\ln c$</span><span id="pl-ff-sc" class="pl-ro-val accent">596.0</span></div>
           <div class="pl-ro-item"><span class="pl-ro-label">Branching factor $c$</span><span id="pl-ff-c" class="pl-ro-val">0.9983</span></div>
           <div class="pl-ro-item"><span class="pl-ro-label">Tail share $S \\ge 20$</span><span id="pl-ff-p20" class="pl-ro-val">1.05%</span></div>
-          <div class="pl-ro-item"><span class="pl-ro-label">Pure PL benchmark</span><span class="pl-ro-val early">$\\alpha = 2.50$</span></div>
+          <div class="pl-ro-item"><span class="pl-ro-label">Sim clusters / max $s$</span><span id="pl-ff-simstat" class="pl-ro-val early">Analytic</span></div>
         </div>
         <div class="pl-ff-grid">
           <div id="pl-ff-svg-wrap" class="pl-chart-box"></div>
@@ -560,6 +581,7 @@ function powerLawsPaperPage(pub, P) {
         </div>
         <div class="pl-legend">
           <span class="pl-leg-item"><span class="pl-swatch late"></span>Mean-field CCDF $P(S \\ge s)$ at current $\\nu$</span>
+          <span class="pl-leg-item"><span class="pl-swatch sim"></span>Live simulated CCDF (press Play)</span>
           <span class="pl-leg-item"><span class="pl-swatch ref" style="border-top-color:#1b559b"></span>Scale-free power-law slope ($\\alpha = 2.50$, CCDF $-1.50$)</span>
         </div>
       </div>
