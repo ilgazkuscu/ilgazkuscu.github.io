@@ -413,8 +413,205 @@ const FIG = {
 };
 
 // ---------- p/paper-<pid>.html: arXiv-style paper page ----------
+const mdCode = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+
+function powerLawsPaperPage(pub, P) {
+  const authors = P.aff.map((a) => `<span class="pp-author"><span class="pp-name${a[0] === S.person.name ? " me" : ""}">${esc(a[0])}</span>${a[1] ? `<span class="pp-aff">${esc(a[1])}</span>` : ""}</span>`).join("");
+  const topLinks = [P.pdf ? `<a href="${esc(P.pdf)}">PDF</a>` : "", pub.project && S.decks[pub.project] ? `<a href="${pub.project}.html">Slides</a>` : ""].filter(Boolean).join("");
+  const staticFigs = (P.staticFigs || []).map((f, i) => `<figure class="pl-fig"><img src="../${esc(f[0])}" alt="${esc(f[1])}" loading="lazy"><figcaption><b>Figure ${i + 1}:</b> ${mdCode(f[2])}</figcaption></figure>`).join("\n      ");
+  const fig3 = P.fig3 ? `<details class="pl-details"><summary>Spatial Coupling Sensitivity (Figure 3)</summary><figure class="pl-fig"><img src="../${esc(P.fig3[0])}" alt="${esc(P.fig3[1])}" loading="lazy"><figcaption><b>Figure 3:</b> ${mdCode(P.fig3[2])}</figcaption></figure></details>` : "";
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(pub.title)} | Ilgaz Kuscu</title>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${esc(pub.title)}">
+  <meta property="og:description" content="${esc(pub.line || pub.title)}">
+  <meta property="og:url" content="https://ilgazkuscu.github.io/p/paper-${P.pid}.html">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(pub.cover && !/\.svg$/.test(pub.cover) ? pub.cover : "img/ilgaz-hero.jpg")}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="${esc(pub.line || pub.title)}">
+  <meta name="citation_title" content="${esc(pub.title)}">
+  <link rel="me" href="https://orcid.org/0009-0006-0860-7327">
+  ${pub.authors.map((a) => `<meta name="citation_author" content="${esc(a)}">`).join("\n  ")}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/paper.css">
+  <link rel="stylesheet" href="../css/power-laws.css">
+</head>
+<body class="pl-page">
+  <header class="pp-top"><a href="../index.html#section-papers">Ilgaz Kuscu</a><span class="pp-links">${topLinks}<a href="../index.html#section-papers">All papers</a></span></header>
+  <main class="pl-main">
+    <section class="pl-header">
+      <p class="pl-badge">${esc(P.badge || "Working Paper (with Prof. Neil F. Johnson, George Washington University)")}</p>
+      <h1>${esc(pub.title)}</h1>
+      <div class="pp-authors">${authors}</div>
+      <div class="pl-meta pl-num">
+        <span>Date range: <b>2001-2025</b></span>
+        <span>Dataset: <b>UCDP GED v26.1 strict</b></span>
+        <span>Sample: <b>n = 9,453 events</b></span>
+        <span>Maps: <b>18 dated Gaza stages</b></span>
+      </div>
+      <div class="pl-actions">
+        <a id="pl-explorer-btn" class="pl-btn pl-btn-primary" href="#pl-explorer-msg">Interactive Explorer (Committee Access)</a>
+        <button id="pl-manifest-btn" type="button" class="pl-btn" aria-expanded="false" aria-controls="pl-manifest-box">Export Manifest</button>
+      </div>
+      <p id="pl-explorer-msg" class="pl-explorer-msg" hidden>The password-gated interactive explorer (<code>tail_explorer.html</code>) is reserved for committee review and is not linked publicly until deployment. Set <code>EXPLORER_URL</code> in <code>js/power-laws.js</code> once hosted.</p>
+      <div id="pl-manifest-box" class="pl-manifest" hidden></div>
+    </section>
+
+    <section class="pl-sec no-top">
+      <div class="pl-abstract-wrap">
+        <h6 class="pp-abs-h">${esc(P.absLabel || "Abstract")}</h6>
+        <p class="pp-abs">${mdCode(P.abstract)}</p>
+      </div>
+    </section>
+
+    <section class="pl-sec" aria-labelledby="pl-preview-h">
+      <div class="pl-sec-head">
+        <span class="pl-kicker">Interactive Research Preview</span>
+        <h2 id="pl-preview-h">Causal Timeline, Spatial Footprint, and Mean-Field Mechanism</h2>
+      </div>
+
+      <div class="pl-module">
+        <div class="pl-mod-head">
+          <h3>No-Look-Ahead Timeline: Gaza $\\alpha(t)$ and $A_{\\text{open}}(t)$</h3>
+          <span class="pl-mod-tag pl-num">797 days (2023-10-27 to 2025-12-31), trailing 91-day window, $x_{\\min} = 5$</span>
+        </div>
+        <div class="pl-readout" aria-live="polite">
+          <div class="pl-ro-item"><span class="pl-ro-label">Date</span><span id="pl-ro-date" class="pl-ro-val">Dec 31, 2025</span></div>
+          <div class="pl-ro-item"><span class="pl-ro-label">Gaza $\\alpha(t)$</span><span id="pl-ro-alpha" class="pl-ro-val accent">2.67</span></div>
+          <div class="pl-ro-item"><span class="pl-ro-label">95% CI</span><span id="pl-ro-ci" class="pl-ro-val">2.18 to 3.15</span></div>
+          <div class="pl-ro-item"><span class="pl-ro-label">Open Area $A_{\\text{open}}(t)$</span><span id="pl-ro-area" class="pl-ro-val early">154.14 km^2</span></div>
+        </div>
+        <div id="pl-timeline-svg-wrap" class="pl-chart-box"></div>
+        <div class="pl-legend">
+          <span class="pl-leg-item"><span class="pl-swatch late"></span>Trailing 91-day $\\alpha(t)$</span>
+          <span class="pl-leg-item"><span class="pl-swatch ci"></span>95% CI band</span>
+          <span class="pl-leg-item"><span class="pl-swatch ref"></span>Fusion-fission $\\alpha = 2.50$</span>
+          <span class="pl-leg-item"><span class="pl-swatch area"></span>$A_{\\text{open}}(t)$ geodesic step</span>
+          <span class="pl-leg-item"><span class="pl-swatch cease"></span>Ceasefire bands (Jan-Mar 2025, Oct-Dec 2025)</span>
+        </div>
+      </div>
+
+      <div class="pl-module">
+        <div class="pl-mod-head">
+          <h3>4-Step Spatial Footprint Preview</h3>
+          <span class="pl-mod-tag pl-num">WGS 84 geodesic area conservation: $365.01\\text{ km}^2$</span>
+        </div>
+        <div class="pl-controls">
+          <button id="pl-map-play" type="button" class="pl-play-btn">Play</button>
+          <div id="pl-map-btns" style="display:inline-flex;flex-wrap:wrap;gap:6px"></div>
+          <input id="pl-map-scrub" class="pl-scrubber" type="range" min="0" max="3" step="1" value="0" aria-label="Scrub four Gaza spatial milestones">
+        </div>
+        <div class="pl-map-grid">
+          <div id="pl-map-svg-wrap" class="pl-map-canvas"></div>
+          <div class="pl-map-stats">
+            <h4 id="pl-map-title" class="pl-map-title">Oct 2023: War onset</h4>
+            <p id="pl-map-sub" class="pl-map-sub">Pre-directive OCHA perimeter buffer</p>
+            <div class="pl-area-bar" role="img" aria-label="Proportion of open versus restricted area">
+              <div id="pl-bar-open" class="pl-bar-open" style="width:94.88%"></div>
+              <div id="pl-bar-rest" class="pl-bar-rest" style="width:5.12%"></div>
+            </div>
+            <ul class="pl-kv-list">
+              <li><span>Non-restricted $A_{\\text{open}}$</span><strong id="pl-st-open">346.32 km^2 (94.9%)</strong></li>
+              <li><span>Restricted footprint</span><strong id="pl-st-rest">18.69 km^2 (5.1%)</strong></li>
+              <li><span>Conserved total</span><strong id="pl-st-total">365.01 km^2 (WGS 84 geodesic)</strong></li>
+              <li><span>Regime</span><strong id="pl-st-regime">Active combat</strong></li>
+              <li><span>Trailing 91-day $\\alpha(t)$</span><strong id="pl-st-alpha">Warmup (&lt; 21 d guardrail)</strong></li>
+            </ul>
+            <p class="pl-caption-note">Simplified silhouettes across four milestone dates only. Excludes event pins, news links, and full 18-step GeoJSON polygons.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pl-module">
+        <div class="pl-mod-head">
+          <h3>Abstract Fusion-Fission Toy Simulator</h3>
+          <span class="pl-ff-disclaimer">Abstract mean-field model illustration, not troop movement.</span>
+        </div>
+        <div class="pl-ff-controls pl-num">
+          <label for="pl-ff-nu">Fragmentation rate $\\nu$:</label>
+          <input id="pl-ff-nu" class="pl-ff-slider" type="range" min="0.04" max="0.24" step="0.01" value="0.08">
+          <strong id="pl-ff-nu-val">0.08</strong>
+        </div>
+        <div class="pl-readout">
+          <div class="pl-ro-item"><span class="pl-ro-label">Cutoff $s_c = -1/\\ln c$</span><span id="pl-ff-sc" class="pl-ro-val accent">596.0</span></div>
+          <div class="pl-ro-item"><span class="pl-ro-label">Branching factor $c$</span><span id="pl-ff-c" class="pl-ro-val">0.9983</span></div>
+          <div class="pl-ro-item"><span class="pl-ro-label">Tail share $S \\ge 20$</span><span id="pl-ff-p20" class="pl-ro-val">1.05%</span></div>
+          <div class="pl-ro-item"><span class="pl-ro-label">Pure PL benchmark</span><span class="pl-ro-val early">$\\alpha = 2.50$</span></div>
+        </div>
+        <div class="pl-ff-grid">
+          <div id="pl-ff-svg-wrap" class="pl-chart-box"></div>
+          <div class="pl-ff-visual">
+            <canvas id="pl-ff-canvas" width="280" height="210" role="img" aria-label="Abstract cluster-size illustration under current fragmentation rate"></canvas>
+          </div>
+        </div>
+        <div class="pl-legend">
+          <span class="pl-leg-item"><span class="pl-swatch late"></span>Mean-field CCDF $P(S \\ge s)$ at current $\\nu$</span>
+          <span class="pl-leg-item"><span class="pl-swatch ref" style="border-top-color:#1b559b"></span>Scale-free power-law slope ($\\alpha = 2.50$, CCDF $-1.50$)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="pl-sec" aria-labelledby="pl-figs-h">
+      <div class="pl-sec-head">
+        <span class="pl-kicker">Static Figures</span>
+        <h2 id="pl-figs-h">Distributions and Rolling Exponent</h2>
+      </div>
+      ${staticFigs}
+      ${fig3}
+    </section>
+
+    <section class="pl-sec" aria-labelledby="pl-rigor-h">
+      <div class="pl-sec-head">
+        <span class="pl-kicker">Methodological Rigor &amp; Negative Controls</span>
+        <h2 id="pl-rigor-h">Verification, Threshold Sensitivity, and Confounders</h2>
+      </div>
+      <div class="pl-table-wrap">
+        <table class="pl-table">
+          <thead>
+            <tr><th>Check</th><th>Verified Specification and Result</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-topic">Estimator &amp; Suite</td>
+              <td class="col-stat">Discrete Hurwitz-zeta MLE and Self-Liang $0.5\\,\\chi^2(1)$ boundary LR verified against SciPy QUADPACK within <code>2.80e-14</code> relative error; <code>42/42</code> automated verification checks passed.</td>
+            </tr>
+            <tr>
+              <td class="col-topic">Threshold Sensitivity</td>
+              <td class="col-stat">Unconstrained KS: <code>2.95</code> at $x_{\\min} = 22$ (early) vs <code>2.77</code> at $x_{\\min} = 8$ (late, TPL $s_c = 52.62$). Shared threshold $x_{\\min} = 8$: <code>2.31</code> (early) vs <code>2.77</code> (late, <code>LR = 33.91</code>, $p &lt; 0.01$).</td>
+            </tr>
+            <tr>
+              <td class="col-topic">Ceasefire Control</td>
+              <td class="col-stat">$A_{\\text{open}}$ vs $\\alpha$: <code>r = -0.62</code> ($p = 0.02$, $N_{\\text{eff}} = 13.00$) across <code>94</code> active-combat weeks, attenuating to <code>r = -0.23</code> ($p = 0.33$) across all <code>115</code> weeks with ceasefires.</td>
+            </tr>
+            <tr>
+              <td class="col-topic">UNOSAT &amp; Cadence</td>
+              <td class="col-stat">UNOSAT 14-pass damage correlates in levels (<code>r = +0.81</code>) but vanishes in 13-interval first differences (<code>r = +0.19</code>, $p = 0.52$). De Bruijn $B(2, 3)$ sign persistence is <code>36.96%</code> on non-overlapping weekly bins vs <code>56.70%</code> on overlapping daily 91-day windows.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      ${P.credit ? `<p class="pl-credit-foot"><img src="../${esc(P.credit[0])}" alt="Uppsala University"><span>${esc(P.credit[1])}</span></p>` : ""}
+    </section>
+  </main>
+  <script src="../js/power-laws-data.js"></script>
+  <script src="../js/power-laws.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });</script>
+</body>
+</html>
+`;
+}
+
 function paperPage(pub) {
   const key = pub.project || "permission-history", P = S.paperPages[key];
+  if (P.template === "power-laws-preview") return powerLawsPaperPage(pub, P);
   const authors = P.aff.map((a) => `<span class="pp-author"><span class="pp-name${a[0] === S.person.name ? " me" : ""}">${esc(a[0])}</span>${a[1] ? `<span class="pp-aff">${esc(a[1])}</span>` : ""}</span>`).join("");
   const figs = [];
   for (const im of P.imgs || []) figs.push([`<img class="pp-photo" src="../${esc(im[0])}" alt="${esc(im[1])}" loading="lazy">`, im[2]]);

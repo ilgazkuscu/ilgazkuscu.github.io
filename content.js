@@ -463,6 +463,8 @@ window.SITE.paperPages = {
  },
  "conflict-power-laws": {
   "pid": "power-laws",
+  "template": "power-laws-preview",
+  "badge": "Working Paper (with Prof. Neil F. Johnson, George Washington University)",
   "aff": [
    [
     "Ilgaz Kuscu",
@@ -475,42 +477,26 @@ window.SITE.paperPages = {
   ],
   "credit": ["img/papers/ucdp-uu.png","Data: UCDP Georeferenced Event Dataset v26.1, Uppsala Conflict Data Program, CC BY 4.0"],
   "absLabel": "Abstract",
-  "abstract": "Casualties per event in many wars follow a power law, and Neil F. Johnson's fusion-fission model explains why. We ask how the exponent of that law changes during the Israel-Palestine conflict and whether it moves with the space left open to civilians in Gaza. We use 9,453 UCDP GED v26.1 events from 2001 to 2025, 7,510 of them after 7 October 2023, and 18 dated Gaza restriction maps. We estimate the exponent by discrete Hurwitz-zeta maximum likelihood with Clauset-Shalizi-Newman threshold selection, in trailing 91-day windows that use only past events. On a shared threshold the exponent rises from 2.31 in the early period to 2.77 in the late period, so the tail steepened. Open area correlates with the exponent during active combat, a correlation and not a causal estimate.",
-  "imgs": [
-  ["img/papers/pl-map.png", "Map of Gaza evacuation-order blocks shaded by number of orders", "Gaza evacuation-order blocks shaded by the number of dated orders that covered each block, 8,524 block orders on 155 maps from October 2023 to December 2025; darker means more orders. Blue lines are the Netzarim and Philadelphi corridors."],
+  "abstract": "We examine how event-size fatality distributions in the Israel-Palestine conflict shift over time and co-vary with Gaza spatial restrictions, evaluating patterns against Neil F. Johnson's fusion-fission model of insurgency. Using `9,453` UCDP GED v26.1 events from `2001-08-09` to `2025-12-30` (`7,510` events after `2023-10-07` and `7,048` in the Gaza Strip) paired with `18` Gaza restriction maps, we estimate exponents by Hurwitz-zeta maximum likelihood with Clauset-Shalizi-Newman threshold selection, no-look-ahead trailing `91`-day windows (`797` days), and De Bruijn `B(2, 3)` sign-transition graphs. Between `2023-10-07` to `2024-06-30` (`2,633` events) and `2024-07-01` to `2025-12-30` (`4,877` events), the threshold drops from `x_min = 22` (`alpha = 2.95`, `SE = 0.13`, `n_tail = 218`, `GOF p = 0.65`) to `x_min = 8` (`alpha = 2.77`, `SE = 0.07`, `n_tail = 724`, `GOF p < 0.01`, truncation cap `s_c = 52.62`), while on a shared threshold `x_min = 8` the slope increases from `2.31` to `2.77` (`LR = 33.91`, `p < 0.01`), a shift consistent with Neil F. Johnson's fusion-fission dynamics rather than proof of mechanism. Across `94` combat weeks, Gaza open area `A_open` correlates with `alpha` at `r = -0.62` (`N_eff = 13.00`, `p = 0.02`), and across `15` combat maps at `r = -0.56` (`p = 0.03`), whereas including ceasefire reopenings reduces the association to `r = -0.23` across `115` weeks (`p = 0.33`) and `r = -0.32` across `18` maps (`p = 0.20`). On `B(2, 3)` graphs of `Delta alpha` sign histories, non-overlapping weekly bins (`92` transitions) persist in `36.96%` of steps (`H = 0.85` bits), whereas overlapping trailing `91`-day daily windows (`746` transitions) persist in `56.70%` of steps (`H = 0.96` bits). All spatial-tail associations reported here are observational correlations, not causal estimates.",
+  "staticFigs": [
    [
     "img/papers/pl-ccdf.svg",
-    "Log-log event-size distributions for the early and late periods with power-law fits",
-    "Share of events with at least $s$ fatalities in the early period (October 2023 to June 2024, 2,633 events) and the late period (July 2024 to December 2025, 4,877 events), with discrete power-law fits above each period's own threshold."
+    "Figure 1: Event-size CCDF on log-log axes for early and late periods",
+    "Event-size distribution `P(S >= s)` on log-log axes with Hurwitz-zeta power-law fits from `x_min = 22` (`alpha = 2.95`, `n_tail = 218`) for `2,633` events from `2023-10-07` to `2024-06-30` and from `x_min = 8` (`alpha = 2.77`, `n_tail = 724`) for `4,877` events from `2024-07-01` to `2025-12-30`, where vertical height gives the share of events at or above fatality count `s`."
    ],
    [
     "img/papers/pl-alpha-time.svg",
-    "Gaza exponent alpha over time with confidence bands",
-    "Gaza exponent $\\alpha(t)$ over trailing 91-day windows ($s_{\\min} = 5$) with 95% bands; each date uses only past events. The dotted line is the fusion-fission benchmark $\\alpha = 2.5$."
+    "Figure 2: Rolling 91-day Gaza exponent alpha(t) with 95% confidence bands",
+    "Rolling `91`-day Gaza exponent `alpha(t)` at `x_min = 5` with `95%` confidence bands across `797` days from `2023-10-27` to `2025-12-31` (`7,048` Gaza events, using only past and present events at each date), where values above the `2.50` line indicate decay rates above the fusion-fission benchmark."
    ]
   ],
-  "fig": "",
-  "figCap": "",
-  "key": [
- [
-  "Key result",
-  "On a shared threshold ($s_{\\min} = 8$) the exponent rises from 2.31 in the early period to 2.77 in the late period (likelihood-ratio $p < 0.01$), so the tail steepened and large events took a smaller share of the violence. The rolling Gaza exponent shows the same rise in Figure 3. With each period's own threshold the values are 2.95 and 2.77, but that compares different parts of the tail, so it is not evidence of a flatter tail. The late tail fits a truncated power law better than a pure one."
- ],
- [
-  "Second result",
-  "Open area in the restriction maps correlates with $\\alpha$ at $r = -0.62$ across 94 active-combat weeks ($p = 0.02$ with an effective sample of 13). This is a correlation, not a causal estimate."
- ],
- [
-  "Checks against our own results",
-  "With truce and ceasefire weeks included, the open-area correlation falls to $r = -0.23$ ($p = 0.33$), so it holds only during active combat. UNOSAT satellite counts of damaged structures correlate with the exponent at $r = 0.81$ in levels across 14 passes but $r = 0.19$ in first differences, so the level correlation mostly reflects a shared trend. Regime persistence depends on cadence: on weekly bins the sign of $\\Delta\\alpha$ repeats in 36.96% of steps, on overlapping daily windows in 56.70%, and part of the second figure comes from the overlap itself."
- ],
- [
-  "Validation",
-  "The browser estimator reproduces the SciPy reference exponents to within $1.2 \\cdot 10^{-7}$ (early) and $4 \\cdot 10^{-8}$ (late). Truncation tests use a boundary-corrected likelihood ratio with a $\\tfrac{1}{2}\\chi^2_1$ null. An automated verification suite passes 42 of 42 checks. The interactive explorer stays private until the paper is out."
- ]
-],
+  "fig3": [
+   "img/papers/pl-maps-alpha.svg",
+   "Figure 3: Gaza open area versus 91-day Gaza exponent across 18 maps",
+   "Gaza restriction-complement area `A_open` (`km^2`, WGS 84 ellipsoid) plotted against `91`-day Gaza `alpha` (`x_min = 5`) across `18` maps from `2023-10-07` to `2025-12-31`, where the lines show the slope across `15` combat maps (`r = -0.56`; `r = -0.62` across `94` combat weeks) and all `18` maps including `3` truce and ceasefire stages (`r = -0.32`)."
+  ],
   "pdf": "",
-  "note": "In preparation, working paper with Prof. Neil F. Johnson, The George Washington University."
+  "note": "Working Paper (with Prof. Neil F. Johnson, George Washington University)."
  }
 };
 
