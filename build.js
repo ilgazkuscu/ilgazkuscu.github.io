@@ -639,9 +639,129 @@ function powerLawsPaperPage(pub, P) {
 `;
 }
 
+// SignalOS preprint: arXiv abstract-page layout shared with the power-laws page.
+function signalosChart(series) {
+  const W = 720, H = 300, l = 44, r = 16, t = 14, b = 34, n = series.length;
+  const x = (i) => l + (i * (W - l - r)) / (n - 1), y = (v) => t + ((100 - v) * (H - t - b)) / 100;
+  const line = (k, cls) => `<path d="${series.map((d, i) => (d[k] == null ? "" : `${i && series[i - 1][k] != null ? "L" : "M"}${x(i).toFixed(1)},${y(d[k]).toFixed(1)}`)).join("")}" class="${cls}" fill="none"/>`;
+  const grid = [0, 25, 50, 75, 100].map((v) => `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="#e4e4e4"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join("");
+  const ticks = series.map((d, i) => [d[0], i]).filter(([d]) => /-(01|15)$/.test(d) || d === series[0][0]).map(([d, i]) => `<text x="${x(i)}" y="${H - 12}" text-anchor="middle">${new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="April 30 contract: Polymarket price and SignalOS probability by day" style="font:12px Helvetica,Arial,sans-serif;fill:#696969">${grid}${ticks}${line(1, "so-mkt")}${line(2, "so-mod")}</svg>`;
+}
+
+function signalosPaperPage(pub, P) {
+  const authorLine = P.aff.map((a) => `<span class="pl-author-name${a[0] === S.person.name ? " me" : ""}">${esc(a[0])}</span>`).join(", ");
+  const f3 = (v) => v.toFixed(3);
+  const best = (r) => Math.min(r[3], r[4]);
+  const rows = P.rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2]}</td>${[r[3], r[4], r[5]].map((v, j) => `<td${j < 2 && v === best(r) && r[3] !== r[4] ? ' class="so-best"' : ""}>${f3(v)}</td>`).join("")}</tr>`).join("");
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(pub.title)} | Ilgaz Kuscu</title>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${esc(pub.title)}">
+  <meta property="og:description" content="${esc(pub.line)}">
+  <meta property="og:url" content="https://ilgazkuscu.github.io/p/paper-${P.pid}.html">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(pub.cover)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="${esc(pub.line)}">
+  <meta name="citation_title" content="${esc(pub.title)}">
+  <meta name="citation_publication_date" content="2026/12">
+  <link rel="me" href="https://orcid.org/0009-0006-0860-7327">
+  ${pub.authors.map((a) => `<meta name="citation_author" content="${esc(a)}">`).join("\n  ")}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/paper.css">
+  <link rel="stylesheet" href="../css/power-laws.css">
+  <style>
+    .so-mkt{stroke:#8c1515;stroke-width:2}.so-mod{stroke:#212427;stroke-width:2.5}
+    .pl-swatch.mod{background:#212427;height:2.5px}
+    .so-table td:nth-child(n+3),.so-table th:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+    .so-table .so-best{font-weight:700}.so-table tr.so-mean td{border-top:1.5px solid #212427;font-weight:600}
+    .so-eq{margin:10px 0 6px;overflow-x:auto}
+    .so-p{margin:8px 0 0;max-width:760px;font-size:14.5px;line-height:1.55}
+  </style>
+</head>
+<body class="pl-page">
+  <header class="pp-top"><a href="../index.html#section-papers">Ilgaz Kuscu</a><span class="pp-links">${P.links.filter((k) => k[0] === "Slides").map((k) => `<a href="${esc(k[1])}">${esc(k[0])}</a>`).join("")}<a href="../index.html#section-papers">All papers</a></span></header>
+  <main class="pl-main">
+    <section class="pl-arxiv-grid">
+      <div class="pl-arxiv-left">
+        <p class="pl-badge">${esc(P.badge)}</p>
+        <h1>${esc(pub.title)}</h1>
+        <p class="pl-authors">${authorLine}<span class="pl-aff-line">${esc(P.aff[0][1])}</span></p>
+        <p class="pl-abs"><span class="pl-abs-label">${esc(P.absLabel)}:</span> ${mdCode(P.abstract)}</p>
+        <table class="pl-meta-table"><tbody>
+          ${P.meta.map((m) => `<tr><td class="m-key">${esc(m[0])}:</td><td class="m-val">${esc(m[1])}</td></tr>`).join("\n          ")}
+        </tbody></table>
+      </div>
+      <aside class="pl-sidebox" aria-label="Access">
+        <h2 class="pl-sidebox-h">Access Paper</h2>
+        <div class="pl-actions">
+          ${P.links.map((k, i) => `<a class="pl-btn${i ? "" : " pl-btn-primary"}" href="${esc(k[1])}">${esc(k[0])}</a>`).join("\n          ")}
+        </div>
+        <ul class="pl-side-kv">
+          ${P.side.map((k) => `<li><span>${esc(k[0])}</span><strong>${esc(k[1])}</strong></li>`).join("\n          ")}
+        </ul>
+      </aside>
+    </section>
+
+    <section class="pl-sec" aria-labelledby="so-fig-h">
+      <div class="pl-sec-head"><span class="pl-kicker">Figure 1</span><h2 id="so-fig-h">On April 30, SignalOS stayed below the market's price swings</h2></div>
+      <figure class="pl-fig">
+        <div class="pl-chart-box">${signalosChart(P.series)}</div>
+        <div class="pl-legend"><span class="pl-leg-item"><span class="pl-swatch late"></span>Polymarket price</span><span class="pl-leg-item"><span class="pl-swatch mod"></span>SignalOS</span></div>
+        <figcaption><b>Figure 1:</b> End-of-day probability that the announcement comes by April 30, from 2026-03-18 to 2026-05-01. The contract resolved NO. On 2026-04-17 the market priced <code>52.5%</code> and SignalOS <code>13.6%</code>. The no-news model stays within <code>1.3</code> points of SignalOS and is not drawn.</figcaption>
+      </figure>
+    </section>
+
+    <section class="pl-sec" aria-labelledby="so-method-h">
+      <div class="pl-sec-head"><span class="pl-kicker">Method</span><h2 id="so-method-h">Weighted news moves one daily hazard rate for all deadlines</h2></div>
+      <p class="so-p">A hazard rate $\\lambda$ is the daily chance the event happens, given it has not happened yet. Summed over the $T$ days to a deadline, it gives the probability by that deadline, starting from $p_0$:</p>
+      <div class="so-eq">$$P(T) = p_0 + (1 - p_0)\\left(1 - e^{-\\lambda T}\\right), \\qquad \\lambda = 0.018 + 0.085\\,L$$</div>
+      <p class="so-p">$L$ is the sum of evidence weights. Fixed phrase rules classify each report, so every weight traces to a report and a rule. One report's weight is a product of named factors:</p>
+      <div class="so-eq">$$w = s \\cdot f \\cdot c \\cdot r \\cdot k \\cdot (1 - p_{\\text{contra}}) \\cdot (1 - p_{\\text{corr}}), \\qquad r = 0.5^{\\,t/h}$$</div>
+      <p class="so-p">$s$ is the signed size of the report, $f$ the category weight, $c$ the source confidence, $r$ the recency after $t$ hours with half-life $h$, and $k$ a profile multiplier. $p_{\\text{contra}}$ and $p_{\\text{corr}}$ discount contradicting reports and repeats of one story. The contract probability multiplies $P(T)$ by the chance that the end is formally announced and by a wording factor. One $\\lambda$ for the event keeps a later deadline from being priced below an earlier one.</p>
+    </section>
+
+    <section class="pl-sec" aria-labelledby="so-res-h">
+      <div class="pl-sec-head"><span class="pl-kicker">Table 1</span><h2 id="so-res-h">SignalOS wins on the six NO deadlines and loses on the two YES</h2></div>
+      <div class="pl-table-wrap">
+        <table class="pl-table so-table">
+          <thead><tr><th>Deadline</th><th>Outcome</th><th>Days</th><th>Polymarket</th><th>SignalOS</th><th>No news</th></tr></thead>
+          <tbody>
+            ${rows}
+            <tr class="so-mean"><td>Mean of 8</td><td>6 NO, 2 YES</td><td>195</td>${P.mean.map((v) => `<td>${f3(v)}</td>`).join("")}</tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="so-p">Brier score by deadline, averaged over days with a market price; lower is better. Bold marks the better of Polymarket and SignalOS.</p>
+    </section>
+
+    <section class="pl-sec" aria-labelledby="so-lim-h">
+      <div class="pl-sec-head"><span class="pl-kicker">Checks and limits</span><h2 id="so-lim-h">The edge comes from the prior, and the test is retrospective</h2></div>
+      <div class="pl-table-wrap">
+        <table class="pl-table"><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+          ${P.checks.map((c) => `<tr><td class="col-topic">${esc(c[0])}</td><td class="col-stat">${mdCode(c[1])}</td></tr>`).join("\n          ")}
+        </tbody></table>
+      </div>
+      <p class="so-p">${esc(P.next)}</p>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false });</script>
+</body>
+</html>
+`;
+}
+
 function paperPage(pub) {
   const key = pub.project || "permission-history", P = S.paperPages[key];
   if (P.template === "power-laws-preview") return powerLawsPaperPage(pub, P);
+  if (P.template === "signalos-preprint") return signalosPaperPage(pub, P);
   const authors = P.aff.map((a) => `<span class="pp-author"><span class="pp-name${a[0] === S.person.name ? " me" : ""}">${esc(a[0])}</span>${a[1] ? `<span class="pp-aff">${esc(a[1])}</span>` : ""}</span>`).join("");
   const figs = [];
   for (const im of P.imgs || []) figs.push([`<img class="pp-photo" src="../${esc(im[0])}" alt="${esc(im[1])}" loading="lazy">`, im[2]]);
@@ -736,5 +856,10 @@ function projectPage(p) {
 `;
 }
 for (const p of portfolio) fs.writeFileSync(`p/project-${p.id}.html`, projectPage(p));
+// A project that became a paper keeps its old project URL as a redirect to the paper page.
+for (const pub of S.publications) {
+  const f = `p/project-${pub.project}.html`;
+  if (pub.project && fs.existsSync(f)) { const to = `paper-${S.paperPages[pub.project].pid}.html`; fs.writeFileSync(f, `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>${esc(pub.title)}</title><link rel="canonical" href="https://ilgazkuscu.github.io/p/${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><a href="${to}">${esc(pub.title)}</a></body></html>\n`); }
+}
 for (const pub of S.publications) fs.writeFileSync(`p/paper-${S.paperPages[pub.project || "permission-history"].pid}.html`, paperPage(pub));
 console.log(`built index.html and ${S.projects.length} project pages`);

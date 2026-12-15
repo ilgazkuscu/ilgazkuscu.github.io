@@ -102,17 +102,17 @@ window.SITE = {
       category: "Predictive Analytics",
       status: "In progress", period: "Jan 2026 - present",
       collaborators: "Independent",
-      summary: "A platform that reads the news through a model and turns it into signals for prediction markets.",
-      metrics: [{ v: "0.068", l: "Brier score, vs 0.152 for Polymarket prices" }],
-      question: "News moves prediction markets, but it arrives fragmented and in many voices. Can a system that standardizes how each outlet's language changes produce signals before the market moves?",
-      method: "LLM-assisted extraction turns unstructured news and prediction-market information into structured signals. The system measures change in each newspaper's language, aggregates across outlets, and replays history to trace each signal to a market question and compare it with what the market did next.",
+      summary: "A forecaster that reads news with fixed rules and scores its probabilities against prediction-market prices.",
+      metrics: [{ v: "0.068", l: "Brier score on the April 30 contract, vs 0.152 for Polymarket" }],
+      question: "News moves prediction markets, but it arrives fragmented and in many voices. Can fixed rules applied to the news give event probabilities that score better than market prices?",
+      method: "Fixed phrase rules classify each news report. A weight for source, recency and repetition moves a daily hazard rate, which gives a probability for every deadline of an event. Historical replay traces each move to a report and a rule.",
       data: "News text from multiple outlets and prediction-market questions and prices.",
       contribution: "I built the whole system: extraction, aggregation, historical replay and the web application.",
-      results: "Brier score 0.068 against the market's 0.152 on the U.S.-Iran escalation, with probability gaps of up to 40 percentage points. On one Polymarket contract the model said 12% while the market priced 52%; prices later converged to 12%. Now testing on new geopolitical events.",
-      limitations: "Results so far come from one family of events. Testing on other events is the next step before the result can be called general.",
+      results: "On the April 30 contract, Brier 0.068 against Polymarket's 0.152. Across all eight deadlines of the event, 0.073 against 0.072; a no-news version scores 0.074, so the edge comes from the deadline prior.",
+      limitations: "One event, scored in a replay after the outcomes were known. Testing on new events with forecasts frozen in advance comes next.",
       reproducibility: "Historical replay makes every signal traceable to its source text and timestamp.",
       implications: "A test of whether language change in the press carries forecastable information about geopolitical events.",
-      stack: ["React", "FastAPI", "PostgreSQL", "LLM extraction"]
+      stack: ["React", "FastAPI", "PostgreSQL", "Rule-based classification"]
     },
     {
       id: "applyos", featured: true, logo: "img/logos/applyos.jpg", logoFit: "contain", logoBg: "#eef0f2", logoPad: "0",
@@ -270,7 +270,7 @@ window.SITE = {
     lead: "Truth: whatever survives every source. In diplomacy it hides behind the official statement, in markets it is entangled with noise, in a war it sits in the tail of the distribution. I build the measurements that pull it out.",
     threads: [
       { title: "Faces, not statements", text: "What leaders do on camera when the communiqué says something else, and how the tail of violence moves during a war. Read from 3,500 meeting videos, conflict event logs and evacuation maps.", href: "#section-papers", cta: "Papers" },
-      { title: "Signal in the noise", text: "Ten outlets repeating one source are one observation. SignalOS weights the news for that, then puts its estimate up against prediction-market prices.", href: "p/project-signalos.html", cta: "Project" },
+      { title: "Signal in the noise", text: "Ten outlets repeating one source are one observation. SignalOS weights the news for that, then puts its estimate up against prediction-market prices.", href: "p/paper-signalos.html", cta: "Paper" },
       { title: "Light, rewired", text: "Light multiplies matrices fast; reprogramming the chip is what costs. Polytropos programs photonic accelerators by hardware state and skips redundant reconfigurations, cutting latency and energy about 80% on target workloads.", href: "p/paper-polytropos.html", cta: "Polytropos" }
     ],
     next: "Next, I want to use the timing of evacuation orders and summits as natural experiments, to move from correlation to cause.",
@@ -285,10 +285,20 @@ window.SITE = {
     applyos: { aff: "Independent project", code: "", status: "Piloting with first users at GW." },
     atlas: { aff: "LMU Munich, ATLAS Open Data", code: "https://github.com/ilgazkuscu/CERN-THESIS", status: "Completed November 2024.", img: ["img/projects/atlas-diphoton.png", "Diphoton invariant mass spectrum with signal plus background fit", "Diphoton invariant-mass spectrum from ATLAS Open Data (13 TeV, 10 fb$^{-1}$) after photon identification, transverse-momentum, isolation and pseudorapidity cuts, with a fourth-order polynomial background and a signal-plus-background fit at $m_H = 125$ GeV. The lower panel shows data minus background."] }
   },
-  paperOrder: ["seeing-diplomacy", "conflict-power-laws", null, "pact"],
+  paperOrder: ["signalos", "seeing-diplomacy", "conflict-power-laws", null, "pact"],
   portfolioOrder: ["signalos", "portwatch", "imf-geopulse", "oasis", "gdp-nowcast", "applyos", "atlas"],
 
   publications: [
+    {
+      kind: "Working paper",
+      authors: ["Ilgaz Kuscu"],
+      title: "SignalOS: Scoring a Rule-Based News Forecaster Against Polymarket on Eight U.S.-Iran Contracts",
+      venue: "", date: "Dec 2026",
+      status: "Preprint", thumb: "signalos", venueLogo: "", cover: "img/logos/signalos.jpg",
+      line: "A daily hazard rate moved by weighted news, scored against Polymarket prices on every deadline of one event.",
+      abstract: "",
+      project: "signalos"
+    },
     {
       kind: "Conference paper",
       authors: ["Cantay Caliskan", "Ilgaz Kuscu"],
@@ -376,6 +386,77 @@ window.SITE = {
 // ch = chapter shown in the footer tracker. cite = footer source. tex = LaTeX formula (KaTeX).
 // Paper pages (arXiv-style): keyed by the project id of each publication, or "permission-history".
 window.SITE.paperPages = {
+ "signalos": {
+  "pid": "signalos",
+  "template": "signalos-preprint",
+  "badge": "Preprint, December 2026",
+  "aff": [["Ilgaz Kuscu", "The George Washington University"]],
+  "absLabel": "Abstract",
+  "abstract": "SignalOS is a forecaster that reads news with fixed phrase rules and turns it into a probability for every deadline of one event. We score it against Polymarket prices on the event \"Trump announces end of military operations against Iran by ...\": eight deadlines from `March 31` to `June 30, 2026`, `195` contract-days. The Brier score is the mean squared gap between a daily probability and the outcome; `0` is perfect and `0.25` is always saying 50%. On the April 30 deadline SignalOS scores `0.068` against the market's `0.152`. Across all eight it ties the market, `0.073` against `0.072`, because it wins on the six deadlines that resolved NO and loses on the two that resolved YES. A version of the same model that reads no news scores `0.074`, so the edge on NO deadlines comes from the deadline prior and news adds about `0.001`. All scores come from a replay run after the outcomes were known.",
+  "meta": [["Event", "Polymarket, \"Trump announces end of military operations against Iran by ...\", 8 deadlines"], ["Window", "2026-03-18 to each contract's resolution, last on 2026-05-01 (6 NO, 2 YES)"], ["News", "12 monitored sources; 47 records in the replay"], ["Prices", "Polymarket end-of-day prices from the Gamma and CLOB APIs"]],
+  "links": [["Interactive brief", "../signalos/index.html"], ["Code", "https://github.com/ilgazkuscu/SignalOS"], ["Slides", "signalos.html"]],
+  "side": [["Status", "Preprint"], ["Contracts", "8"], ["Contract-days", "195"], ["Sources", "12"], ["News records", "47"]],
+  "series": [
+   ["2026-03-18", 55, 44],
+   ["2026-03-19", 52.5, 43],
+   ["2026-03-20", 56.5, 42.5],
+   ["2026-03-21", 48.5, 41.7],
+   ["2026-03-22", 49.5, 40.8],
+   ["2026-03-23", 58.5, 39.5],
+   ["2026-03-24", 56.5, 38.9],
+   ["2026-03-25", 56.5, 38],
+   ["2026-03-26", 54.5, 37.1],
+   ["2026-03-27", 47.5, 36.2],
+   ["2026-03-28", 46.5, 35.2],
+   ["2026-03-29", 40.5, 34.2],
+   ["2026-03-30", 34.5, 33.2],
+   ["2026-03-31", 53.5, 32.2],
+   ["2026-04-01", 56.5, 31.2],
+   ["2026-04-02", 40.5, 30.1],
+   ["2026-04-03", 34.5, 29.1],
+   ["2026-04-04", 32.5, 28],
+   ["2026-04-05", 27.5, 26.9],
+   ["2026-04-06", 32.5, 25.8],
+   ["2026-04-07", 39.5, 24.7],
+   ["2026-04-08", 41.5, 23.7],
+   ["2026-04-09", 48.5, 22.5],
+   ["2026-04-10", 41.5, 21.3],
+   ["2026-04-11", 43.5, 21.3],
+   ["2026-04-12", 28.5, 19.5],
+   ["2026-04-13", 24.5, 16.6],
+   ["2026-04-14", 37.5, 17.7],
+   ["2026-04-15", 40.5, 15.8],
+   ["2026-04-16", 39.5, 15.5],
+   ["2026-04-17", 52.5, 13.6],
+   ["2026-04-18", 37.5, 12.1],
+   ["2026-04-19", 40, 10.7],
+   ["2026-04-20", 30.5, 9.5],
+   ["2026-04-21", 18, 8.6],
+   ["2026-04-22", 17, 7.3],
+   ["2026-04-23", 6.5, 6.1],
+   ["2026-04-24", 8.5, 5],
+   ["2026-04-25", 5.55, 4],
+   ["2026-04-26", 4.05, 2.9],
+   ["2026-04-27", 2.55, 2.1],
+   ["2026-04-28", 2.85, 1.8],
+   ["2026-04-29", 0.85, 1.5],
+   ["2026-04-30", 0.8, 1.2],
+   ["2026-05-01", 0.15, 1.2]
+  ],
+  "rows": [
+   ["March 31", "NO", 15, 0.011, 0.005, 0.005],
+   ["April 7", "NO", 16, 0.024, 0.006, 0.006],
+   ["April 15", "NO", 28, 0.057, 0.024, 0.025],
+   ["April 21", "NO", 15, 0.034, 0.005, 0.005],
+   ["April 24", "NO", 5, 0, 0, 0],
+   ["April 30", "NO", 45, 0.152, 0.068, 0.068],
+   ["May 31", "YES", 26, 0.215, 0.323, 0.326],
+   ["June 30", "YES", 45, 0.081, 0.155, 0.156]
+  ],
+  "mean": [0.072, 0.073, 0.074],
+  "checks": [["No-news baseline", "The same model run with no news records scores `0.074` across all eight deadlines and `0.068` on April 30. News adds about `0.001`."], ["Out of sample", "The replay ran after the outcomes were known. The one forecast frozen in advance, from the Python prototype on `2026-04-13`, scored `0.600` against the market's `0.068` on five deadlines."], ["Announcement day", "On `2026-05-01` the June 30 price rose to `99.95%`; SignalOS reached `53.2%`, so it scored worse on both YES deadlines."], ["Weight profiles", "Three weight profiles score `0.070` to `0.078` across all eight, so the result does not depend on one profile."], ["Independence", "The eight deadlines belong to one event and move together, so the `195` contract-days are not independent observations. No confidence intervals are reported."]],
+  "next": "Next: freeze forecasts before resolution and score the same rules on new events."
+ },
  "seeing-diplomacy": {
   "pid": "seeing-diplomacy",
   "img": "img/papers/sd-reagan-hussein.jpg",
@@ -526,11 +607,11 @@ window.SITE.decks = {
   },
   "signalos": {
     cite: "Kuscu CV, Dec 2026; SignalOS dashboard",
-    cover: { title: "SignalOS scored a Brier of 0.068 against the market's 0.152", text: "SignalOS is a news-based political forecasting platform that turns news text into event probabilities.", meta: "Built by Ilgaz Kuscu, January 2026 to present. FastAPI, PostgreSQL, React." },
+    cover: { title: "SignalOS ties Polymarket across eight U.S.-Iran deadlines", text: "SignalOS is a news-based political forecasting platform that turns news text into event probabilities.", meta: "Built by Ilgaz Kuscu, January 2026 to present. FastAPI, PostgreSQL, React." },
     slides: [
       { ch: "Motivation", title: "Outlets that echo one source are not independent evidence", bullets: ["Restricted media often repeat one state-aligned signal", "Counting each copy inflates confidence in one view", "So reports are weighted by how dependent their sources are"] },
-      { ch: "Method", title: "We turn changes in each paper's language into a probability", bullets: ["LLM-assisted coding turns news text into structured measures", "Each outlet's language change is standardized, then aggregated", "A hazard-rate model converts the signal into event probabilities"] },
-      { ch: "Result", title: "On U.S.-Iran markets SignalOS beat Polymarket prices", bullets: ["Probability gaps with the market reached 40 percentage points", "One contract: model 12%, market 52%; prices later fell to 12%"], tex: "\\mathrm{BS} = \\frac{1}{N}\\sum_{i=1}^{N}(p_i - o_i)^2,\\quad 0.068 \\text{ vs } 0.152", look: "Brier score: mean squared error of forecast $p_i$ against outcome $o_i \\in \\{0,1\\}$; lower is better." },
+      { ch: "Method", title: "Fixed rules turn each report into a weight on a hazard rate", bullets: ["Phrase rules classify each report, so every move has a reason", "Weight falls with age and with repeats of one story", "The hazard rate gives a probability for every deadline"] },
+      { ch: "Result", title: "Better on NO deadlines, worse on YES, even overall", bullets: ["April 30: 0.068 against the market's 0.152", "All eight deadlines: 0.073 against 0.072", "No-news version: 0.074, so the edge is the prior"], tex: "\\mathrm{BS} = \\frac{1}{N}\\sum_{i=1}^{N}(p_i - o_i)^2", look: "Brier score: mean squared error of forecast $p_i$ against outcome $o_i \\in \\{0,1\\}$; lower is better." },
       { ch: "Open questions", title: "One escalation is one test, so generalization is open", bullets: ["Testing the same model on new geopolitical events", "Brier-score leaderboard to compare methods over time"], link: { label: "Dashboard", href: "https://projectzero-dashboard.vercel.app/showcase" }, link2: { label: "Code", href: "https://github.com/ilgazkuscu" } }
     ]
   },

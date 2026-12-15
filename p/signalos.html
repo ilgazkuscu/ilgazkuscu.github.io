@@ -18,13 +18,13 @@
 <body>
   <header class="sd-top">
     <a href="../index.html#section-home">Ilgaz Kuscu</a>
-    <a href="../index.html#section-portfolio">Back to portfolio</a>
+    <a href="../index.html#section-papers">Back to papers</a>
   </header>
   <main class="sd-stage">
     <div class="sd-deck" tabindex="0" aria-roledescription="slide deck" aria-label="SignalOS">
       <section class="sd-slide sd-cover on" aria-label="Slide 1 of 5">
         <div class="sd-cover-grid"><div>
-          <h1 class="sd-title">SignalOS scored a Brier of 0.068 against the market&#39;s 0.152</h1>
+          <h1 class="sd-title">SignalOS ties Polymarket across eight U.S.-Iran deadlines</h1>
           <p class="sd-text">SignalOS is a news-based political forecasting platform that turns news text into event probabilities.</p>
           <p class="sd-text">Built by Ilgaz Kuscu, January 2026 to present. FastAPI, PostgreSQL, React.</p>
           <p class="sd-text">The deck covers motivation, method, result and open questions.</p>
@@ -36,15 +36,15 @@
         
         
         <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; SignalOS dashboard</span><span class="sd-track"><span class="on">Motivation</span><span>Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">2 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 3 of 5">
-        <h2 class="sd-title">We turn changes in each paper&#39;s language into a probability</h2>
-        <ul class="sd-bullets"><li>LLM-assisted coding turns news text into structured measures</li><li>Each outlet&#39;s language change is standardized, then aggregated</li><li>A hazard-rate model converts the signal into event probabilities</li></ul>
+        <h2 class="sd-title">Fixed rules turn each report into a weight on a hazard rate</h2>
+        <ul class="sd-bullets"><li>Phrase rules classify each report, so every move has a reason</li><li>Weight falls with age and with repeats of one story</li><li>The hazard rate gives a probability for every deadline</li></ul>
         
         
         
         <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; SignalOS dashboard</span><span class="sd-track"><span>Motivation</span><span class="on">Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">3 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 4 of 5">
-        <h2 class="sd-title">On U.S.-Iran markets SignalOS beat Polymarket prices</h2>
-        <ul class="sd-bullets"><li>Probability gaps with the market reached 40 percentage points</li><li>One contract: model 12%, market 52%; prices later fell to 12%</li></ul>
-        <div class="sd-tex" data-tex="\mathrm{BS} = \frac{1}{N}\sum_{i=1}^{N}(p_i - o_i)^2,\quad 0.068 \text{ vs } 0.152">\mathrm{BS} = \frac{1}{N}\sum_{i=1}^{N}(p_i - o_i)^2,\quad 0.068 \text{ vs } 0.152</div>
+        <h2 class="sd-title">Better on NO deadlines, worse on YES, even overall</h2>
+        <ul class="sd-bullets"><li>April 30: 0.068 against the market&#39;s 0.152</li><li>All eight deadlines: 0.073 against 0.072</li><li>No-news version: 0.074, so the edge is the prior</li></ul>
+        <div class="sd-tex" data-tex="\mathrm{BS} = \frac{1}{N}\sum_{i=1}^{N}(p_i - o_i)^2">\mathrm{BS} = \frac{1}{N}\sum_{i=1}^{N}(p_i - o_i)^2</div>
         <p class="sd-look">Brier score: mean squared error of forecast $p_i$ against outcome $o_i \in \{0,1\}$; lower is better.</p>
         
         <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; SignalOS dashboard</span><span class="sd-track"><span>Motivation</span><span>Method</span><span class="on">Result</span><span>Open questions</span></span><span class="sd-page">4 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 5 of 5">
