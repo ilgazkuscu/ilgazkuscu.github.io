@@ -157,3 +157,7 @@
 .interest-list strong{font-weight:600}
 .case-study-item .metric .metric-value.status.status-ok,.case-study-item .metric .metric-value.status.status-ok .status-check{color:#198754 !important}
 .status-check{font-weight:700}
+
+/* Paper cards: the whole card opens the paper */
+#section-papers .case-study-item{position:relative}
+#section-papers .case-study-item:hover{transform:translateY(-3px);box-shadow:0 6px 18px #0000001f}

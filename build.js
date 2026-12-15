@@ -184,7 +184,7 @@ function home() {
               <div class="case-study-metrics">
                 <div class="metric"><span class="metric-value status${x.status === "Accepted" ? " status-ok" : ""}">${x.status === "Accepted" ? `<span class="status-check" aria-hidden="true">✓</span> ` : ""}${esc(x.status)}</span>${x.date ? `<span class="metric-label">${esc(x.date)}</span>` : ""}</div>
               </div>
-              <a href="p/paper-${S.paperPages[x.project || "permission-history"].pid}.html" class="btn btn-sm btn-outline-primary mt-3">Read</a>
+              <a href="p/paper-${S.paperPages[x.project || "permission-history"].pid}.html" class="btn btn-sm btn-outline-primary mt-3 stretched-link">Read</a>
             </div>
           </div>
         </div>`).join("")}
