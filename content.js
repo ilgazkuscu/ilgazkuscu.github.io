@@ -713,10 +713,14 @@ window.SITE.datapol = {
   france: {
     title: "France Protests: Why This Is Not May 1968",
     license: "Student analysis by four members of GWU DataPol Club, December 2026.",
-    summary: "We are four GWU students who asked whether the 2026 protests in France could become another May 1968. Our answer is no. In 1968 about two thirds of workers went on strike; in 2026 at most 16% of teachers and about 10% of civil servants did, and street turnout has halved roughly every week since its November 5 peak. We expect a return to normal until the presidential election on April 18, 2027.",
+    authors: [
+      ["Ilgaz Kuscu", "Founder, DataPol Club", ["en", "de", "tr"]],
+      ["Bengisu Sisik", "Lead Analyst, DataPol Club", ["en", "fr", "it", "de", "tr"]]
+    ],
+    summary: "We are four members of GWU DataPol Club who asked whether the 2026 protests in France could become another May 1968. Our answer is no. In 1968 about two thirds of workers went on strike; in 2026 at most 16% of teachers and 10% of state civil servants did, and street turnout has halved roughly every week since its November 5 peak. We expect a return to normal until the presidential election on April 18, 2027.",
     sections: [
       ["Question", "High school students started the 2026 protests in September, and the movement grew into marches over living costs. Could it escalate the way May 1968 did?"],
-      ["Why workers matter", "Students can fill the streets, but only workers can stop the economy. In 1968 two thirds of the labor force struck. In 2026 the best strike day reached 16% of teachers, and civil service strikes fell from about 10% to 2.6% within twelve days.", 1],
+      ["Why workers matter", "Students can fill the streets, but only workers can stop the economy. In 1968 two thirds of the labor force struck. In 2026 the best strike day reached 15.8% of teachers, and civil service strikes fell from about 10% to 2.6% within twelve days.", 1],
       ["How big it got", "In 1968 strikers grew from 2 million to about 10 million in two weeks. In 2026 protesters peaked at 575,000 and fell to 48,000 six weeks later.", 2],
       ["Compared with the population", "At its peak, 1968 involved about 20% of the population. The 2026 protests never passed 1%.", 3],
       ["It is fading", "Since the November 5 peak, turnout has halved about once a week. A simple trend line fits the six protest days well.", 4],
@@ -724,21 +728,24 @@ window.SITE.datapol = {
       ["About DataPol Club", "DataPol Club is a student group at The George Washington University where data science, international relations and history students analyze ongoing crises with public data. Founder: Ilgaz Kuscu. GWU students who want to join can write to ilgazkuscu@gmail.com."]
     ],
     figs: {
-      1: ["img/papers/fr-strike.svg", "Share of workers on strike, 1968 and 2026", "Share of workers on strike. 1968 covers the whole labor force; 2026 covers the public sector, the group the unions called out. Sources are printed under the chart."],
+      1: ["img/papers/fr-strike.svg", "Share of workers on strike, 1968 and 2026", "Share of workers on strike. 1968 covers the whole labor force; 2026 covers the public sector, the group the unions called out. 2026 rates are the French ministries' own counts. Sources are printed under the chart."],
       2: ["img/papers/fr-count.svg", "Strikers in 1968 and protesters in 2026 by day, log scale", "People mobilized by day since the first national day, on a log scale so both movements are visible. 1968 counts strikers; 2026 counts street protesters, so the gap shows that 2026 produced marches, not a strike wave. Sources are printed under the chart."],
       3: ["img/papers/fr-share.svg", "Mobilization as a share of the population, 1968 and 2026", "The same counts as a share of each year's population, on a linear scale. Sources are printed under the chart."],
       4: ["img/papers/fr-decay.svg", "Post-peak decay of 2026 turnout with a log-linear fit", "2026 turnout after the November 5 peak, with a trend line. On this scale a straight line means turnout halves at a steady pace. Data are printed under the chart."]
     },
     sources: [
-      ["Interior Ministry counts via Reuters, AP, AFP and Al Jazeera, October to December 2026", ""],
-      ["INSEE, population of France on 1 January 2026", "https://www.insee.fr/en/statistiques/8726555"],
+      ["French-language sources", "", "h"],
+      ["Acteurs publics, public-sector strike rates, November 5, 2026", "https://acteurspublics.fr/articles/pres-de-10-de-grevistes-dans-la-fonction-publique-detat/"],
+      ["Acteurs publics, public-sector strike rates, November 17, 2026", "https://acteurspublics.fr/articles/journee-de-mobilisation-259-de-grevistes-dans-la-fonction-publique-detat/"],
+      ["Economie Matin, strike rates by branch of the public sector, November 6, 2026", "https://www.economiematin.fr/?p=238550"],
+      ["Service-Public.fr, 2027 presidential election dates", "https://www.service-public.gouv.fr/particuliers/actualites/A15053?lang=fr"],
+      ["INSEE, population of France on 1 January 2026", "https://www.insee.fr/fr/statistiques/8719824"],
+      ["English-language sources", "", "h"],
+      ["Interior Ministry protest counts via Reuters, AP, AFP and Al Jazeera, October to December 2026", ""],
+      ["Le Temps, public-sector strike rates, September 30, 2026", "https://www.letemps.ch/en/world/france/in-france-several-hundred-thousand-public-sector-workers-marched-on-tuesday-for-more-resources"],
       ["Hoyles, General Strike France 1968: A Factory by Factory Account", "https://www.marxists.org/history/usa/pubs/sojournertruth/gsif.html"],
       ["Workers World, Hour of Decision Nears in France, June 6, 1968", "https://www.marxists.org/history/etol/writers/marcy/1968/hour-of-decision-nears-in-france.html"],
       ["May 68, Wikipedia (strike size and share of the population)", "https://en.wikipedia.org/wiki/May_68"],
-      ["Le Temps, public-sector strike rates, September 30, 2026", "https://www.letemps.ch/en/world/france/in-france-several-hundred-thousand-public-sector-workers-marched-on-tuesday-for-more-resources"],
-      ["CGTN, teacher and civil service strike rates, November 6, 2026", "https://news.cgtn.com/news/2026-11-06/Around-600-000-people-take-part-in-demonstrations-across-France-1RQgysAC1gc/p.html"],
-      ["WSWS, November 17 strike rate, November 18, 2026", "https://www.wsws.org/en/articles/2026/11/18/njpb-n18.html"],
-      ["Service-Public.fr, 2027 presidential election dates", "https://www.service-public.gouv.fr/particuliers/actualites/A15053?lang=fr"],
       ["Encyclopedia.com, General Strike: France 1968", "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/general-strike-france"]
     ]
   }

@@ -459,8 +459,19 @@ function axChrome(o) {
 }
 
 // Front matter: status line, title, authors, links, abstract and the double rule.
+
+// Small language flags for author lines (inline SVG, 21x14).
+const FLAGS = {
+  en: ["English", '<rect width="60" height="40" fill="#012169"/><path d="M0,0 60,40M60,0 0,40" stroke="#fff" stroke-width="8"/><path d="M0,0 60,40M60,0 0,40" stroke="#C8102E" stroke-width="3"/><path d="M30,0V40M0,20H60" stroke="#fff" stroke-width="12"/><path d="M30,0V40M0,20H60" stroke="#C8102E" stroke-width="7"/>'],
+  fr: ["French", '<rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/>'],
+  it: ["Italian", '<rect width="20" height="40" fill="#009246"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#CE2B37"/>'],
+  de: ["German", '<rect width="60" height="13.4" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/>'],
+  tr: ["Turkish", '<rect width="60" height="40" fill="#E30A17"/><circle cx="22" cy="20" r="10" fill="#fff"/><circle cx="24.5" cy="20" r="8" fill="#E30A17"/><path d="M33,20 41.5,17.2 36.3,24.5 36.3,15.5 41.5,22.8Z" fill="#fff"/>']
+};
+const flag = (c) => `<svg class="ax-flag" viewBox="0 0 60 40" width="21" height="14" role="img" aria-label="${FLAGS[c][0]}"><title>${FLAGS[c][0]}</title>${FLAGS[c][1]}</svg>`;
+
 function axFront(o) {
-  const authors = o.aff.map((a) => `<span class="ax-author"><span class="nm">${esc(a[0])}</span>${a[1] ? `<span class="af">${esc(a[1])}</span>` : ""}</span>`).join("");
+  const authors = o.aff.map((a) => `<span class="ax-author"><span class="nm">${esc(a[0])}</span>${a[1] ? `<span class="af">${esc(a[1])}</span>` : ""}${a[2] ? `<span class="ax-langs">${a[2].map(flag).join("")}</span>` : ""}</span>`).join("");
   return `<p class="ax-license">${o.license}</p>
     <h1 class="ax-title">${esc(o.title)}</h1>
     <div class="ax-authors">${authors}</div>
@@ -836,12 +847,12 @@ function projectPage(p) {
 function datapolPage(A) {
   const toc = [["", "Summary", "abstract"], ...A.sections.map((s, i) => [String(i + 1), s[0], `S${i + 1}`]), [String(A.sections.length + 1), "Sources", "Ssrc"]];
   const fig = (n) => { const f = A.figs[n]; return axFig(n, `<img class="ax-photo" src="../${esc(f[0])}" alt="${esc(f[1])}" loading="lazy">`, esc(f[2])); };
-  const src = `<ul>${A.sources.map((x) => `<li>${x[1] ? `<a href="${esc(x[1])}">${esc(x[0])}</a>` : esc(x[0])}</li>`).join("")}</ul>`;
+  const src = `<ul>${A.sources.map((x) => x[2] === "h" ? `</ul><p><strong>${esc(x[0])}</strong></p><ul>` : `<li>${x[1] ? `<a href="${esc(x[1])}">${esc(x[0])}</a>` : esc(x[0])}</li>`).join("")}</ul>`;
   return `${axHead({ title: A.title, desc: A.summary, file: "datapol-france.html", image: "img/papers/fr-count.svg", authors: ["Ilgaz Kuscu"] })}
 <body>
   ${axChrome({ toc, back: ["About", "../index.html#section-about"] })}
   <main class="ax-main">
-    ${axFront({ license: esc(A.license), title: A.title, aff: [["Ilgaz Kuscu", "Founder, DataPol Club, The George Washington University"]], links: "", abstract: esc(A.summary) })}
+    ${axFront({ license: esc(A.license), title: A.title, aff: A.authors, links: "", abstract: esc(A.summary) })}
     ${A.sections.map((s, i) => axSec(String(i + 1), `S${i + 1}`, esc(s[0]), `<p>${esc(s[1])}</p>${s[2] ? fig(s[2]) : ""}`)).join("\n    ")}
     ${axSec(String(A.sections.length + 1), "Ssrc", "Sources", src)}
   </main>
