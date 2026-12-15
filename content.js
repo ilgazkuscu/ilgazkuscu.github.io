@@ -135,7 +135,7 @@ window.SITE = {
     {
       id: "pact", featured: true,
       slides: [
-        { type: "title", kicker: "Paper in preparation: Polytropos", title: "PACT", sub: "Optical-domain computing: how much precision does signal processing need?", note: "With Profs. Guru Venkataramani and Suresh Subramaniam, GWU Electrical and Computer Engineering" },
+        { type: "title", kicker: "Paper under review: Polytropos", title: "PACT", sub: "Optical-domain computing: how much precision does signal processing need?", note: "With Profs. Guru Venkataramani and Suresh Subramaniam, GWU Electrical and Computer Engineering" },
         { type: "text", kicker: "The question", title: "Linear algebra is the bottleneck", body: "MIMO wireless processing is dominated by linear algebra that costs energy and time. The group works on computing in the optical domain. The question here: how much numerical precision does the algorithm really need?" },
         { type: "steps", kicker: "The approach", title: "Strip the algorithm down", steps: [{ h: "Start", t: "A MIMO algorithm in 64-bit arithmetic" }, { h: "Reduce", t: "Move the arithmetic to 8-bit" }, { h: "Simplify", t: "Rework the singular value decomposition step" }, { h: "Measure", t: "Energy and latency against the 64-bit version" }] },
         { type: "stats", kicker: "Preliminary result", title: "Less energy, less waiting", stats: [{ v: "80%", l: "lower energy and latency, best case" }, { v: "8-bit", l: "down from 64-bit" }] },
@@ -255,7 +255,7 @@ window.SITE = {
   ],
 
   community: [
-    { name: "DataPol Club", tag: "Launching soon", text: "A GWU club where data science, international relations and history students work through ongoing crises together." },
+    { name: "DataPol Club", tag: "Co-founder", text: "A GWU club where data science, international relations and history students work through ongoing crises together." },
     { name: "GW Finance Club", tag: "Member", text: "Advised the president on projects with the IMF and World Bank Group." },
     { name: "Outside work", tag: "", text: "Piano, chess, golf and strength training." }
   ],
@@ -321,10 +321,10 @@ window.SITE = {
     },
     {
       kind: "Research paper",
-      authors: ["A. Suvizi", "Ilgaz Kuscu", "Guru Venkataramani"],
+      authors: ["Ali Suvizi", "Srinija Ramichetty", "Ege Dogan", "Ilgaz Kuscu", "Suresh Subramaniam", "Guru Venkataramani"],
       title: "Polytropos: State-Aware Matrix Programming of Photonic Accelerators",
       venue: "IEEE Computer Architecture Letters (CAL)", date: "",
-      status: "In preparation", thumb: "pact", venueLogo: "img/logos/ieee.svg", cover: "img/papers/polytropos-cover.jpg", coverPos: "center 55%",
+      status: "Under review", thumb: "pact", venueLogo: "img/logos/ieee.svg", cover: "img/papers/polytropos-cover.jpg", coverPos: "center 55%",
       line: "Programming photonic accelerators by hardware state, which cuts latency and energy about 80% on target workloads.",
       abstract: "",
       project: "pact"
@@ -349,7 +349,7 @@ window.SITE = {
   ],
 
   education: [
-    { when: "Expected May 2027", degree: "MS Data Science", org: "The George Washington University", logo: "", text: "Financial Advisor, GWU Data Science Association. Founder, DataPol Club." },
+    { when: "Expected May 2027", degree: "MS Data Science", org: "The George Washington University", logo: "", text: "Financial Advisor, GWU Data Science Association. Co-founder, DataPol Club." },
     { when: "Completed Nov 2024", degree: "BS Physics", org: "Ludwig Maximilian University of Munich", logo: "", text: "Research on ATLAS Open Data (CERN): rebuilt the Higgs diphoton analysis." }
   ],
 
@@ -551,20 +551,7 @@ window.SITE.paperPages = {
  },
  "pact": {
   "pid": "polytropos",
-  "aff": [
-   [
-    "A. Suvizi",
-    ""
-   ],
-   [
-    "Ilgaz Kuscu",
-    "The George Washington University"
-   ],
-   [
-    "Guru Venkataramani",
-    "The George Washington University"
-   ]
-  ],
+  "aff": [["Ali Suvizi",""],["Srinija Ramichetty",""],["Ege Dogan",""],["Ilgaz Kuscu",""],["Suresh Subramaniam",""],["Guru Venkataramani",""]],
   "absLabel": "Summary",
   "abstract": "Photonic accelerators compute matrix operations with light, which changes the cost model of programming them: every reconfiguration of the hardware costs latency and energy. We examine reconfiguration from first principles and propose a state-aware method that skips operations that leave the hardware state unchanged. On target workloads the method reduces latency and energy by about 80%. Replicating published results before comparison revealed discrepancies of up to 3x.",
   "fig": "pact",
@@ -576,7 +563,7 @@ window.SITE.paperPages = {
    ]
   ],
   "pdf": "",
-  "note": "In preparation for IEEE Computer Architecture Letters (CAL)."
+  "note": "Under review at IEEE Computer Architecture Letters (CAL)."
  },
  "conflict-power-laws": {
   "pid": "power-laws",
@@ -662,13 +649,13 @@ window.SITE.decks = {
     ]
   },
   "pact": {
-    cite: "Suvizi, Kuscu and Venkataramani, in preparation; Kuscu CV, Dec 2026",
-    cover: { title: "Reconfiguring by state saves about 80% latency and energy", text: "PACT is our work on programming photonic accelerators, which compute matrix operations with light.", meta: "A. Suvizi, Ilgaz Kuscu and Guru Venkataramani. Polytropos: State-Aware Matrix Programming of Photonic Accelerators. In preparation. With Prof. Suresh Subramaniam, GWU ECE." },
+    cite: "Suvizi, Ramichetty, Dogan, Kuscu, Subramaniam and Venkataramani, under review; Kuscu CV, Dec 2026",
+    cover: { title: "Reconfiguring by state saves about 80% latency and energy", text: "PACT is our work on programming photonic accelerators, which compute matrix operations with light.", meta: "Ali Suvizi, Srinija Ramichetty, Ege Dogan, Ilgaz Kuscu, Suresh Subramaniam and Guru Venkataramani. Polytropos: State-Aware Matrix Programming of Photonic Accelerators. Under review. GWU Electrical and Computer Engineering." },
     slides: [
       { ch: "Motivation", title: "Photonic hardware spends time on redundant reconfiguration", bullets: ["Moving from electronic to photonic computing changes the cost model", "Each reconfiguration adds latency and energy", "So operations that repeat a state are wasted"] },
       { ch: "Method", title: "We examine reconfiguration from first principles", bullets: ["Model which operations change the hardware state", "Skip operations that leave the state unchanged", "Replicate published results before comparing"] },
       { ch: "Result", title: "About 80% lower latency and energy on target workloads", bullets: ["Preliminary, measured on target workloads only", "Replication found discrepancies of up to $3\\times$ in published results"] },
-      { ch: "Open questions", title: "Does the saving hold beyond the target workloads?", bullets: ["Characterize accuracy and cost across workloads", "Paper in preparation with the group"], link: { label: "Code", href: "https://github.com/ilgazkuscu", note: "lab-internal until publication" } }
+      { ch: "Open questions", title: "Does the saving hold beyond the target workloads?", bullets: ["Characterize accuracy and cost across workloads", "Paper under review"], link: { label: "Code", href: "https://github.com/ilgazkuscu", note: "lab-internal until publication" } }
     ]
   },
   "atlas": {
