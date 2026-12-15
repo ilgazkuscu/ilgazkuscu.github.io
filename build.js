@@ -412,81 +412,97 @@ const FIG = {
   }
 };
 
-// ---------- p/paper-<pid>.html: arXiv-style paper page ----------
+// ---------- p/paper-<pid>.html: arXiv HTML (LaTeXML) style paper pages ----------
 const mdCode = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const AX_ICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">`;
+const AX_CSS = `<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/paper.css">`;
+const AX_JS = `<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false });
+    (function () { var t = document.getElementById("ax-toc"), b = document.getElementById("ax-toc-btn"); if (!t || !b) return;
+      var wide = function () { return window.matchMedia("(min-width:1360px)").matches; };
+      b.addEventListener("click", function () { if (wide()) t.classList.toggle("closed"); else t.classList.toggle("open"); });
+      t.addEventListener("click", function (e) { if (e.target.closest("a") && !wide()) t.classList.remove("open"); }); })();
+  </script>`;
 
-function powerLawsPaperPage(pub, P) {
-  const authorLine = P.aff.map((a) => `<span class="pl-author-name${a[0] === S.person.name ? " me" : ""}">${esc(a[0])}</span>`).join(", ");
-  const topLinks = [P.pdf ? `<a href="${esc(P.pdf)}">PDF</a>` : "", pub.project && S.decks[pub.project] ? `<a href="${pub.project}.html">Slides</a>` : ""].filter(Boolean).join("");
-  const staticFigs = (P.staticFigs || []).map((f, i) => `<figure class="pl-fig"><img src="../${esc(f[0])}" alt="${esc(f[1])}" loading="lazy"><figcaption><b>Figure ${i + 1}:</b> ${mdCode(f[2])}</figcaption></figure>`).join("\n      ");
-  const fig3 = P.fig3 ? `<details class="pl-details"><summary>Spatial Coupling Sensitivity (Figure 3)</summary><figure class="pl-fig"><img src="../${esc(P.fig3[0])}" alt="${esc(P.fig3[1])}" loading="lazy"><figcaption><b>Figure 3:</b> ${mdCode(P.fig3[2])}</figcaption></figure></details>` : "";
-
+// Document head shared by every paper and project page.
+function axHead(o) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(pub.title)} | Ilgaz Kuscu</title>
+  <title>${esc(o.title)} | Ilgaz Kuscu</title>
+  <meta name="description" content="${esc(o.desc)}">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="${esc(pub.title)}">
-  <meta property="og:description" content="${esc(pub.line || pub.title)}">
-  <meta property="og:url" content="https://ilgazkuscu.github.io/p/paper-${P.pid}.html">
-  <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(pub.cover && !/\.svg$/.test(pub.cover) ? pub.cover : "img/ilgaz-hero.jpg")}">
+  <meta property="og:title" content="${esc(o.title)}">
+  <meta property="og:description" content="${esc(o.desc)}">
+  <meta property="og:url" content="https://ilgazkuscu.github.io/p/${o.file}">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(o.image || "img/ilgaz-hero.jpg")}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="description" content="${esc(pub.line || pub.title)}">
-  <meta name="citation_title" content="${esc(pub.title)}">
+  <meta name="citation_title" content="${esc(o.title)}">
+  ${(o.authors || []).map((a) => `<meta name="citation_author" content="${esc(a)}">`).join("\n  ")}
+  ${o.date ? `<meta name="citation_publication_date" content="${esc(o.date)}">` : ""}
   <link rel="me" href="https://orcid.org/0009-0006-0860-7327">
-  ${pub.authors.map((a) => `<meta name="citation_author" content="${esc(a)}">`).join("\n  ")}
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="../css/paper.css">
+  ${AX_ICON}
+  ${AX_CSS}${o.extraHead || ""}
+</head>`;
+}
+
+// Dark top bar and the contents panel. toc: [[num, label, id, [[num, label, id], ...]], ...]
+function axChrome(o) {
+  const li = (t) => `<li><a href="#${t[2]}"><span class="n">${esc(t[0])}</span>${esc(t[1])}</a>${t[3] && t[3].length ? `<ol>${t[3].map(li).join("")}</ol>` : ""}</li>`;
+  return `<header class="ax-bar"><a class="ax-home" href="../index.html">Ilgaz Kuscu</a><nav class="ax-nav">${o.toc ? `<button id="ax-toc-btn" type="button" aria-controls="ax-toc">Contents</button>` : ""}${(o.links || []).map((k) => `<a href="${esc(k[1])}">${esc(k[0])}</a>`).join("")}<a href="${esc(o.back[1])}">${esc(o.back[0])}</a></nav></header>
+  ${o.toc ? `<nav id="ax-toc" class="ax-toc" aria-label="Contents"><h2>Contents</h2><ol>${o.toc.map(li).join("")}</ol></nav>` : ""}`;
+}
+
+// Front matter: status line, title, authors, links, abstract and the double rule.
+function axFront(o) {
+  const authors = o.aff.map((a) => `<span class="ax-author"><span class="nm">${esc(a[0])}</span>${a[1] ? `<span class="af">${esc(a[1])}</span>` : ""}</span>`).join("");
+  return `<p class="ax-license">${o.license}</p>
+    <h1 class="ax-title">${esc(o.title)}</h1>
+    <div class="ax-authors">${authors}</div>
+    ${o.links ? `<div class="ax-links">${o.links}</div>` : ""}
+    <div class="ax-abstract" id="abstract"><h6>${esc(o.absLabel || "Abstract")}</h6><p>${o.abstract}</p>${o.keywords ? `<p class="ax-keywords"><b>Keywords:</b> ${esc(o.keywords)}</p>` : ""}</div>
+    <hr class="ax-rule"><hr class="ax-rule2">`;
+}
+
+const axSec = (num, id, title, body) => `<section class="ax-sec" id="${id}"><h2><span>${num}</span>${title}</h2>${body}</section>`;
+const axSub = (num, id, title, body) => `<div id="${id}"><h3><span>${num}</span>${title}</h3>${body}</div>`;
+const axFig = (num, inner, cap) => `<figure class="ax-fig">${inner}<figcaption><span class="lab">Figure ${num}:</span>${cap}</figcaption></figure>`;
+const axTab = (num, cap, head, rows) => `<figure class="ax-fig"><p class="ax-tabcap"><span class="lab">Table ${num}:</span>${cap}</p><div class="ax-tabwrap"><table class="ax-tab"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div></figure>`;
+const axStatus = (pub, P) => esc(P.note && P.note.toLowerCase().startsWith(pub.status.toLowerCase()) ? P.note : [pub.status + ".", P.note].filter(Boolean).join(" "));
+const axImage = (pub) => (pub.cover && !/\.svg$/.test(pub.cover) ? pub.cover : "img/ilgaz-hero.jpg");
+
+function powerLawsPaperPage(pub, P) {
+  const staticFigs = (P.staticFigs || []).map((f, i) => `<figure class="ax-fig"><img src="../${esc(f[0])}" alt="${esc(f[1])}" loading="lazy"><figcaption><span class="lab">Figure ${i + 1}:</span>${mdCode(f[2])}</figcaption></figure>`).join("\n      ");
+  const fig3 = P.fig3 ? `<details class="pl-details"><summary>Spatial Coupling Sensitivity (Figure 3)</summary><figure class="ax-fig"><img src="../${esc(P.fig3[0])}" alt="${esc(P.fig3[1])}" loading="lazy"><figcaption><span class="lab">Figure 3:</span>${mdCode(P.fig3[2])}</figcaption></figure></details>` : "";
+
+  const toc = [["", "Abstract", "abstract"], ["1", "Data", "S1"], ["2", "Causal timeline, spatial footprint and mean-field mechanism", "S2", [["2.1", "No-look-ahead timeline", "S2.SS1"], ["2.2", "Spatial footprint", "S2.SS2"], ["2.3", "Fusion-fission simulator", "S2.SS3"]]], ["3", "Distributions and rolling exponent", "S3"], ["4", "Verification and confounders", "S4"]];
+  const dataRows = [["Date range", "2001-08-09 to 2025-12-30"], ["Events", "UCDP GED v26.1, strict: 9,453 events; 7,510 after 7 October 2023; 7,048 in the Gaza Strip"], ["Spatial series", "18 dated Gaza restriction maps, WGS 84 geodesic total 365.01 km&sup2;"], ["Rolling estimate", "797 days, trailing 91-day causal window"], ["Verification", "42 of 42 automated checks; SciPy agreement within 2.80e-14"]].map((r) => `<tr><td>${r[0]}</td><td class="wrap">${r[1]}</td></tr>`).join("");
+  return `${axHead({ title: pub.title, desc: pub.line || pub.title, file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors, extraHead: `
   <link rel="stylesheet" href="../css/power-laws.css">
-</head>
-<body class="pl-page">
-  <header class="pp-top"><a href="../index.html#section-papers">Ilgaz Kuscu</a><span class="pp-links">${topLinks}<a href="../index.html#section-papers">All papers</a></span></header>
-  <main class="pl-main">
-    <section class="pl-arxiv-grid">
-      <div class="pl-arxiv-left">
-        <p class="pl-badge">${esc(P.badge || "Working Paper (with Prof. Neil F. Johnson, George Washington University)")}</p>
-        <h1>${esc(pub.title)}</h1>
-        <p class="pl-authors">${authorLine}<span class="pl-aff-line">The George Washington University</span></p>
-        <p class="pl-abs"><span class="pl-abs-label">${esc(P.absLabel || "Abstract")}:</span> ${mdCode(P.abstract)}</p>
-        <table class="pl-meta-table">
-          <tbody>
-            <tr><td class="m-key">Date range:</td><td class="m-val">2001-2025 (2001-08-09 to 2025-12-30)</td></tr>
-            <tr><td class="m-key">Dataset:</td><td class="m-val">UCDP GED v26.1 strict (n = 9,453 events; 7,510 post-Oct 7; 7,048 Gaza Strip)</td></tr>
-            <tr><td class="m-key">Spatial series:</td><td class="m-val">18 dated Gaza restriction maps (WGS 84 geodesic total 365.01 km&sup2;)</td></tr>
-          </tbody>
-        </table>
-        <p id="pl-explorer-msg" class="pl-explorer-msg" hidden>The password-gated interactive explorer (<code>tail_explorer.html</code>) is reserved for committee review and is not linked publicly until deployment. Set <code>EXPLORER_URL</code> in <code>js/power-laws.js</code> once hosted.</p>
-        <div id="pl-manifest-box" class="pl-manifest" hidden></div>
-      </div>
+  <style>:root{--pl-sans:var(--ax-sans)}.pl-module{margin:0 0 30px}.pl-mod-head h3{font-family:var(--ax-sans)}.pl-play-btn,.pl-play-btn.ghost{background:#fff!important;color:#000!important;border:1px solid #333!important;border-radius:2px!important;font-family:var(--ax-sans)!important;font-weight:400!important}.pl-play-btn:hover{background:#f0f0f0!important}.pl-scrubber{accent-color:#2a2a2a}.pl-ro-val,.pl-kv-list strong{font-family:var(--ax-serif)}</style>` })}
+<body>
+  ${axChrome({ toc, back: ["All papers", "../index.html#section-papers"] })}
+  <main class="ax-main">
+    ${axFront({ license: esc(P.badge || "Working paper"), title: pub.title, aff: P.aff, links: `<a id="pl-explorer-btn" href="#pl-explorer-msg">Interactive explorer (committee access)</a><button id="pl-manifest-btn" type="button" aria-expanded="false" aria-controls="pl-manifest-box">Export manifest</button>`, absLabel: P.absLabel || "Abstract", abstract: mdCode(P.abstract) })}
+    <p id="pl-explorer-msg" class="pl-explorer-msg" hidden>The password-gated interactive explorer is reserved for committee review and is not linked publicly.</p>
+    <div id="pl-manifest-box" class="pl-manifest" hidden></div>
 
-      <aside class="pl-sidebox" aria-label="Access and verification">
-        <h2 class="pl-sidebox-h">Access Paper</h2>
-        <div class="pl-actions">
-          <a id="pl-explorer-btn" class="pl-btn pl-btn-primary" href="#pl-explorer-msg">Interactive Explorer (Committee Access)</a>
-          <button id="pl-manifest-btn" type="button" class="pl-btn" aria-expanded="false" aria-controls="pl-manifest-box">Export Manifest</button>
-        </div>
-        <ul class="pl-side-kv">
-          <li><span>Status</span><strong>Working paper</strong></li>
-          <li><span>Events</span><strong>9,453</strong></li>
-          <li><span>Rolling span</span><strong>797 days</strong></li>
-          <li><span>Verification</span><strong>42 / 42 checks</strong></li>
-          <li><span>SciPy diff</span><strong>2.80e-14</strong></li>
-        </ul>
-      </aside>
-    </section>
+    ${axSec("1", "S1", "Data", axTab(1, "Data and verification summary.", `<th>Item</th><th>Specification</th>`, dataRows))}
 
-    <section class="pl-sec" aria-labelledby="pl-preview-h">
-      <div class="pl-sec-head">
-        <span class="pl-kicker">Interactive Research Preview</span>
-        <h2 id="pl-preview-h">Causal Timeline, Spatial Footprint, and Mean-Field Mechanism</h2>
-      </div>
+    <section class="ax-sec" id="S2">
+      <h2><span>2</span>Causal Timeline, Spatial Footprint, and Mean-Field Mechanism</h2>
 
       <div class="pl-module">
-        <div class="pl-mod-head">
-          <h3>No-Look-Ahead Timeline: Gaza $\\alpha(t)$ and $A_{\\text{open}}(t)$</h3>
+        <div class="pl-mod-head" id="S2.SS1">
+          <h3><span style="margin-right:14px">2.1</span>No-Look-Ahead Timeline: Gaza $\\alpha(t)$ and $A_{\\text{open}}(t)$</h3>
           <span class="pl-mod-tag pl-num">797 days (2023-10-27 to 2025-12-31)</span>
         </div>
         <div class="pl-param-strip">
@@ -515,8 +531,8 @@ function powerLawsPaperPage(pub, P) {
       </div>
 
       <div class="pl-module">
-        <div class="pl-mod-head">
-          <h3>4-Step Spatial Footprint Preview</h3>
+        <div class="pl-mod-head" id="S2.SS2">
+          <h3><span style="margin-right:14px">2.2</span>4-Step Spatial Footprint Preview</h3>
           <span class="pl-mod-tag pl-num">WGS 84 geodesic conservation: $365.01\\text{ km}^2$</span>
         </div>
         <div class="pl-param-strip">
@@ -551,8 +567,8 @@ function powerLawsPaperPage(pub, P) {
       </div>
 
       <div class="pl-module">
-        <div class="pl-mod-head">
-          <h3>Abstract Fusion-Fission Toy Simulator</h3>
+        <div class="pl-mod-head" id="S2.SS3">
+          <h3><span style="margin-right:14px">2.3</span>Abstract Fusion-Fission Toy Simulator</h3>
           <span class="pl-ff-disclaimer">Abstract mean-field model illustration, not troop movement.</span>
         </div>
         <div class="pl-param-strip">
@@ -587,22 +603,17 @@ function powerLawsPaperPage(pub, P) {
       </div>
     </section>
 
-    <section class="pl-sec" aria-labelledby="pl-figs-h">
-      <div class="pl-sec-head">
-        <span class="pl-kicker">Static Figures</span>
-        <h2 id="pl-figs-h">Distributions and Rolling Exponent</h2>
-      </div>
+    <section class="ax-sec" id="S3">
+      <h2><span>3</span>Distributions and Rolling Exponent</h2>
       ${staticFigs}
       ${fig3}
     </section>
 
-    <section class="pl-sec" aria-labelledby="pl-rigor-h">
-      <div class="pl-sec-head">
-        <span class="pl-kicker">Methodological Rigor &amp; Negative Controls</span>
-        <h2 id="pl-rigor-h">Verification, Threshold Sensitivity, and Confounders</h2>
-      </div>
-      <div class="pl-table-wrap">
-        <table class="pl-table">
+    <section class="ax-sec" id="S4">
+      <h2><span>4</span>Verification, Threshold Sensitivity, and Confounders</h2>
+      <p class="ax-tabcap"><span class="lab">Table 2:</span>Verification, threshold sensitivity and confounder checks.</p>
+      <div class="ax-tabwrap">
+        <table class="ax-tab">
           <thead>
             <tr><th>Check</th><th>Verified Specification and Result</th></tr>
           </thead>
@@ -626,185 +637,171 @@ function powerLawsPaperPage(pub, P) {
           </tbody>
         </table>
       </div>
-      ${P.credit ? `<p class="pl-credit-foot"><img src="../${esc(P.credit[0])}" alt="Uppsala University"><span>${esc(P.credit[1])}</span></p>` : ""}
+      ${P.credit ? `<p class="ax-credit"><img src="../${esc(P.credit[0])}" alt="Uppsala University"><span>${esc(P.credit[1])}</span></p>` : ""}
     </section>
   </main>
   <script src="../js/power-laws-data.js"></script>
   <script src="../js/power-laws.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <script>if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });</script>
+  ${AX_JS}
 </body>
 </html>
 `;
 }
 
-// SignalOS preprint: arXiv abstract-page layout shared with the power-laws page.
-function signalosChart(series) {
-  const W = 720, H = 300, l = 44, r = 16, t = 14, b = 34, n = series.length;
-  const x = (i) => l + (i * (W - l - r)) / (n - 1), y = (v) => t + ((100 - v) * (H - t - b)) / 100;
-  const line = (k, cls) => `<path d="${series.map((d, i) => (d[k] == null ? "" : `${i && series[i - 1][k] != null ? "L" : "M"}${x(i).toFixed(1)},${y(d[k]).toFixed(1)}`)).join("")}" class="${cls}" fill="none"/>`;
-  const grid = [0, 25, 50, 75, 100].map((v) => `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="#e4e4e4"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join("");
-  const ticks = series.map((d, i) => [d[0], i]).filter(([d]) => /-(01|15)$/.test(d) || d === series[0][0]).map(([d, i]) => `<text x="${x(i)}" y="${H - 12}" text-anchor="middle">${new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}</text>`).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="April 30 contract: Polymarket price and SignalOS probability by day" style="font:12px Helvetica,Arial,sans-serif;fill:#696969">${grid}${ticks}${line(1, "so-mkt")}${line(2, "so-mod")}</svg>`;
-}
 
+// SignalOS working paper: interactive Figure 1 driven by js/signalos-data.js and js/signalos-fig.js.
 function signalosPaperPage(pub, P) {
-  const authorLine = P.aff.map((a) => `<span class="pl-author-name${a[0] === S.person.name ? " me" : ""}">${esc(a[0])}</span>`).join(", ");
   const f3 = (v) => v.toFixed(3);
-  const best = (r) => Math.min(r[3], r[4]);
-  const rows = P.rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2]}</td>${[r[3], r[4], r[5]].map((v, j) => `<td${j < 2 && v === best(r) && r[3] !== r[4] ? ' class="so-best"' : ""}>${f3(v)}</td>`).join("")}</tr>`).join("");
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(pub.title)} | Ilgaz Kuscu</title>
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="${esc(pub.title)}">
-  <meta property="og:description" content="${esc(pub.line)}">
-  <meta property="og:url" content="https://ilgazkuscu.github.io/p/paper-${P.pid}.html">
-  <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(pub.cover)}">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="description" content="${esc(pub.line)}">
-  <meta name="citation_title" content="${esc(pub.title)}">
-  <meta name="citation_publication_date" content="2026/12">
-  <link rel="me" href="https://orcid.org/0009-0006-0860-7327">
-  ${pub.authors.map((a) => `<meta name="citation_author" content="${esc(a)}">`).join("\n  ")}
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="../css/paper.css">
-  <link rel="stylesheet" href="../css/power-laws.css">
-  <style>
-    .so-mkt{stroke:#8c1515;stroke-width:2}.so-mod{stroke:#212427;stroke-width:2.5}
-    .pl-swatch.mod{background:#212427;height:2.5px}
-    .so-table td:nth-child(n+3),.so-table th:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
-    .so-table .so-best{font-weight:700}.so-table tr.so-mean td{border-top:1.5px solid #212427;font-weight:600}
-    .so-eq{margin:10px 0 6px;overflow-x:auto}
-    .so-p{margin:8px 0 0;max-width:760px;font-size:14.5px;line-height:1.55}
-  </style>
-</head>
-<body class="pl-page">
-  <header class="pp-top"><a href="../index.html#section-papers">Ilgaz Kuscu</a><span class="pp-links">${P.links.filter((k) => k[0] === "Slides").map((k) => `<a href="${esc(k[1])}">${esc(k[0])}</a>`).join("")}<a href="../index.html#section-papers">All papers</a></span></header>
-  <main class="pl-main">
-    <section class="pl-arxiv-grid">
-      <div class="pl-arxiv-left">
-        <p class="pl-badge">${esc(P.badge)}</p>
-        <h1>${esc(pub.title)}</h1>
-        <p class="pl-authors">${authorLine}<span class="pl-aff-line">${esc(P.aff[0][1])}</span></p>
-        <p class="pl-abs"><span class="pl-abs-label">${esc(P.absLabel)}:</span> ${mdCode(P.abstract)}</p>
-        <table class="pl-meta-table"><tbody>
-          ${P.meta.map((m) => `<tr><td class="m-key">${esc(m[0])}:</td><td class="m-val">${esc(m[1])}</td></tr>`).join("\n          ")}
-        </tbody></table>
-      </div>
-      <aside class="pl-sidebox" aria-label="Access">
-        <h2 class="pl-sidebox-h">Access Paper</h2>
-        <div class="pl-actions">
-          ${P.links.map((k, i) => `<a class="pl-btn${i ? "" : " pl-btn-primary"}" href="${esc(k[1])}">${esc(k[0])}</a>`).join("\n          ")}
-        </div>
-        <ul class="pl-side-kv">
-          ${P.side.map((k) => `<li><span>${esc(k[0])}</span><strong>${esc(k[1])}</strong></li>`).join("\n          ")}
-        </ul>
-      </aside>
-    </section>
+  const rows = P.rows.map((r) => { const b = Math.min(r[3], r[4]); return `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="r">${r[2]}</td>${[r[3], r[4], r[5]].map((v, j) => `<td class="r${j < 2 && v === b && r[3] !== r[4] ? " best" : ""}">${f3(v)}</td>`).join("")}</tr>`; }).join("");
+  const checks = P.checks.map((c) => `<tr><td>${esc(c[0])}</td><td class="wrap">${mdCode(c[1])}</td></tr>`).join("");
+  const refs = P.refs.map((r, i) => `<li id="bib${i + 1}"><span class="k">[${i + 1}]</span><span>${r}</span></li>`).join("");
+  const cite = (...ns) => `<span class="ax-cite">[${ns.map((k) => `<a href="#bib${k}">${k}</a>`).join(", ")}]</span>`;
+  const toc = [["", "Abstract", "abstract"], ["1", "Introduction", "S1"], ["2", "Data", "S2"], ["3", "Model", "S3", [["3.1", "Event hazard", "S3.SS1"], ["3.2", "Evidence weights", "S3.SS2"], ["3.3", "Contract probabilities", "S3.SS3"], ["3.4", "News ablation", "S3.SS4"]]], ["4", "Results", "S4", [["4.1", "Replay of the April 30 contract", "S4.SS1"], ["4.2", "Accuracy on all eight deadlines", "S4.SS2"]]], ["5", "Robustness and limitations", "S5"], ["6", "Uses for political science research", "S6"], ["7", "Conclusion", "S7"], ["", "Code and citation", "S8"], ["", "References", "bib"]];
+  const links = `<a href="#S4.SS1">Interactive Figure 1</a><a href="${esc(P.code)}">Code</a><a href="#S8">Cite</a>`;
+  return `${axHead({ title: pub.title, desc: pub.line, file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors, date: "2026/12" })}
+<body>
+  ${axChrome({ toc, back: ["All papers", "../index.html#section-papers"] })}
+  <main class="ax-main">
+    ${axFront({ license: esc(P.license), title: pub.title, aff: P.aff, links, abstract: mdCode(P.abstract), keywords: P.keywords })}
 
-    <section class="pl-sec" aria-labelledby="so-fig-h">
-      <div class="pl-sec-head"><span class="pl-kicker">Figure 1</span><h2 id="so-fig-h">On April 30, SignalOS stayed below the market's price swings</h2></div>
-      <figure class="pl-fig">
-        <div class="pl-chart-box">${signalosChart(P.series)}</div>
-        <div class="pl-legend"><span class="pl-leg-item"><span class="pl-swatch late"></span>Polymarket price</span><span class="pl-leg-item"><span class="pl-swatch mod"></span>SignalOS</span></div>
-        <figcaption><b>Figure 1:</b> End-of-day probability that the announcement comes by April 30, from 2026-03-18 to 2026-05-01. The contract resolved NO. On 2026-04-17 the market priced <code>52.5%</code> and SignalOS <code>13.6%</code>. The no-news model stays within <code>1.3</code> points of SignalOS and is not drawn.</figcaption>
-      </figure>
-    </section>
+    ${axSec("1", "S1", "Introduction", `
+      <p>Political scientists have long tried to anticipate discrete events such as the onset and termination of armed conflict ${cite(4, 5)}. Two benchmarks now frame this work. Forecasting tournaments show that probabilistic judgment about geopolitical questions can be measured and improved ${cite(3)}, and prediction markets aggregate dispersed information into prices that can be read as probabilities ${cite(6)}.</p>
+      <p>Forecasters built on news text raise a problem of interpretation. When a probability moves, a reader needs to know which report moved it and by how much, and whether ten outlets repeating one source were counted as ten observations. A model that cannot answer these questions is hard to audit, to compare with other models, or to replicate.</p>
+      <p>This paper describes SignalOS, a forecasting model built around that requirement, and evaluates it against market prices. It makes three contributions.</p>
+      <ul>
+        <li><span class="ax-para-h">An auditable specification.</span>Each report enters through a fixed classification rule and a weight with named factors, so every daily probability decomposes into contributions from dated reports.</li>
+        <li><span class="ax-para-h">A news ablation.</span>Running the same model without news separates the information carried by news from the prior implied by the deadline structure.</li>
+        <li><span class="ax-para-h">A day-level evaluation.</span>The model is scored against a market benchmark on every deadline of one event with the Brier score ${cite(2)}.</li>
+      </ul>`)}
 
-    <section class="pl-sec" aria-labelledby="so-method-h">
-      <div class="pl-sec-head"><span class="pl-kicker">Method</span><h2 id="so-method-h">Weighted news moves one daily hazard rate for all deadlines</h2></div>
-      <p class="so-p">A hazard rate $\\lambda$ is the daily chance the event happens, given it has not happened yet. Summed over the $T$ days to a deadline, it gives the probability by that deadline, starting from $p_0$:</p>
-      <div class="so-eq">$$P(T) = p_0 + (1 - p_0)\\left(1 - e^{-\\lambda T}\\right), \\qquad \\lambda = 0.018 + 0.085\\,L$$</div>
-      <p class="so-p">$L$ is the sum of evidence weights. Fixed phrase rules classify each report, so every weight traces to a report and a rule. One report's weight is a product of named factors:</p>
-      <div class="so-eq">$$w = s \\cdot f \\cdot c \\cdot r \\cdot k \\cdot (1 - p_{\\text{contra}}) \\cdot (1 - p_{\\text{corr}}), \\qquad r = 0.5^{\\,t/h}$$</div>
-      <p class="so-p">$s$ is the signed size of the report, $f$ the category weight, $c$ the source confidence, $r$ the recency after $t$ hours with half-life $h$, and $k$ a profile multiplier. $p_{\\text{contra}}$ and $p_{\\text{corr}}$ discount contradicting reports and repeats of one story. The contract probability multiplies $P(T)$ by the chance that the end is formally announced and by a wording factor. One $\\lambda$ for the event keeps a later deadline from being priced below an earlier one.</p>
-    </section>
+    ${axSec("2", "S2", "Data", `
+      <p><span class="ax-para-h">Event and contracts.</span>The event is the Polymarket question &ldquo;Trump announces end of military operations against Iran by ...&rdquo;, listed with eight deadlines from 31 March to 30 June 2026. Six deadlines resolved NO. The May 31 and June 30 deadlines resolved YES after the announcement of 1 May 2026. End-of-day prices come from the Polymarket Gamma and CLOB APIs. The evaluation window runs from 18 March 2026 to the resolution of each contract and contains 195 contract-days with a market price.</p>
+      <p><span class="ax-para-h">News corpus.</span>Twelve sources are monitored. The replay window contains 47 records from 15 outlets, among them the Financial Times, The New York Times, the BBC, Al Jazeera and the Atlantic Council. The classifier admitted 37 records and excluded 10 as unrelated to the event. Of the admitted records, 19 changed the April 30 probability and 18 received zero weight. Every record is listed with its effect under Figure 1.</p>`)}
 
-    <section class="pl-sec" aria-labelledby="so-res-h">
-      <div class="pl-sec-head"><span class="pl-kicker">Table 1</span><h2 id="so-res-h">SignalOS wins on the six NO deadlines and loses on the two YES</h2></div>
-      <div class="pl-table-wrap">
-        <table class="pl-table so-table">
-          <thead><tr><th>Deadline</th><th>Outcome</th><th>Days</th><th>Polymarket</th><th>SignalOS</th><th>No news</th></tr></thead>
-          <tbody>
-            ${rows}
-            <tr class="so-mean"><td>Mean of 8</td><td>6 NO, 2 YES</td><td>195</td>${P.mean.map((v) => `<td>${f3(v)}</td>`).join("")}</tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="so-p">Brier score by deadline, averaged over days with a market price; lower is better. Bold marks the better of Polymarket and SignalOS.</p>
-    </section>
+    ${axSec("3", "S3", "Model", `
+      ${axSub("3.1", "S3.SS1", "Event hazard", `
+        <p>Let $\\lambda$ denote the daily hazard of the event: the probability that it occurs on a given day, conditional on not having occurred before ${cite(1)}. With baseline probability $p_0$ and $T$ days to a deadline, the probability that the event occurs by the deadline is</p>
+        <div class="ax-eq">$$P(T) = p_0 + (1 - p_0)\\left(1 - e^{-\\lambda T}\\right). \\tag{1}$$</div>
+        <p>The hazard is linear in the aggregate evidence $L$ of the reports available on that day:</p>
+        <div class="ax-eq">$$\\lambda = 0.018 + 0.085\\,L, \\qquad L = \\sum_i w_i. \\tag{2}$$</div>`)}
+      ${axSub("3.2", "S3.SS2", "Evidence weights", `
+        <p>Fixed phrase rules assign each admitted report $i$ a category and a signed magnitude. Its weight is a product of named factors,</p>
+        <div class="ax-eq">$$w_i = s_i \\, f_i \\, c_i \\, r_i \\, k \\,\\bigl(1 - p_i^{\\text{contra}}\\bigr)\\bigl(1 - p_i^{\\text{corr}}\\bigr), \\qquad r_i = 0.5^{\\,t_i/h}, \\tag{3}$$</div>
+        <p>where</p>
+        <dl class="ax-def">
+          <dt>$s_i$</dt><dd>is the signed magnitude assigned by the classification rule, positive when the report makes the event more likely;</dd>
+          <dt>$f_i$</dt><dd>is the weight of the report's category;</dd>
+          <dt>$c_i$</dt><dd>is the confidence assigned to the source;</dd>
+          <dt>$r_i$</dt><dd>is recency, with $t_i$ the hours since publication and $h$ the half-life;</dd>
+          <dt>$k$</dt><dd>is the multiplier of the weight profile;</dd>
+          <dt>$p_i^{\\text{contra}}$</dt><dd>is the probability that the report is contradicted by other coverage;</dd>
+          <dt>$p_i^{\\text{corr}}$</dt><dd>is the probability that the report repeats a story already counted.</dd>
+        </dl>
+        <p>The last factor discounts repeated coverage, so outlets that reproduce one wire report move the hazard toward the weight of a single observation. Because each factor is stored with the report, the contribution of any report to any daily forecast can be recovered exactly.</p>`)}
+      ${axSub("3.3", "S3.SS3", "Contract probabilities", `
+        <p>The probability of a contract multiplies $P(T)$ by the probability that an end of operations is formally announced and by a factor for the contract's wording. All deadlines share one hazard, so the model cannot price a later deadline below an earlier one. Separately traded contracts carry no such constraint.</p>`)}
+      ${axSub("3.4", "S3.SS4", "News ablation", `
+        <p>The no-news variant sets $L = 0$ on every day and leaves the prior and the deadline structure unchanged. The difference between the full model and the ablation is the contribution of news, reported in panel (b) of Figure 1. Three weight profiles (conservative, balanced, opportunistic) differ in $k$; results use the balanced profile.</p>`)}`)}
 
-    <section class="pl-sec" aria-labelledby="so-lim-h">
-      <div class="pl-sec-head"><span class="pl-kicker">Checks and limits</span><h2 id="so-lim-h">The edge comes from the prior, and the test is retrospective</h2></div>
-      <div class="pl-table-wrap">
-        <table class="pl-table"><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
-          ${P.checks.map((c) => `<tr><td class="col-topic">${esc(c[0])}</td><td class="col-stat">${mdCode(c[1])}</td></tr>`).join("\n          ")}
-        </tbody></table>
-      </div>
-      <p class="so-p">${esc(P.next)}</p>
-    </section>
+    ${axSec("4", "S4", "Results", `
+      ${axSub("4.1", "S4.SS1", "Replay of the April 30 contract", `
+        <figure class="ax-fig" id="so-fig">
+          <div class="ax-ctl"><button id="so-play" type="button" class="ax-btn">Play</button><button id="so-reset" type="button" class="ax-btn">Reset</button><input id="so-range" class="ax-range" type="range" min="0" max="44" step="1" value="44" aria-label="Select a day between 18 March and 1 May 2026"></div>
+          <div class="ax-read" aria-live="polite"><div><span>Date</span><b id="so-r-date">May 1, 2026</b></div><div><span>Polymarket</span><b id="so-r-mkt" style="color:#8c1515">0.2%</b></div><div><span>SignalOS</span><b id="so-r-sig">1.2%</b></div><div><span>Without news</span><b id="so-r-nn" style="color:#555">1.2%</b></div><div><span>News contribution</span><b id="so-r-news">0.0 pts</b></div></div>
+          <div class="so-svg"></div>
+          <div class="ax-leg"><span><i style="border-color:#8c1515"></i>Polymarket price</span><span><i style="border-color:#000"></i>SignalOS</span><span><i style="border-color:#777;border-top-style:dashed"></i>SignalOS without news</span><span><i style="border-color:#1b559b;border-top-width:7px;opacity:.5"></i>News contribution</span><span>&#9650; report raised the probability</span><span>&#9660; report lowered it</span><span>&#9675; zero weight</span></div>
+          <p id="so-feed-h" class="so-feed-h"></p>
+          <ol id="so-feed" class="so-feed"></ol>
+          <noscript><p>Figure 1 needs JavaScript. The data are in <a href="../js/signalos-data.js">signalos-data.js</a>.</p></noscript>
+          <figcaption><span class="lab">Figure 1:</span>The April 30 contract, 18 March to 1 May 2026. Panel (a): end-of-day Polymarket price, SignalOS probability, and the no-news ablation. Panel (b): contribution of news, the SignalOS probability minus the ablation, in percentage points; markers place each admitted report on its publication date at its own effect. Press Play to replay the period or select a day; the list shows the reports available to the model on that day, with each report's effect in points. The contract resolved NO.</figcaption>
+        </figure>
+        <p>On 17 April the market priced the April 30 deadline at <code>52.5%</code> while SignalOS gave <code>13.6%</code>. Most of the model's decline, from <code>44.0%</code> on 18 March to <code>1.2%</code> at the deadline, follows from the shrinking horizon in Equation (1). Panel (b) shows that news moved the model by at most <code>1.3</code> points on any day.</p>
+        <p>The largest single effects came from reports on negotiations. &ldquo;Two-week ceasefire agreed, mediated by Pakistan&rdquo; (Al Jazeera, 8 April) and &ldquo;JD Vance arrives in Pakistan for &lsquo;positive&rsquo; peace talks with Iran&rdquo; (Financial Times, 11 April) each raised the probability by <code>1.0</code> point. &ldquo;Oil supply shock intensifies as final Hormuz tankers reach refineries&rdquo; (Financial Times, 13 April) lowered it by <code>1.1</code> points.</p>`)}
+      ${axSub("4.2", "S4.SS2", "Accuracy on all eight deadlines", `
+        ${axTab(1, "Brier score by deadline, averaged over days with a market price. Lower is better; bold marks the better of Polymarket and SignalOS.", `<th>Deadline</th><th>Outcome</th><th class="r">Days</th><th class="r">Polymarket</th><th class="r">SignalOS</th><th class="r">Without news</th>`, rows + `<tr class="mid"><td>Mean of 8</td><td>6 NO, 2 YES</td><td class="r">195</td>${P.mean.map((v) => `<td class="r">${f3(v)}</td>`).join("")}</tr>`)}
+        <p>The Brier score is the mean squared difference between a daily probability and the binary outcome ${cite(2)}; it is <code>0</code> for a perfect forecast and <code>0.25</code> for a constant forecast of 50%. Across the eight deadlines SignalOS and the market are nearly tied, <code>0.073</code> against <code>0.072</code>. SignalOS scores better on all six deadlines that resolved NO, with a mean of <code>0.018</code> against <code>0.046</code>, and worse on the two that resolved YES. On 1 May the June 30 price rose to <code>99.95%</code> while SignalOS reached <code>53.2%</code>.</p>
+        <p>The ablation scores <code>0.074</code> across all eight deadlines and <code>0.068</code> on April 30, the same as the full model on that contract. The advantage on NO deadlines therefore comes from the hazard prior, and news adds about <code>0.001</code> to the mean score.</p>`)}`)}
+
+    ${axSec("5", "S5", "Robustness and limitations", `
+      ${axTab(2, "Checks on the main result.", `<th>Check</th><th>Result</th>`, checks)}
+      <p>The evidence supports a narrow claim: on one event, a transparent hazard model matched the market overall, and its edge on NO deadlines came from the prior. It does not establish that rule-based reading of news outperforms markets in general.</p>`)}
+
+    ${axSec("6", "S6", "Uses for political science research", `
+      <p>SignalOS is designed as a research instrument rather than a trading tool. Its value for research lies in what it makes measurable.</p>
+      <ul>
+        <li><span class="ax-para-h">Information content of news.</span>The ablation design applies to any event. The gap between the full model and the no-news run estimates how much forecastable information the monitored press carried, and on which days. In this case the gap was small, which is itself a finding about news and deadline markets.</li>
+        <li><span class="ax-para-h">A transparent baseline.</span>Language-model forecasters are increasingly evaluated against prediction markets. A rule-based model with traceable weights gives such studies a reference whose errors can be inspected report by report.</li>
+        <li><span class="ax-para-h">Source dependence.</span>The redundancy factor $p^{\\text{corr}}$ makes explicit a modeling choice that matters most where many outlets repeat one state-aligned source, a common condition in coverage of authoritarian states.</li>
+        <li><span class="ax-para-h">Event-history analysis.</span>The hazard form in Equation (1) links deadline contracts to the duration models political scientists use for conflict onset and termination ${cite(1)}, so market prices and news can be studied with the same tools.</li>
+      </ul>`)}
+
+    ${axSec("7", "S7", "Conclusion", `
+      <p>SignalOS turns dated news reports into probabilities for every deadline of a political event, and every change in those probabilities can be traced to a report and a rule. On eight U.S.-Iran deadline contracts it matched Polymarket overall. The no-news ablation showed that its advantage on NO deadlines came from the hazard prior rather than from news. The next step is a prospective test: forecasts frozen before resolution on new events, scored on the same rules, with uncertainty estimated across events.</p>`)}
+
+    ${axSec("", "S8", "Code and citation", `
+      <p>Code: <a href="${esc(P.code)}">${esc(P.code.replace(/^https:\/\//, ""))}</a>. Figure 1 data: <a href="../js/signalos-data.js">signalos-data.js</a>.</p>
+      <pre class="ax-bibtex">@misc{kuscu2026signalos,
+  author = {Kuscu, Ilgaz},
+  title  = {${esc(pub.title)}},
+  year   = {2026},
+  note   = {Working paper},
+  url    = {https://ilgazkuscu.github.io/p/paper-signalos.html}
+}</pre>`)}
+
+    ${axSec("", "bib", "References", `<ol class="ax-bib">${refs}</ol>`)}
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <script>if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false });</script>
+  <script src="../js/signalos-data.js"></script>
+  <script src="../js/signalos-fig.js"></script>
+  ${AX_JS}
 </body>
 </html>
 `;
 }
 
+// Every other paper page: front matter, figures and numbered sections.
 function paperPage(pub) {
   const key = pub.project || "permission-history", P = S.paperPages[key];
   if (P.template === "power-laws-preview") return powerLawsPaperPage(pub, P);
   if (P.template === "signalos-preprint") return signalosPaperPage(pub, P);
-  const authors = P.aff.map((a) => `<span class="pp-author"><span class="pp-name${a[0] === S.person.name ? " me" : ""}">${esc(a[0])}</span>${a[1] ? `<span class="pp-aff">${esc(a[1])}</span>` : ""}</span>`).join("");
   const figs = [];
-  for (const im of P.imgs || []) figs.push([`<img class="pp-photo" src="../${esc(im[0])}" alt="${esc(im[1])}" loading="lazy">`, im[2]]);
-  if (P.img) figs.push([`<picture><source srcset="../${esc(P.img.replace(/\.(png|jpg)$/, ".webp"))}" type="image/webp"><img class="pp-photo" src="../${esc(P.img)}" alt="${esc(P.imgAlt || "")}"></picture>`, P.imgCap]);
+  for (const im of P.imgs || []) figs.push([`<img class="ax-photo" src="../${esc(im[0])}" alt="${esc(im[1])}" loading="lazy">`, im[2]]);
+  if (P.img) figs.push([`<picture><source srcset="../${esc(P.img.replace(/\.(png|jpg)$/, ".webp"))}" type="image/webp"><img class="ax-photo" src="../${esc(P.img)}" alt="${esc(P.imgAlt || "")}"></picture>`, P.imgCap]);
   if (P.fig) figs.push([FIG[P.fig] ? FIG[P.fig]() : art(P.fig), P.figCap]);
-  const fig = figs.map((f, i) => `<figure class="pp-fig">${f[0]}<figcaption><b>Figure ${i + 1}:</b> ${esc(f[1])}</figcaption></figure>`).join("\n    ");
-  const sec = P.key.map((k, i) => `<section class="pp-sec"><h2>${i + 1} ${esc(k[0])}</h2><p>${esc(k[1])}</p></section>`).join("");
-  const links = [P.pdf ? `<a href="${esc(P.pdf)}">PDF</a>` : "", pub.project && S.decks[pub.project] ? `<a href="${pub.project}.html">Slides</a>` : ""].filter(Boolean).join("");
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(pub.title)} | Ilgaz Kuscu</title>
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="${esc(pub.title)}">
-  <meta property="og:description" content="${esc((P.abstract || pub.line || pub.title).slice(0, 200))}">
-  <meta property="og:url" content="https://ilgazkuscu.github.io/p/paper-${P.pid}.html">
-  <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(pub.cover && !/\.svg$/.test(pub.cover) ? pub.cover : "img/ilgaz-hero.jpg")}">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="description" content="${esc((P.abstract || pub.title).slice(0, 300))}">
-  <meta name="citation_title" content="${esc(pub.title)}">
-  <link rel="me" href="https://orcid.org/0009-0006-0860-7327">
-  ${pub.authors.map((a) => `<meta name="citation_author" content="${esc(a)}">`).join("\n  ")}
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="../css/paper.css">
-</head>
+  const toc = [["", "Abstract", "abstract"], ...P.key.map((k, i) => [String(i + 1), k[0], `S${i + 1}`])];
+  const secs = P.key.map((k, i) => axSec(String(i + 1), `S${i + 1}`, esc(k[0]), `<p>${esc(k[1])}</p>`)).join("\n    ");
+  const links = [P.pdf ? `<a href="${esc(P.pdf)}">PDF</a>` : ""].filter(Boolean).join("");
+  return `${axHead({ title: pub.title, desc: (P.abstract || pub.line || pub.title).slice(0, 240), file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors })}
 <body>
-  <header class="pp-top"><a href="../index.html#section-papers">Ilgaz Kuscu</a><span class="pp-links">${links}<a href="../index.html#section-papers">All papers</a></span></header>
-  <main class="pp">
-    ${P.credit ? `<p class="pp-credit"><img src="../${esc(P.credit[0])}" alt="Uppsala University">${esc(P.credit[1])}</p>` : ""}
-    <p class="pp-status">${esc(P.note && P.note.toLowerCase().startsWith(pub.status.toLowerCase()) ? P.note : [pub.status + ".", P.note].filter(Boolean).join(" "))}</p>
-    <h1>${esc(pub.title)}</h1>
-    <div class="pp-authors">${authors}</div>
-    ${P.absLabel ? `<h6 class="pp-abs-h">${esc(P.absLabel)}</h6>` : ""}
-    <p class="pp-abs">${P.abstract ? esc(P.abstract) : `<i>${esc(P.absNote)}</i>`}</p>
-    ${fig}
-    ${sec}
+  ${axChrome({ toc, back: ["All papers", "../index.html#section-papers"] })}
+  <main class="ax-main">
+    ${axFront({ license: axStatus(pub, P), title: pub.title, aff: P.aff, links, absLabel: P.absLabel || "Abstract", abstract: P.abstract ? esc(P.abstract) : `<i>${esc(P.absNote || "")}</i>` })}
+    ${figs.map((f, j) => axFig(j + 1, f[0], esc(f[1]))).join("")}
+    ${secs}
+    ${P.credit ? `<p class="ax-credit"><img src="../${esc(P.credit[0])}" alt="">${esc(P.credit[1])}</p>` : ""}
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <script>if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });</script>
+  ${AX_JS}
+</body>
+</html>
+`;
+}
+
+// Project pages (work that is not a paper) use the same layout.
+function projectPage(p) {
+  const M = (S.projectPages || {})[p.id] || {};
+  const ok = (t) => t && !/^To be defined|^Scope to be defined/.test(t);
+  const abs = [ok(p.question) ? p.question : "", ok(p.data) ? "Data: " + p.data : "", ok(p.method) ? p.method : ""].filter(Boolean).join(" ");
+  const secs = [["Key result", p.results], ["Limitations", p.limitations]].filter((s) => s[1] && !/^Not started|^Starts /.test(s[1]));
+  const toc = [["", "Abstract", "abstract"], ...secs.map((s, i) => [String(i + 1), s[0], `S${i + 1}`])];
+  const links = [M.code ? `<a href="${esc(M.code)}">Code</a>` : ""].filter(Boolean).join("");
+  return `${axHead({ title: p.title, desc: p.summary, file: `project-${p.id}.html`, image: M.img ? M.img[0] : p.logo, authors: ["Ilgaz Kuscu"] })}
+<body>
+  ${axChrome({ toc, back: ["All projects", "../index.html#section-portfolio"] })}
+  <main class="ax-main">
+    ${axFront({ license: esc([p.category, M.status].filter(Boolean).join(". ")), title: p.title, aff: [["Ilgaz Kuscu", M.aff || ""]], links, abstract: esc(abs || p.summary) })}
+    ${M.img ? axFig(1, `<img class="ax-photo" src="../${esc(M.img[0])}" alt="${esc(M.img[1])}" loading="lazy">`, esc(M.img[2])) : ""}
+    ${secs.map((s, i) => axSec(String(i + 1), `S${i + 1}`, esc(s[0]), `<p>${esc(s[1])}</p>`)).join("\n    ")}
+  </main>
+  ${AX_JS}
 </body>
 </html>
 `;
@@ -814,47 +811,6 @@ fs.writeFileSync("index.html", home());
 fs.mkdirSync("p", { recursive: true });
 for (const p of S.projects) fs.writeFileSync(`p/${p.id}.html`, detail(p));
 // ---------- p/project-<id>.html: arXiv-style project page ----------
-function projectPage(p) {
-  const M = (S.projectPages || {})[p.id] || {};
-  const ok = (t) => t && !/^To be defined|^Scope to be defined/.test(t);
-  const abs = [ok(p.question) ? p.question : "", ok(p.data) ? "Data: " + p.data : "", ok(p.method) ? p.method : ""].filter(Boolean).join(" ");
-  const fig = M.img ? `<figure class="pp-fig"><img class="pp-photo" src="../${esc(M.img[0])}" alt="${esc(M.img[1])}" loading="lazy"><figcaption><b>Figure 1:</b> ${esc(M.img[2])}</figcaption></figure>` : "";
-  const secs = [["Key result", p.results], ["Limits", p.limitations]].filter((s) => s[1] && !/^Not started|^Starts /.test(s[1]));
-  const links = [M.code ? `<a href="${esc(M.code)}">Code</a>` : "", S.decks[p.id] ? `<a href="${p.id}.html">Slides</a>` : "", p.id === "signalos" ? `<a href="https://projectzero-dashboard.vercel.app/showcase">Dashboard</a>` : ""].filter(Boolean).join("");
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(p.title)} | Ilgaz Kuscu</title>
-  <meta name="description" content="${esc(p.summary)}">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="${esc(p.title)} | Ilgaz Kuscu">
-  <meta property="og:description" content="${esc(p.summary)}">
-  <meta property="og:url" content="https://ilgazkuscu.github.io/p/project-${p.id}.html">
-  <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(M.img ? M.img[0] : p.logo || "img/ilgaz-hero.jpg")}">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="../css/paper.css">
-</head>
-<body>
-  <header class="pp-top"><a href="../index.html#section-portfolio">Ilgaz Kuscu</a><span class="pp-links">${links}<a href="../index.html#section-portfolio">All projects</a></span></header>
-  <main class="pp">
-    <p class="pp-status">${esc(p.category)}. ${esc(M.status || "")}</p>
-    <h1>${esc(p.title)}</h1>
-    <div class="pp-authors"><span class="pp-author"><span class="pp-name me">Ilgaz Kuscu</span>${M.aff ? `<span class="pp-aff">${esc(M.aff)}</span>` : ""}</span></div>
-    <h6 class="pp-abs-h">Abstract</h6>
-    <p class="pp-abs">${esc(abs || p.summary)}</p>
-    ${fig}
-    ${secs.map((s, i) => `<section class="pp-sec"><h2>${i + 1} ${esc(s[0])}</h2><p>${esc(s[1])}</p></section>`).join("")}
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <script>if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });</script>
-</body>
-</html>
-`;
-}
 for (const p of portfolio) fs.writeFileSync(`p/project-${p.id}.html`, projectPage(p));
 // A project that became a paper keeps its old project URL as a redirect to the paper page.
 for (const pub of S.publications) {

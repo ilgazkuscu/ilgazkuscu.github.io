@@ -7,10 +7,10 @@ window.SITE = {
     name: "Ilgaz Kuscu",
     goesBy: "John",
     headline: "Computational social scientist trained in physics",
-    mission: "I turn video, news and conflict event data into measurements of diplomacy, war and markets, and I build the systems that collect them.",
+    mission: "I turn video, news and conflict event data into measurements of diplomacy, war and political events, and I build the systems that collect them.",
     affiliation: "MS Data Science, The George Washington University",
     location: "Washington, DC",
-    interests: ["Computational social science", "Conflict and complex systems", "Multimodal machine learning", "Forecasting and prediction markets"],
+    interests: ["Computational social science", "Conflict and complex systems", "Multimodal machine learning", "Political event forecasting"],
     email: "ilgazkuscu@gmail.com",
     photo: { webp: "img/ilgaz-hero.webp", jpg: "img/ilgaz-hero.jpg" },
     links: {
@@ -34,7 +34,7 @@ window.SITE = {
     "From Turkey, studied in Germany, now in Washington, DC.",
     "Follow politics in North America, Europe and the Middle East.",
     "Physics at LMU Munich, data science at GW.",
-    "Measure how leaders behave on camera, how violence is distributed, and what the news said before markets moved.",
+    "Measure how leaders behave on camera, how violence is distributed, and how much the news reveals before political events.",
     "Turkish, English, German, and now Spanish.",
     "Regular at Station DC and Data2DC."
   ],
@@ -99,20 +99,20 @@ window.SITE = {
     {
       id: "signalos", featured: true, logo: "img/logos/signalos.jpg", logoFit: "contain", logoBg: "#07130f", logoPad: "0",
       title: "SignalOS",
-      category: "Predictive Analytics",
+      category: "Computational Social Science",
       status: "In progress", period: "Jan 2026 - present",
       collaborators: "Independent",
-      summary: "A forecaster that reads news with fixed rules and scores its probabilities against prediction-market prices.",
-      metrics: [{ v: "0.068", l: "Brier score on the April 30 contract, vs 0.152 for Polymarket" }],
-      question: "News moves prediction markets, but it arrives fragmented and in many voices. Can fixed rules applied to the news give event probabilities that score better than market prices?",
-      method: "Fixed phrase rules classify each news report. A weight for source, recency and repetition moves a daily hazard rate, which gives a probability for every deadline of an event. Historical replay traces each move to a report and a rule.",
-      data: "News text from multiple outlets and prediction-market questions and prices.",
-      contribution: "I built the whole system: extraction, aggregation, historical replay and the web application.",
-      results: "On the April 30 contract, Brier 0.068 against Polymarket's 0.152. Across all eight deadlines of the event, 0.073 against 0.072; a no-news version scores 0.074, so the edge comes from the deadline prior.",
-      limitations: "One event, scored in a replay after the outcomes were known. Testing on new events with forecasts frozen in advance comes next.",
-      reproducibility: "Historical replay makes every signal traceable to its source text and timestamp.",
-      implications: "A test of whether language change in the press carries forecastable information about geopolitical events.",
-      stack: ["React", "FastAPI", "PostgreSQL", "Rule-based classification"]
+      summary: "An auditable hazard model that turns dated news reports into probabilities for political events, evaluated against prediction-market prices.",
+      metrics: [{ v: "0.073", l: "mean Brier score on eight U.S.-Iran deadlines, vs 0.072 for the market benchmark" }],
+      question: "How much forecastable information do news reports carry about a discrete political event, and can a model whose every change traces to a dated report match a market benchmark?",
+      method: "Fixed phrase rules classify each report. A weight for source confidence, recency and redundancy enters the daily hazard of the event, which gives a probability for every deadline. A no-news ablation isolates the contribution of news.",
+      data: "47 news records from 15 outlets and end-of-day prices for eight Polymarket deadline contracts, March to May 2026.",
+      contribution: "Sole author: model specification, data collection, replay and evaluation.",
+      results: "Mean Brier score 0.073 against the market's 0.072 on eight deadlines; better on the six NO deadlines, worse on the two YES. The no-news ablation scores 0.074, so the advantage comes from the hazard prior.",
+      limitations: "One event, evaluated in a retrospective replay. A prospective test with forecasts frozen before resolution on new events comes next.",
+      reproducibility: "The replay stores every weight factor with its report, so each daily forecast decomposes into contributions from dated reports.",
+      implications: "An instrument for measuring the information content of news about political events, and a transparent baseline for forecasting research.",
+      stack: ["TypeScript", "Hazard models", "Rule-based text classification", "Brier scoring"]
     },
     {
       id: "applyos", featured: true, logo: "img/logos/applyos.jpg", logoFit: "contain", logoBg: "#eef0f2", logoPad: "0",
@@ -267,10 +267,10 @@ window.SITE = {
     { name: "Data Science", text: "The pipelines and statistical models behind the other four areas, from conflict event logs and news streams to collision data." }
   ],
   research: {
-    lead: "Truth: whatever survives every source. In diplomacy it hides behind the official statement, in markets it is entangled with noise, in a war it sits in the tail of the distribution. I build the measurements that pull it out.",
+    lead: "I study political behavior that official records miss: what leaders do on camera, how the tail of violence shifts during a war, and how much the news reveals before an event. Each project builds a measurement, tests it against an independent benchmark, and reports where it fails.",
     threads: [
       { title: "Faces, not statements", text: "What leaders do on camera when the communiqué says something else, and how the tail of violence moves during a war. Read from 3,500 meeting videos, conflict event logs and evacuation maps.", href: "#section-papers", cta: "Papers" },
-      { title: "Signal in the noise", text: "Ten outlets repeating one source are one observation. SignalOS weights the news for that, then puts its estimate up against prediction-market prices.", href: "p/paper-signalos.html", cta: "Paper" },
+      { title: "News as evidence", text: "An auditable hazard model that traces each forecast change to a dated report, discounts repeated coverage, and is evaluated against market prices.", href: "p/paper-signalos.html", cta: "Paper" },
       { title: "Light, rewired", text: "Light multiplies matrices fast; reprogramming the chip is what costs. Polytropos programs photonic accelerators by hardware state and skips redundant reconfigurations, cutting latency and energy about 80% on target workloads.", href: "p/paper-polytropos.html", cta: "Polytropos" }
     ],
     next: "Next, I want to use the timing of evacuation orders and summits as natural experiments, to move from correlation to cause.",
@@ -292,10 +292,10 @@ window.SITE = {
     {
       kind: "Working paper",
       authors: ["Ilgaz Kuscu"],
-      title: "SignalOS: Scoring a Rule-Based News Forecaster Against Polymarket on Eight U.S.-Iran Contracts",
+      title: "SignalOS: An Auditable News-Driven Hazard Model for Political Event Forecasting, Evaluated Against a Prediction Market",
       venue: "", date: "Dec 2026",
       status: "Preprint", thumb: "signalos", venueLogo: "", cover: "img/logos/signalos.jpg",
-      line: "A daily hazard rate moved by weighted news, scored against Polymarket prices on every deadline of one event.",
+      line: "A transparent hazard model that traces every forecast change to a dated news report, evaluated against market prices on eight U.S.-Iran deadlines.",
       abstract: "",
       project: "signalos"
     },
@@ -344,7 +344,7 @@ window.SITE = {
   experience: [
     { when: "Oct 2026 - present", role: "Graduate Research Assistant", org: "GWU Electrical and Computer Engineering", text: "Optical-domain computing with Profs. Guru Venkataramani and Suresh Subramaniam. Preliminary: up to 80% lower energy and latency for a MIMO algorithm.", project: "pact" },
     { when: "Jun 2026 - present", role: "Research Assistant (remote)", org: "University of Rochester", text: "With Prof. Cantay Caliskan. Built the image and validation pipelines behind a multimodal study of 3,500 presidential meeting videos, accepted at SPSA 2027.", project: "seeing-diplomacy" },
-    { when: "Jan 2026 - present", role: "Builder, SignalOS", org: "Independent project", text: "AI platform that reads the news through a model and turns it into signals for prediction markets. React, FastAPI, PostgreSQL.", project: "signalos" },
+    { when: "Jan 2026 - present", role: "Independent researcher, SignalOS", org: "Working paper", text: "Auditable hazard model that turns dated news reports into probabilities for political events; evaluated against prediction-market prices on eight U.S.-Iran deadlines.", project: "signalos" },
     { when: "Apr 2024 - Nov 2024", role: "Research Assistant", org: "LMU Munich, ATLAS Open Data (CERN)", text: "Rebuilt the 2015-2016 Higgs diphoton analysis: up to 20× faster processing, about 50% more usable data.", project: "atlas" }
   ],
 
@@ -389,73 +389,117 @@ window.SITE.paperPages = {
  "signalos": {
   "pid": "signalos",
   "template": "signalos-preprint",
-  "badge": "Preprint, December 2026",
-  "aff": [["Ilgaz Kuscu", "The George Washington University"]],
-  "absLabel": "Abstract",
-  "abstract": "SignalOS is a forecaster that reads news with fixed phrase rules and turns it into a probability for every deadline of one event. We score it against Polymarket prices on the event \"Trump announces end of military operations against Iran by ...\": eight deadlines from `March 31` to `June 30, 2026`, `195` contract-days. The Brier score is the mean squared gap between a daily probability and the outcome; `0` is perfect and `0.25` is always saying 50%. On the April 30 deadline SignalOS scores `0.068` against the market's `0.152`. Across all eight it ties the market, `0.073` against `0.072`, because it wins on the six deadlines that resolved NO and loses on the two that resolved YES. A version of the same model that reads no news scores `0.074`, so the edge on NO deadlines comes from the deadline prior and news adds about `0.001`. All scores come from a replay run after the outcomes were known.",
-  "meta": [["Event", "Polymarket, \"Trump announces end of military operations against Iran by ...\", 8 deadlines"], ["Window", "2026-03-18 to each contract's resolution, last on 2026-05-01 (6 NO, 2 YES)"], ["News", "12 monitored sources; 47 records in the replay"], ["Prices", "Polymarket end-of-day prices from the Gamma and CLOB APIs"]],
-  "links": [["Interactive brief", "../signalos/index.html"], ["Code", "https://github.com/ilgazkuscu/SignalOS"], ["Slides", "signalos.html"]],
-  "side": [["Status", "Preprint"], ["Contracts", "8"], ["Contract-days", "195"], ["Sources", "12"], ["News records", "47"]],
-  "series": [
-   ["2026-03-18", 55, 44],
-   ["2026-03-19", 52.5, 43],
-   ["2026-03-20", 56.5, 42.5],
-   ["2026-03-21", 48.5, 41.7],
-   ["2026-03-22", 49.5, 40.8],
-   ["2026-03-23", 58.5, 39.5],
-   ["2026-03-24", 56.5, 38.9],
-   ["2026-03-25", 56.5, 38],
-   ["2026-03-26", 54.5, 37.1],
-   ["2026-03-27", 47.5, 36.2],
-   ["2026-03-28", 46.5, 35.2],
-   ["2026-03-29", 40.5, 34.2],
-   ["2026-03-30", 34.5, 33.2],
-   ["2026-03-31", 53.5, 32.2],
-   ["2026-04-01", 56.5, 31.2],
-   ["2026-04-02", 40.5, 30.1],
-   ["2026-04-03", 34.5, 29.1],
-   ["2026-04-04", 32.5, 28],
-   ["2026-04-05", 27.5, 26.9],
-   ["2026-04-06", 32.5, 25.8],
-   ["2026-04-07", 39.5, 24.7],
-   ["2026-04-08", 41.5, 23.7],
-   ["2026-04-09", 48.5, 22.5],
-   ["2026-04-10", 41.5, 21.3],
-   ["2026-04-11", 43.5, 21.3],
-   ["2026-04-12", 28.5, 19.5],
-   ["2026-04-13", 24.5, 16.6],
-   ["2026-04-14", 37.5, 17.7],
-   ["2026-04-15", 40.5, 15.8],
-   ["2026-04-16", 39.5, 15.5],
-   ["2026-04-17", 52.5, 13.6],
-   ["2026-04-18", 37.5, 12.1],
-   ["2026-04-19", 40, 10.7],
-   ["2026-04-20", 30.5, 9.5],
-   ["2026-04-21", 18, 8.6],
-   ["2026-04-22", 17, 7.3],
-   ["2026-04-23", 6.5, 6.1],
-   ["2026-04-24", 8.5, 5],
-   ["2026-04-25", 5.55, 4],
-   ["2026-04-26", 4.05, 2.9],
-   ["2026-04-27", 2.55, 2.1],
-   ["2026-04-28", 2.85, 1.8],
-   ["2026-04-29", 0.85, 1.5],
-   ["2026-04-30", 0.8, 1.2],
-   ["2026-05-01", 0.15, 1.2]
+  "license": "Working paper, December 2026. Not peer reviewed.",
+  "aff": [
+   [
+    "Ilgaz Kuscu",
+    "The George Washington University"
+   ]
   ],
+  "abstract": "Forecasts of discrete political events are increasingly compared with prediction-market prices, yet most text-based forecasters give little account of why a probability changed. We present SignalOS, a forecasting model in which every change in probability can be traced to a dated news report and a fixed classification rule. Reports are classified by phrase rules, weighted by source confidence, recency and redundancy with other coverage, and aggregated into the hazard rate of a single event, from which the model derives a probability for every deadline. We evaluate the model on one event, the announcement of an end to U.S. military operations against Iran, across eight Polymarket deadline contracts (`195` contract-days, 18 March to 1 May 2026). The model and the market reach nearly identical mean Brier scores, `0.073` and `0.072`. The model scores better on the six deadlines that resolved NO, for example `0.068` against `0.152` on the April 30 contract, and worse on the two that resolved YES. An ablation that withholds all news scores `0.074`, which places the marginal contribution of news at about `0.001` and attributes the advantage on NO deadlines to the hazard prior. The evaluation is a retrospective replay of a single event. We present the model as a transparent baseline and as an instrument for measuring how much forecastable information news carries about political events.",
+  "keywords": "event forecasting, hazard models, news text, prediction markets, Brier score, U.S.-Iran relations",
+  "code": "https://github.com/ilgazkuscu/SignalOS",
   "rows": [
-   ["March 31", "NO", 15, 0.011, 0.005, 0.005],
-   ["April 7", "NO", 16, 0.024, 0.006, 0.006],
-   ["April 15", "NO", 28, 0.057, 0.024, 0.025],
-   ["April 21", "NO", 15, 0.034, 0.005, 0.005],
-   ["April 24", "NO", 5, 0, 0, 0],
-   ["April 30", "NO", 45, 0.152, 0.068, 0.068],
-   ["May 31", "YES", 26, 0.215, 0.323, 0.326],
-   ["June 30", "YES", 45, 0.081, 0.155, 0.156]
+   [
+    "March 31",
+    "NO",
+    15,
+    0.011,
+    0.005,
+    0.005
+   ],
+   [
+    "April 7",
+    "NO",
+    16,
+    0.024,
+    0.006,
+    0.006
+   ],
+   [
+    "April 15",
+    "NO",
+    28,
+    0.057,
+    0.024,
+    0.025
+   ],
+   [
+    "April 21",
+    "NO",
+    15,
+    0.034,
+    0.005,
+    0.005
+   ],
+   [
+    "April 24",
+    "NO",
+    5,
+    0,
+    0,
+    0
+   ],
+   [
+    "April 30",
+    "NO",
+    45,
+    0.152,
+    0.068,
+    0.068
+   ],
+   [
+    "May 31",
+    "YES",
+    26,
+    0.215,
+    0.323,
+    0.326
+   ],
+   [
+    "June 30",
+    "YES",
+    45,
+    0.081,
+    0.155,
+    0.156
+   ]
   ],
-  "mean": [0.072, 0.073, 0.074],
-  "checks": [["No-news baseline", "The same model run with no news records scores `0.074` across all eight deadlines and `0.068` on April 30. News adds about `0.001`."], ["Out of sample", "The replay ran after the outcomes were known. The one forecast frozen in advance, from the Python prototype on `2026-04-13`, scored `0.600` against the market's `0.068` on five deadlines."], ["Announcement day", "On `2026-05-01` the June 30 price rose to `99.95%`; SignalOS reached `53.2%`, so it scored worse on both YES deadlines."], ["Weight profiles", "Three weight profiles score `0.070` to `0.078` across all eight, so the result does not depend on one profile."], ["Independence", "The eight deadlines belong to one event and move together, so the `195` contract-days are not independent observations. No confidence intervals are reported."]],
-  "next": "Next: freeze forecasts before resolution and score the same rules on new events."
+  "mean": [
+   0.072,
+   0.073,
+   0.074
+  ],
+  "checks": [
+   [
+    "News ablation",
+    "The model without news scores `0.074` on all eight deadlines and `0.068` on April 30, so news adds about `0.001` to the mean score."
+   ],
+   [
+    "Weight profiles",
+    "The conservative, balanced and opportunistic profiles score `0.070` to `0.078` on all eight deadlines, so the result does not depend on one profile."
+   ],
+   [
+    "Out-of-sample forecast",
+    "The replay ran after the outcomes were known. The one forecast frozen in advance, from an earlier prototype on 13 April 2026, scored `0.600` against the market's `0.068` on five deadlines."
+   ],
+   [
+    "Announcement day",
+    "On 1 May 2026 the June 30 price rose to `99.95%` while SignalOS reached `53.2%`, so the model scored worse on both YES deadlines."
+   ],
+   [
+    "Dependence",
+    "The eight deadlines belong to one event and move together, so the `195` contract-days are not independent observations. No confidence intervals are reported."
+   ]
+  ],
+  "refs": [
+   "Janet M. Box-Steffensmeier and Bradford S. Jones. <i>Event History Modeling: A Guide for Social Scientists</i>. Cambridge University Press, 2004.",
+   "Glenn W. Brier. Verification of forecasts expressed in terms of probability. <i>Monthly Weather Review</i>, 78(1):1&ndash;3, 1950.",
+   "Barbara Mellers, Lyle Ungar, Jonathan Baron, et al. Psychological strategies for winning a geopolitical forecasting tournament. <i>Psychological Science</i>, 25(5):1106&ndash;1115, 2014.",
+   "Philip A. Schrodt. Precedents, progress, and prospects in political event data. <i>International Interactions</i>, 38(4):546&ndash;569, 2012.",
+   "Michael D. Ward, Brian D. Greenhill, and Kristin M. Bakke. The perils of policy by p-value: Predicting civil conflicts. <i>Journal of Peace Research</i>, 47(4):363&ndash;375, 2010.",
+   "Justin Wolfers and Eric Zitzewitz. Prediction markets. <i>Journal of Economic Perspectives</i>, 18(2):107&ndash;126, 2004."
+  ]
  },
  "seeing-diplomacy": {
   "pid": "seeing-diplomacy",
@@ -545,7 +589,7 @@ window.SITE.paperPages = {
  "conflict-power-laws": {
   "pid": "power-laws",
   "template": "power-laws-preview",
-  "badge": "Working Paper (with Prof. Neil F. Johnson, George Washington University)",
+  "badge": "Working paper, in preparation.",
   "aff": [
    [
     "Ilgaz Kuscu",
@@ -607,12 +651,12 @@ window.SITE.decks = {
   },
   "signalos": {
     cite: "Kuscu CV, Dec 2026; SignalOS dashboard",
-    cover: { title: "SignalOS ties Polymarket across eight U.S.-Iran deadlines", text: "SignalOS is a news-based political forecasting platform that turns news text into event probabilities.", meta: "Built by Ilgaz Kuscu, January 2026 to present. FastAPI, PostgreSQL, React." },
+    cover: { title: "SignalOS ties Polymarket across eight U.S.-Iran deadlines", text: "SignalOS is an auditable hazard model that turns dated news reports into probabilities for political events.", meta: "Ilgaz Kuscu, working paper, December 2026." },
     slides: [
       { ch: "Motivation", title: "Outlets that echo one source are not independent evidence", bullets: ["Restricted media often repeat one state-aligned signal", "Counting each copy inflates confidence in one view", "So reports are weighted by how dependent their sources are"] },
       { ch: "Method", title: "Fixed rules turn each report into a weight on a hazard rate", bullets: ["Phrase rules classify each report, so every move has a reason", "Weight falls with age and with repeats of one story", "The hazard rate gives a probability for every deadline"] },
       { ch: "Result", title: "Better on NO deadlines, worse on YES, even overall", bullets: ["April 30: 0.068 against the market's 0.152", "All eight deadlines: 0.073 against 0.072", "No-news version: 0.074, so the edge is the prior"], tex: "\\mathrm{BS} = \\frac{1}{N}\\sum_{i=1}^{N}(p_i - o_i)^2", look: "Brier score: mean squared error of forecast $p_i$ against outcome $o_i \\in \\{0,1\\}$; lower is better." },
-      { ch: "Open questions", title: "One escalation is one test, so generalization is open", bullets: ["Testing the same model on new geopolitical events", "Brier-score leaderboard to compare methods over time"], link: { label: "Dashboard", href: "https://projectzero-dashboard.vercel.app/showcase" }, link2: { label: "Code", href: "https://github.com/ilgazkuscu" } }
+      { ch: "Open questions", title: "One escalation is one test, so generalization is open", bullets: ["Testing the same model on new geopolitical events", "Forecasts frozen before resolution, scored prospectively"], link: { label: "Working paper", href: "paper-signalos.html" }, link2: { label: "Code", href: "https://github.com/ilgazkuscu/SignalOS" } }
     ]
   },
   "applyos": {

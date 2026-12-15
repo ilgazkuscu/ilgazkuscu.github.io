@@ -4,39 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Polytropos: State-Aware Matrix Programming of Photonic Accelerators | Ilgaz Kuscu</title>
+  <meta name="description" content="Photonic accelerators compute matrix operations with light, which changes the cost model of programming them: every reconfiguration of the hardware costs latency and energy. We examine reconfiguration from first principles and propose a sta">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Polytropos: State-Aware Matrix Programming of Photonic Accelerators">
-  <meta property="og:description" content="Photonic accelerators compute matrix operations with light, which changes the cost model of programming them: every reconfiguration of the hardware costs latency and energy. We examine reconfiguration">
+  <meta property="og:description" content="Photonic accelerators compute matrix operations with light, which changes the cost model of programming them: every reconfiguration of the hardware costs latency and energy. We examine reconfiguration from first principles and propose a sta">
   <meta property="og:url" content="https://ilgazkuscu.github.io/p/paper-polytropos.html">
   <meta property="og:image" content="https://ilgazkuscu.github.io/img/papers/polytropos-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="description" content="Photonic accelerators compute matrix operations with light, which changes the cost model of programming them: every reconfiguration of the hardware costs latency and energy. We examine reconfiguration from first principles and propose a state-aware method that skips operations that leave the hardwar">
   <meta name="citation_title" content="Polytropos: State-Aware Matrix Programming of Photonic Accelerators">
-  <link rel="me" href="https://orcid.org/0009-0006-0860-7327">
   <meta name="citation_author" content="A. Suvizi">
   <meta name="citation_author" content="Ilgaz Kuscu">
   <meta name="citation_author" content="Guru Venkataramani">
+  
+  <link rel="me" href="https://orcid.org/0009-0006-0860-7327">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="../css/paper.css">
 </head>
 <body>
-  <header class="pp-top"><a href="../index.html#section-papers">Ilgaz Kuscu</a><span class="pp-links"><a href="pact.html">Slides</a><a href="../index.html#section-papers">All papers</a></span></header>
-  <main class="pp">
+  <header class="ax-bar"><a class="ax-home" href="../index.html">Ilgaz Kuscu</a><nav class="ax-nav"><button id="ax-toc-btn" type="button" aria-controls="ax-toc">Contents</button><a href="../index.html#section-papers">All papers</a></nav></header>
+  <nav id="ax-toc" class="ax-toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#abstract"><span class="n"></span>Abstract</a></li><li><a href="#S1"><span class="n">1</span>Key result</a></li></ol></nav>
+  <main class="ax-main">
+    <p class="ax-license">In preparation for IEEE Computer Architecture Letters (CAL).</p>
+    <h1 class="ax-title">Polytropos: State-Aware Matrix Programming of Photonic Accelerators</h1>
+    <div class="ax-authors"><span class="ax-author"><span class="nm">A. Suvizi</span></span><span class="ax-author"><span class="nm">Ilgaz Kuscu</span><span class="af">The George Washington University</span></span><span class="ax-author"><span class="nm">Guru Venkataramani</span><span class="af">The George Washington University</span></span></div>
     
-    <p class="pp-status">In preparation for IEEE Computer Architecture Letters (CAL).</p>
-    <h1>Polytropos: State-Aware Matrix Programming of Photonic Accelerators</h1>
-    <div class="pp-authors"><span class="pp-author"><span class="pp-name">A. Suvizi</span></span><span class="pp-author"><span class="pp-name me">Ilgaz Kuscu</span><span class="pp-aff">The George Washington University</span></span><span class="pp-author"><span class="pp-name">Guru Venkataramani</span><span class="pp-aff">The George Washington University</span></span></div>
-    <h6 class="pp-abs-h">Summary</h6>
-    <p class="pp-abs">Photonic accelerators compute matrix operations with light, which changes the cost model of programming them: every reconfiguration of the hardware costs latency and energy. We examine reconfiguration from first principles and propose a state-aware method that skips operations that leave the hardware state unchanged. On target workloads the method reduces latency and energy by about 80%. Replicating published results before comparison revealed discrepancies of up to 3x.</p>
-    <figure class="pp-fig"><svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" class="t-bg"/>
+    <div class="ax-abstract" id="abstract"><h6>Summary</h6><p>Photonic accelerators compute matrix operations with light, which changes the cost model of programming them: every reconfiguration of the hardware costs latency and energy. We examine reconfiguration from first principles and propose a state-aware method that skips operations that leave the hardware state unchanged. On target workloads the method reduces latency and energy by about 80%. Replicating published results before comparison revealed discrepancies of up to 3x.</p></div>
+    <hr class="ax-rule"><hr class="ax-rule2">
+    <figure class="ax-fig"><svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" class="t-bg"/>
       <line x1="40" y1="150" x2="170" y2="150" class="t-mid-s" stroke-width="8"/>
       <polygon points="200,80 260,210 140,210" class="t-ink"/>
-      <line x1="232" y1="160" x2="370" y2="90" class="t-mid-s" stroke-width="6"/><line x1="232" y1="164" x2="370" y2="130" class="t-acc-s" stroke-width="6"/><line x1="232" y1="168" x2="370" y2="170" class="t-mid-s" stroke-width="6"/><line x1="232" y1="172" x2="370" y2="210" class="t-mid-s" stroke-width="6"/></svg><figcaption><b>Figure 1:</b> Schematic of an optical computing element: one input beam split into several outputs.</figcaption></figure>
-    <section class="pp-sec"><h2>1 Key result</h2><p>About 80% lower latency and energy on target workloads, because redundant reconfiguration operations are skipped. The result is preliminary and limited to the target workloads.</p></section>
+      <line x1="232" y1="160" x2="370" y2="90" class="t-mid-s" stroke-width="6"/><line x1="232" y1="164" x2="370" y2="130" class="t-acc-s" stroke-width="6"/><line x1="232" y1="168" x2="370" y2="170" class="t-mid-s" stroke-width="6"/><line x1="232" y1="172" x2="370" y2="210" class="t-mid-s" stroke-width="6"/></svg><figcaption><span class="lab">Figure 1:</span>Schematic of an optical computing element: one input beam split into several outputs.</figcaption></figure>
+    <section class="ax-sec" id="S1"><h2><span>1</span>Key result</h2><p>About 80% lower latency and energy on target workloads, because redundant reconfiguration operations are skipped. The result is preliminary and limited to the target workloads.</p></section>
+    
   </main>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <script>if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });</script>
+  <script>
+    if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false });
+    (function () { var t = document.getElementById("ax-toc"), b = document.getElementById("ax-toc-btn"); if (!t || !b) return;
+      var wide = function () { return window.matchMedia("(min-width:1360px)").matches; };
+      b.addEventListener("click", function () { if (wide()) t.classList.toggle("closed"); else t.classList.toggle("open"); });
+      t.addEventListener("click", function (e) { if (e.target.closest("a") && !wide()) t.classList.remove("open"); }); })();
+  </script>
 </body>
 </html>
