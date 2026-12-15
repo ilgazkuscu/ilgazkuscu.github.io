@@ -31,7 +31,7 @@ function head(title, desc, base) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Rezume 3.0.3">
   <title>${esc(title)}</title>
-  <meta name="claude:search" content="A personal research portfolio on the Rezume one-page template: full-height black and white portrait hero, tech stack, filterable project grid with cover art, paper cards, resume, about and contact. Each project has its own page with results. Resembles an academic homepage or online CV with light and dark themes.">
+  <meta name="claude:search" content="A personal research portfolio on the Rezume one-page template: full-height black and white portrait hero, tech stack, filterable project grid with cover art, paper cards, resume, about and contact. Each project has its own page with results. Resembles an academic homepage or online CV.">
   <meta name="description" content="${esc(desc)}">
   <meta name="author" content="Ilgaz Kuscu">
   <link rel="canonical" href="https://ilgazkuscu.github.io/">
@@ -46,10 +46,8 @@ function head(title, desc, base) {
   <meta name="twitter:card" content="summary_large_image">
   <script>
     (function () {
-      var root = document.documentElement, theme = null;
-      try { theme = localStorage.getItem('theme'); } catch (e) {}
-      if (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
-      if (theme === 'dark' || theme === 'light') root.setAttribute('data-bs-theme', theme);
+      var root = document.documentElement;
+      root.setAttribute('data-bs-theme', 'light');
       root.classList.add('kit-reveal-on');
     })();
   </script>
@@ -74,7 +72,6 @@ function navbar(base) {
           ${link("section-home", "Home")}${link("section-research", "Research")}${link("section-papers", "Papers")}${link("section-portfolio", "Portfolio")}${link("section-resume", "Resume")}${link("section-about", "About")}${link("section-contact", "Let's Connect")}
         </ul>
       </div>
-      ${toggle}
     </div>
   </nav>`;
 }
