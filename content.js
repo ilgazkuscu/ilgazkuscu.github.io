@@ -715,7 +715,7 @@ window.SITE.datapol = {
     license: "Student analysis by four members of GWU DataPol Club, December 2026.",
     authors: [
       ["Ilgaz Kuscu", "Founder, DataPol Club", ["en", "de", "tr"]],
-      ["Bengisu Sisik", "Lead Analyst, DataPol Club", ["en", "fr", "it", "de", "tr"]]
+      ["Bengisu Sisik", "Lead Analyst, European News, DataPol Club", ["en", "fr", "it", "de", "tr"]]
     ],
     summary: "We are four members of GWU DataPol Club who asked whether the 2026 protests in France could become another May 1968. Our answer is no. In 1968 about two thirds of workers went on strike; in 2026 at most 16% of teachers and 10% of state civil servants did, and street turnout has halved roughly every week since its November 5 peak. We expect a return to normal until the presidential election on April 18, 2027.",
     sections: [
