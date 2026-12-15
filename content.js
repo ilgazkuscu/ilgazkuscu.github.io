@@ -255,7 +255,7 @@ window.SITE = {
   ],
 
   community: [
-    { name: "DataPol Club", tag: "Co-founder", text: "A GWU club where data science, international relations and history students work through ongoing crises together." },
+    { name: "DataPol Club", tag: "Co-founder", text: "Founded a GWU club that brings data science, international relations and history students together to analyze ongoing crises with data." },
     { name: "GW Finance Club", tag: "Member", text: "Advised the president on projects with the IMF and World Bank Group." },
     { name: "Outside work", tag: "", text: "Piano, chess, golf and strength training." }
   ],
@@ -333,7 +333,7 @@ window.SITE = {
       title: "Event-Size Power Laws and Phase Shifts in Israel-Palestine Conflict",
       venue: "", date: "",
       status: "In preparation", thumb: "conflict-power-laws", venueLogo: "", cover: "img/papers/pl-cover.png",
-      line: "Time-varying power-law exponents on 9,453 UCDP events, tested against Johnson\'s fusion-fission model and 18 Gaza restriction maps.",
+      line: "Power-law exponents for fatalities per event in 9,453 UCDP events, fit by discrete maximum likelihood. The 2023 to 2025 shift depends on the cutoff, and the paper reports both.",
       abstract: "Estimates how the power-law exponent of conflict event sizes changes by period, using UCDP GED.",
       project: "conflict-power-laws"
     }
