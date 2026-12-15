@@ -110,6 +110,7 @@ function home() {
     <div class="container">
       <div class="row intro-text align-items-center justify-content-center">
         <div class="col-md-10 text-center pt-5">
+          ${S.news ? `<a class="hero-news" href="${esc(S.news.href)}"><span class="hero-news-tag">${esc(S.news.tag)}</span><span class="hero-news-text">${esc(S.news.text)}</span><span class="hero-news-cta">${esc(S.news.cta)} ›</span></a>` : ""}
           <h1 class="site-heading">Hello, I'm <strong class="d-block">${esc(p.name)}</strong></h1>
           <strong class="d-block text-white text-uppercase letter-spacing">${esc(p.headline)}</strong>
           <p class="hero-cta mt-4 mb-0"><a href="#section-papers" class="btn btn-primary px-4 py-2 smoothscroll">Papers</a> <a href="${esc(p.links.cv)}" class="btn btn-outline-light px-4 py-2" data-cv>CV</a></p>

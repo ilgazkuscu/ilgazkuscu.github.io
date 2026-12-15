@@ -162,3 +162,9 @@
 #section-papers .case-study-item{position:relative}
 #section-papers .case-study-item:hover{transform:translateY(-3px);box-shadow:0 6px 18px #0000001f}
 .community-link{font-weight:700;white-space:nowrap}
+.hero-news{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin-bottom:28px;padding:6px 16px 6px 6px;border:1px solid #ffffff66;border-radius:999px;background:#0000004d;color:#fff!important;font-size:14px;text-decoration:none;transition:background .2s,border-color .2s}
+.hero-news:hover{background:#00000080;border-color:#0d6efd}
+.hero-news-tag{flex:none;padding:2px 10px;border-radius:999px;background:#0d6efd;color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.hero-news-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero-news-cta{flex:none;font-weight:700;color:#9ec5fe}
+@media (max-width:576px){.hero-news{font-size:12px}.hero-news-text{white-space:normal;text-align:left}}

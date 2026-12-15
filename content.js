@@ -3,6 +3,9 @@
 // Status values: "Published" | "Accepted" | "Under review" | "Working paper" | "In progress" | "Pilot" | "Completed" | "Upcoming"
 
 window.SITE = {
+  // Hero announcement. Set to null to hide.
+  news: { tag: "New", text: "DataPol analysis: is France heading for another May 1968?", href: "p/datapol-france.html", cta: "Read" },
+
   person: {
     name: "Ilgaz Kuscu",
     goesBy: "John",
