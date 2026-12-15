@@ -258,7 +258,7 @@ window.SITE = {
   ],
 
   community: [
-    { name: "DataPol Club", tag: "Founder", text: "Founded a GWU club where data science, international relations and history students analyze ongoing crises. Four members asked whether the current protests in France will become another May 1968.", link: ["See our analysis: France protests", "p/datapol-france.html"] },
+    { name: "DataPol Club", tag: "Founder", text: "Founded a GWU club where data science, international relations and history students analyze ongoing crises. Two members asked whether the current protests in France will become another May 1968.", link: ["See our analysis: France protests", "p/datapol-france.html"] },
     { name: "GW Finance Club", tag: "Member", text: "Advised the president on projects with the IMF and World Bank Group." },
     { name: "Outside work", tag: "", text: "Piano, chess, golf and strength training." }
   ],
@@ -712,12 +712,12 @@ window.SITE.decks = {
 window.SITE.datapol = {
   france: {
     title: "France Protests: Why This Is Not May 1968",
-    license: "Student analysis by four members of GWU DataPol Club, December 2026.",
+    license: "Student analysis by two members of GWU DataPol Club, December 2026.",
     authors: [
       ["Ilgaz Kuscu", "Founder, DataPol Club", ["en", "de", "tr"]],
       ["Bengisu Sisik", "Lead Analyst, European News, DataPol Club", ["en", "fr", "it", "de", "tr"]]
     ],
-    summary: "We are four members of GWU DataPol Club who asked whether the 2026 protests in France could become another May 1968. Our answer is no. In 1968 about two thirds of workers went on strike; in 2026 at most 16% of teachers and 10% of state civil servants did, and street turnout has halved roughly every week since its November 5 peak. We expect a return to normal until the presidential election on April 18, 2027.",
+    summary: "We are two members of GWU DataPol Club who asked whether the 2026 protests in France could become another May 1968. Our answer is no. In 1968 about two thirds of workers went on strike; in 2026 at most 16% of teachers and 10% of state civil servants did, and street turnout has halved roughly every week since its November 5 peak. We expect a return to normal until the presidential election on April 18, 2027.",
     sections: [
       ["Question", "High school students started the 2026 protests in September, and the movement grew into marches over living costs. Could it escalate the way May 1968 did?"],
       ["Why workers matter", "Students can fill the streets, but only workers can stop the economy. In 1968 two thirds of the labor force struck. In 2026 the best strike day reached 15.8% of teachers, and civil service strikes fell from about 10% to 2.6% within twelve days.", 1],
