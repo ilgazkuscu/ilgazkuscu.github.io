@@ -258,7 +258,7 @@ window.SITE = {
   ],
 
   community: [
-    { name: "DataPol Club", tag: "Founder", text: "Founded a GWU club where data science, international relations and history students analyze ongoing crises. Two members asked whether the current protests in France will become another May 1968.", link: ["See our analysis: France protests", "p/datapol-france.html"] },
+    { name: "DataPol Club", tag: "Founder", text: "Founded DataPol Club in 2026 to bring data science, international relations and history students at GWU together on ongoing crises. Its first published analysis asks whether the 2026 protests in France will become another May 1968.", link: ["See our analysis: France protests", "p/datapol-france.html"] },
     { name: "GW Finance Club", tag: "Member", text: "Advised the president on projects with the IMF and World Bank Group." },
     { name: "Outside work", tag: "", text: "Piano, chess, golf and strength training." }
   ],
@@ -712,7 +712,7 @@ window.SITE.decks = {
 window.SITE.datapol = {
   france: {
     title: "France Protests: Why This Is Not May 1968",
-    license: "Student analysis by two members of GWU DataPol Club, December 2026.",
+    license: "The first published analysis of GWU DataPol Club, December 2026.",
     authors: [
       ["Ilgaz Kuscu", "Founder, DataPol Club", ["en", "de", "tr"]],
       ["Bengisu Sisik", "Lead Analyst, European News, DataPol Club", ["en", "fr", "it", "de", "tr"]]
@@ -725,7 +725,7 @@ window.SITE.datapol = {
       ["Compared with the population", "At its peak, 1968 involved about 20% of the population. The 2026 protests never passed 1%.", 3],
       ["It is fading", "Since the November 5 peak, turnout has halved about once a week. A simple trend line fits the six protest days well.", 4],
       ["Our call", "The 2026 protests did not turn into a labor movement, and they are getting smaller. We do not expect a May 1968, and we expect a return to normal until the presidential election on April 18, 2027."],
-      ["About DataPol Club", "DataPol Club is a student group at The George Washington University where data science, international relations and history students analyze ongoing crises with public data. Founder: Ilgaz Kuscu. GWU students who want to join can write to ilgazkuscu@gmail.com."]
+      ["About DataPol Club", "Ilgaz Kuscu founded DataPol Club at The George Washington University in 2026 to bring data science, international relations and history students together on ongoing crises. This page is the club's first published analysis. GWU students who want to join can write to ilgazkuscu@gmail.com."]
     ],
     figs: {
       1: ["img/papers/fr-strike.svg", "Share of workers on strike, 1968 and 2026", "Share of workers on strike. 1968 covers the whole labor force; 2026 covers the public sector, the group the unions called out. 2026 rates are the French ministries' own counts. Sources are printed under the chart."],
