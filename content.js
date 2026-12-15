@@ -7,7 +7,7 @@ window.SITE = {
     name: "Ilgaz Kuscu",
     goesBy: "John",
     headline: "Computational social scientist trained in physics",
-    mission: "I turn video, news and conflict event data into measurements of diplomacy, war and political events, and I build the systems that collect them.",
+    mission: "I build statistical models of conflict and diplomacy, from power laws for the size of violent events to hazard models that turn news into probabilities.",
     affiliation: "MS Data Science, The George Washington University",
     location: "Washington, DC",
     interests: ["Computational social science", "Conflict and complex systems", "Multimodal machine learning", "Political event forecasting"],
@@ -260,11 +260,9 @@ window.SITE = {
     { name: "Outside work", tag: "", text: "Piano, chess, golf and strength training." }
   ],
   interests: [
-    { name: "Political Science", text: "How leaders and armed groups behave in crises, measured from meeting videos, conflict event logs and evacuation maps." },
-    { name: "Information and Markets", text: "How news repeats across outlets, and when it moves before prediction-market prices." },
-    { name: "Physics and Networks", text: "Statistical models of collective behavior, from Higgs searches in ATLAS Open Data at CERN to power laws and fusion-fission networks in conflict." },
-    { name: "Photonic Computing", text: "How to program optical accelerators so that reconfiguring the hardware does not dominate the cost." },
-    { name: "Data Science", text: "The pipelines and statistical models behind the other four areas, from conflict event logs and news streams to collision data." }
+    { name: "Conflict and Complex Systems", text: "Power laws and Markov chains for how violence is distributed during a war, built on statistical methods from particle physics at CERN." },
+    { name: "Political Behavior from Data", text: "How leaders act on camera and how news moves before political events, measured with computer vision and hazard models." },
+    { name: "Numerical Linear Algebra", text: "Simpler matrix algorithms for photonic accelerators, chips that compute with light, so reprogramming the hardware costs less." }
   ],
   research: {
     lead: "I study political behavior that official records miss: what leaders do on camera, how the tail of violence shifts during a war, and how much the news reveals before an event. Each project builds a measurement, tests it against an independent benchmark, and reports where it fails.",
@@ -285,8 +283,8 @@ window.SITE = {
     applyos: { aff: "Independent project", code: "", status: "Piloting with first users at GW." },
     atlas: { aff: "LMU Munich, ATLAS Open Data", code: "https://github.com/ilgazkuscu/CERN-THESIS", status: "Completed November 2024.", img: ["img/projects/atlas-diphoton.png", "Diphoton invariant mass spectrum with signal plus background fit", "Diphoton invariant-mass spectrum from ATLAS Open Data (13 TeV, 10 fb$^{-1}$) after photon identification, transverse-momentum, isolation and pseudorapidity cuts, with a fourth-order polynomial background and a signal-plus-background fit at $m_H = 125$ GeV. The lower panel shows data minus background."] }
   },
-  paperOrder: ["signalos", "seeing-diplomacy", "conflict-power-laws", null, "pact"],
-  portfolioOrder: ["signalos", "portwatch", "imf-geopulse", "oasis", "gdp-nowcast", "applyos", "atlas"],
+  paperOrder: ["seeing-diplomacy", null, "pact", "signalos", "conflict-power-laws"],
+  portfolioOrder: ["signalos", "atlas", "portwatch", "imf-geopulse", "oasis", "gdp-nowcast", "applyos"],
 
   publications: [
     {

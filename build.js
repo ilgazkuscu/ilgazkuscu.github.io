@@ -238,14 +238,13 @@ function home() {
         <div class="col-md-12 mb-5"><div class="section-heading text-center"><h2>Let's <strong>Connect!</strong></h2></div></div>
         <div class="col-md-7 mb-5 mb-md-0">
           <h3 class="mb-5">Write to me</h3>
-          <p class="lead">Research collaboration, PhD conversations for Fall 2027, data science and AI roles.</p>
+          <p class="lead">Research collaboration and PhD conversations for Fall 2027.</p>
           <a href="mailto:${esc(p.email)}" class="btn btn-primary px-4 py-2">Send an email</a> <a href="${esc(p.links.linkedin)}" class="btn btn-outline-primary px-4 py-2">Message on LinkedIn</a>
         </div>
         <div class="col-md-5 ps-md-5">
           <h3 class="mb-5">My Contact Details</h3>
           <ul class="site-contact-details">
             <li><span class="text-uppercase">Email</span><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>
-            <li><span class="text-uppercase">Phone</span><a href="tel:+17712411188">+1 (771) 241-1188</a></li>
             <li><span class="text-uppercase">LinkedIn</span><a href="${esc(p.links.linkedin)}">linkedin.com/in/ilgazkuscu</a></li>
             <li><span class="text-uppercase">GitHub</span><a href="${esc(p.links.github)}">github.com/ilgazkuscu</a></li>
             <li><span class="text-uppercase">ORCID</span><a href="${esc(p.links.orcid)}">0009-0006-0860-7327</a></li>
