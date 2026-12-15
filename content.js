@@ -255,7 +255,7 @@ window.SITE = {
   ],
 
   community: [
-    { name: "DataPol Club", tag: "Co-founder", text: "Founded a GWU club that brings data science, international relations and history students together to analyze ongoing crises with data." },
+    { name: "DataPol Club", tag: "Founder", text: "Founded a GWU club where data science, international relations and history students analyze ongoing crises. Four members compared the current protests in France with May 1968 and concluded they will not repeat it, because they have not turned into a labor movement. We expect a return to normal until the next election." },
     { name: "GW Finance Club", tag: "Member", text: "Advised the president on projects with the IMF and World Bank Group." },
     { name: "Outside work", tag: "", text: "Piano, chess, golf and strength training." }
   ],
@@ -347,7 +347,7 @@ window.SITE = {
   ],
 
   education: [
-    { when: "Expected May 2027", degree: "MS Data Science", org: "The George Washington University", logo: "", text: "Financial Advisor, GWU Data Science Association. Co-founder, DataPol Club." },
+    { when: "Expected May 2027", degree: "MS Data Science", org: "The George Washington University", logo: "", text: "Financial Advisor, GWU Data Science Association. Founder, DataPol Club." },
     { when: "Completed Nov 2024", degree: "BS Physics", org: "Ludwig Maximilian University of Munich", logo: "", text: "Research on ATLAS Open Data (CERN): rebuilt the Higgs diphoton analysis." }
   ],
 
