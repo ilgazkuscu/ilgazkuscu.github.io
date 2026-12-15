@@ -255,7 +255,7 @@ window.SITE = {
   ],
 
   community: [
-    { name: "DataPol Club", tag: "Founder", text: "Founded a GWU club where data science, international relations and history students analyze ongoing crises. Four members compared the current protests in France with May 1968 and concluded they will not repeat it, because they have not turned into a labor movement. We expect a return to normal until the next election." },
+    { name: "DataPol Club", tag: "Founder", text: "Founded a GWU club where data science, international relations and history students analyze ongoing crises. Four members asked whether the current protests in France will become another May 1968.", link: ["See our analysis: France protests", "p/datapol-france.html"] },
     { name: "GW Finance Club", tag: "Member", text: "Advised the president on projects with the IMF and World Bank Group." },
     { name: "Outside work", tag: "", text: "Piano, chess, golf and strength training." }
   ],
@@ -702,5 +702,16 @@ window.SITE.decks = {
       { ch: "Method", title: "We apply optimization methods to geopolitical data", bullets: ["Scope set with the project team in spring 2027"] },
       { ch: "Open questions", title: "Results will be added when the capstone runs", bullets: ["Nothing is reported before the work starts"], link: { label: "Code", href: "https://github.com/ilgazkuscu" } }
     ]
+  }
+};
+
+// DataPol Club analyses. Only what Ilgaz stated; no added facts.
+window.SITE.datapol = {
+  france: {
+    title: "France Protests: Why This Is Not May 1968",
+    summary: "A DataPol Club analysis by four members comparing the current protests in France with May 1968.",
+    question: "Will the current protests in France escalate the way May 1968 did?",
+    comparison: "May 1968 began with student protests and became a nationwide general strike when workers joined. The current protests have not turned into a labor movement.",
+    conclusion: "We do not expect a May 1968 escalation. We expect a return to normal until the next election."
   }
 };

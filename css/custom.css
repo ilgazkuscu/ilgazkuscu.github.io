@@ -161,3 +161,4 @@
 /* Paper cards: the whole card opens the paper */
 #section-papers .case-study-item{position:relative}
 #section-papers .case-study-item:hover{transform:translateY(-3px);box-shadow:0 6px 18px #0000001f}
+.community-link{font-weight:700;white-space:nowrap}

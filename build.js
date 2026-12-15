@@ -221,7 +221,7 @@ function home() {
           <div class="section-heading"><h2>About <strong>Me</strong></h2></div>
           <ul class="about-bullets">${S.about.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
           <ul class="community-list">
-            ${(S.community || []).map((x) => `<li><strong>${esc(x.name)}</strong>${x.tag ? ` <span class="community-tag">${esc(x.tag)}</span>` : ""}<br>${esc(x.text)}</li>`).join("")}
+            ${(S.community || []).map((x) => `<li><strong>${esc(x.name)}</strong>${x.tag ? ` <span class="community-tag">${esc(x.tag)}</span>` : ""}<br>${esc(x.text)}${x.link ? ` <a class="community-link" href="${esc(x.link[1])}">${esc(x.link[0])} <i class="icon-chevron-right"></i></a>` : ""}</li>`).join("")}
           </ul>
           <p class="mt-4">
             <a href="#section-contact" class="btn btn-primary px-4 py-2 btn-sm smoothscroll">Let's connect</a>
@@ -831,7 +831,25 @@ function projectPage(p) {
 `;
 }
 
+
+function datapolPage(A) {
+  const secs = [["Question", A.question], ["Comparison with May 1968", A.comparison], ["Conclusion", A.conclusion]];
+  const toc = [["", "Summary", "abstract"], ...secs.map((s, i) => [String(i + 1), s[0], `S${i + 1}`])];
+  return `${axHead({ title: A.title, desc: A.summary, file: "datapol-france.html", authors: ["Ilgaz Kuscu"] })}
+<body>
+  ${axChrome({ toc, back: ["About", "../index.html#section-about"] })}
+  <main class="ax-main">
+    ${axFront({ license: "DataPol Club analysis, December 2026.", title: A.title, aff: [["DataPol Club", "The George Washington University"]], links: "", abstract: esc(A.summary) })}
+    ${secs.map((s, i) => axSec(String(i + 1), `S${i + 1}`, esc(s[0]), `<p>${esc(s[1])}</p>`)).join("\n    ")}
+  </main>
+  ${AX_JS}
+</body>
+</html>
+`;
+}
+
 fs.writeFileSync("index.html", home());
+if (S.datapol && S.datapol.france) { fs.mkdirSync("p", { recursive: true }); fs.writeFileSync("p/datapol-france.html", datapolPage(S.datapol.france)); }
 fs.mkdirSync("p", { recursive: true });
 for (const p of S.projects) fs.writeFileSync(`p/${p.id}.html`, detail(p));
 // ---------- p/project-<id>.html: arXiv-style project page ----------
