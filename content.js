@@ -713,17 +713,20 @@ window.SITE.datapol = {
   france: {
     title: "France Protests: Why This Is Not May 1968",
     license: "DataPol Club analysis by four members, December 2026.",
-    summary: "May 1968 reached about 10 million strikers, about 20% of the population, within two weeks. The 2026 protests peaked at 575,000 people, 0.83%. Unions held one-day strikes, but no open-ended strike followed, and turnout fell 92% to 44,500 by November 28. We do not expect a May 1968 escalation, and we expect a return to normal until the next presidential election.",
+    summary: "May 1968 became a general strike of about 10 million workers, two thirds of the labor force. In 2026 the best strike day reached 16% of teachers and about 10% of state civil servants, and turnout in the streets peaked at 575,000, 0.83% of the population. Since that peak, turnout has halved about every 7.5 days. We do not expect a May 1968 escalation, and we expect a return to normal until the first round of the presidential election on April 18, 2027.",
     sections: [
       ["Question", "Will the 2026 protests in France, which high school students started in September, escalate the way May 1968 did?"],
-      ["Why workers decide it", "Students can fill the streets, but only workers can stop the economy. In 1968, a general strike of about 10 million workers is what pushed the government to call early elections."],
-      ["Size over time", "In 1968, strikers grew from 2 million to about 10 million within two weeks of the first national day. In 2026, protesters peaked at 575,000 on day 19 and fell to 48,000 by day 45.", 1],
-      ["Share of the population", "At peak, 1968 strikers were about 20% of the population. The 2026 protests never passed 0.83%.", 2],
-      ["Conclusion", "The 2026 protests have not turned into a labor movement. We do not expect a May 1968 escalation, and we expect a return to normal until the next presidential election."]
+      ["Why workers decide it", "Students can fill the streets, but only workers can stop the economy. In 1968, two thirds of the labor force struck; in 2026, the best strike day reached 16% of teachers, and the state civil service rate fell from about 10% to 2.6% within twelve days.", 1],
+      ["Size over time", "In 1968, strikers grew from 2 million to about 10 million within two weeks of the first national day. In 2026, protesters peaked at 575,000 on day 19 and fell to 48,000 by day 45.", 2],
+      ["Share of the population", "At peak, 1968 strikers were about 20% of the population. The 2026 protests never passed 0.83%.", 3],
+      ["The movement is fading", "After the November 5 peak, turnout halves about every 7.5 days. A log-linear fit to six protest days gives R² = 0.89; dropping the peak day gives a half-life of about 10.7 days, so the decline does not depend on one point.", 4],
+      ["Conclusion", "The 2026 protests have not turned into a labor movement, and they are shrinking at a steady rate. We do not expect a May 1968 escalation, and we expect a return to normal until the first round of the presidential election on April 18, 2027."]
     ],
     figs: {
-      1: ["img/papers/fr-count.svg", "Strikers in 1968 and protesters in 2026 by day, log scale", "People mobilized by day since the first national day, on a log scale so both movements are visible. 1968 counts strikers; 2026 counts street protesters, so the gap shows that 2026 produced marches, not a strike wave. Sources are printed under the chart."],
-      2: ["img/papers/fr-share.svg", "Mobilization as a share of the population, 1968 and 2026", "The same counts as a share of each year's population, on a linear scale. Sources are printed under the chart."]
+      1: ["img/papers/fr-strike.svg", "Share of workers on strike, 1968 and 2026", "Share of workers on strike. 1968 covers the whole labor force; 2026 covers the public sector, the group the unions called out. Sources are printed under the chart."],
+      2: ["img/papers/fr-count.svg", "Strikers in 1968 and protesters in 2026 by day, log scale", "People mobilized by day since the first national day, on a log scale so both movements are visible. 1968 counts strikers; 2026 counts street protesters, so the gap shows that 2026 produced marches, not a strike wave. Sources are printed under the chart."],
+      3: ["img/papers/fr-share.svg", "Mobilization as a share of the population, 1968 and 2026", "The same counts as a share of each year's population, on a linear scale. Sources are printed under the chart."],
+      4: ["img/papers/fr-decay.svg", "Post-peak decay of 2026 turnout with a log-linear fit", "2026 turnout after the November 5 peak on a log scale, with an ordinary least squares fit of log turnout on day. A straight line on this scale means a constant halving time. Data and method are printed under the chart."]
     },
     sources: [
       ["Interior Ministry counts via Reuters, AP, AFP and Al Jazeera, October to December 2026", ""],
@@ -731,6 +734,10 @@ window.SITE.datapol = {
       ["Hoyles, General Strike France 1968: A Factory by Factory Account", "https://www.marxists.org/history/usa/pubs/sojournertruth/gsif.html"],
       ["Workers World, Hour of Decision Nears in France, June 6, 1968", "https://www.marxists.org/history/etol/writers/marcy/1968/hour-of-decision-nears-in-france.html"],
       ["May 68, Wikipedia (strike size and share of the population)", "https://en.wikipedia.org/wiki/May_68"],
+      ["Le Temps, public-sector strike rates, September 30, 2026", "https://www.letemps.ch/en/world/france/in-france-several-hundred-thousand-public-sector-workers-marched-on-tuesday-for-more-resources"],
+      ["CGTN, teacher and civil service strike rates, November 6, 2026", "https://news.cgtn.com/news/2026-11-06/Around-600-000-people-take-part-in-demonstrations-across-France-1RQgysAC1gc/p.html"],
+      ["WSWS, November 17 strike rate, November 18, 2026", "https://www.wsws.org/en/articles/2026/11/18/njpb-n18.html"],
+      ["Service-Public.fr, 2027 presidential election dates", "https://www.service-public.gouv.fr/particuliers/actualites/A15053?lang=fr"],
       ["Encyclopedia.com, General Strike: France 1968", "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/general-strike-france"]
     ]
   }
