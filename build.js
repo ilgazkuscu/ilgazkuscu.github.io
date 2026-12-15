@@ -836,7 +836,7 @@ function datapolPage(A) {
   const toc = [["", "Summary", "abstract"], ...A.sections.map((s, i) => [String(i + 1), s[0], `S${i + 1}`]), [String(A.sections.length + 1), "Sources", "Ssrc"]];
   const fig = (n) => { const f = A.figs[n]; return axFig(n, `<img class="ax-photo" src="../${esc(f[0])}" alt="${esc(f[1])}" loading="lazy">`, esc(f[2])); };
   const src = `<ul>${A.sources.map((x) => `<li>${x[1] ? `<a href="${esc(x[1])}">${esc(x[0])}</a>` : esc(x[0])}</li>`).join("")}</ul>`;
-  return `${axHead({ title: A.title, desc: A.summary, file: "datapol-france.html", image: "img/papers/fr-peak.svg", authors: ["Ilgaz Kuscu"] })}
+  return `${axHead({ title: A.title, desc: A.summary, file: "datapol-france.html", image: "img/papers/fr-count.svg", authors: ["Ilgaz Kuscu"] })}
 <body>
   ${axChrome({ toc, back: ["About", "../index.html#section-about"] })}
   <main class="ax-main">

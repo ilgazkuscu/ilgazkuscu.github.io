@@ -710,22 +710,24 @@ window.SITE.datapol = {
   france: {
     title: "France Protests: Why This Is Not May 1968",
     license: "DataPol Club analysis by four members, December 2026.",
-    summary: "Peak turnout in 2026 was 575,000 people, 0.83% of the population, against about 10 million strikers in May 1968, about 20%. Unions held one-day strikes, but no open-ended strike followed, and turnout fell 92% to 44,500 by November 28. We do not expect a May 1968 escalation, and we expect a return to normal until the next presidential election.",
+    summary: "May 1968 reached about 10 million strikers, about 20% of the population, within two weeks. The 2026 protests peaked at 575,000 people, 0.83%. Unions held one-day strikes, but no open-ended strike followed, and turnout fell 92% to 44,500 by November 28. We do not expect a May 1968 escalation, and we expect a return to normal until the next presidential election.",
     sections: [
       ["Question", "Will the 2026 protests in France, which high school students started in September, escalate the way May 1968 did?"],
       ["Why workers decide it", "Students can fill the streets, but only workers can stop the economy. In 1968, a general strike of about 10 million workers is what pushed the government to call early elections."],
-      ["Peak size: 1968 against 2026", "At its largest day, the 2026 movement reached about one seventeenth of the 1968 strike in people and about one twenty-fourth as a share of the population.", 1],
-      ["Turnout since October", "Turnout peaked on November 5, a union strike day, and fell on most days after it. The December 1 public-sector strike drew 48,000 people.", 2],
+      ["Size over time", "In 1968, strikers grew from 2 million to about 10 million within two weeks of the first national day. In 2026, protesters peaked at 575,000 on day 19 and fell to 48,000 by day 45.", 1],
+      ["Share of the population", "At peak, 1968 strikers were about 20% of the population. The 2026 protests never passed 0.83%.", 2],
       ["Conclusion", "The 2026 protests have not turned into a labor movement. We do not expect a May 1968 escalation, and we expect a return to normal until the next presidential election."]
     ],
     figs: {
-      1: ["img/papers/fr-peak.svg", "Peak participation in May 1968 and in 2026", "Peak participation by count and share of population. May 1968: about 10 million workers on strike, about 20% of a population of about 50 million. November 5, 2026: 575,000 marchers by the Interior Ministry count (the CGT union counted 1.6 million), 0.83% of 69.1 million residents (INSEE, January 2026). The two counts measure different things, strikers against marchers, and the gap between them is the point: 2026 produced marches, not a strike wave."],
-      2: ["img/papers/fr-turnout.svg", "Protest turnout in France from October 17 to December 1, 2026", "Nationwide protest turnout by Interior Ministry count, with the right axis as a share of the population (69.1 million). Weekend protests and union strike days are shown together."]
+      1: ["img/papers/fr-count.svg", "Strikers in 1968 and protesters in 2026 by day, log scale", "People mobilized by day since the first national day, on a log scale so both movements are visible. 1968 counts strikers; 2026 counts street protesters, so the gap shows that 2026 produced marches, not a strike wave. Sources are printed under the chart."],
+      2: ["img/papers/fr-share.svg", "Mobilization as a share of the population, 1968 and 2026", "The same counts as a share of each year's population, on a linear scale. Sources are printed under the chart."]
     },
     sources: [
       ["Interior Ministry counts via Reuters, AP, AFP and Al Jazeera, October to December 2026", ""],
       ["INSEE, population of France on 1 January 2026", "https://www.insee.fr/en/statistiques/8726555"],
-      ["May 68, Wikipedia (strike size and share of the labor force)", "https://en.wikipedia.org/wiki/May_68"],
+      ["Hoyles, General Strike France 1968: A Factory by Factory Account", "https://www.marxists.org/history/usa/pubs/sojournertruth/gsif.html"],
+      ["Workers World, Hour of Decision Nears in France, June 6, 1968", "https://www.marxists.org/history/etol/writers/marcy/1968/hour-of-decision-nears-in-france.html"],
+      ["May 68, Wikipedia (strike size and share of the population)", "https://en.wikipedia.org/wiki/May_68"],
       ["Encyclopedia.com, General Strike: France 1968", "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/general-strike-france"]
     ]
   }
