@@ -833,14 +833,16 @@ function projectPage(p) {
 
 
 function datapolPage(A) {
-  const secs = [["Question", A.question], ["Comparison with May 1968", A.comparison], ["Conclusion", A.conclusion]];
-  const toc = [["", "Summary", "abstract"], ...secs.map((s, i) => [String(i + 1), s[0], `S${i + 1}`])];
-  return `${axHead({ title: A.title, desc: A.summary, file: "datapol-france.html", authors: ["Ilgaz Kuscu"] })}
+  const toc = [["", "Summary", "abstract"], ...A.sections.map((s, i) => [String(i + 1), s[0], `S${i + 1}`]), [String(A.sections.length + 1), "Sources", "Ssrc"]];
+  const fig = (n) => { const f = A.figs[n]; return axFig(n, `<img class="ax-photo" src="../${esc(f[0])}" alt="${esc(f[1])}" loading="lazy">`, esc(f[2])); };
+  const src = `<ul>${A.sources.map((x) => `<li>${x[1] ? `<a href="${esc(x[1])}">${esc(x[0])}</a>` : esc(x[0])}</li>`).join("")}</ul>`;
+  return `${axHead({ title: A.title, desc: A.summary, file: "datapol-france.html", image: "img/papers/fr-peak.svg", authors: ["Ilgaz Kuscu"] })}
 <body>
   ${axChrome({ toc, back: ["About", "../index.html#section-about"] })}
   <main class="ax-main">
-    ${axFront({ license: "DataPol Club analysis, December 2026.", title: A.title, aff: [["DataPol Club", "The George Washington University"]], links: "", abstract: esc(A.summary) })}
-    ${secs.map((s, i) => axSec(String(i + 1), `S${i + 1}`, esc(s[0]), `<p>${esc(s[1])}</p>`)).join("\n    ")}
+    ${axFront({ license: esc(A.license), title: A.title, aff: [["DataPol Club", "The George Washington University"]], links: "", abstract: esc(A.summary) })}
+    ${A.sections.map((s, i) => axSec(String(i + 1), `S${i + 1}`, esc(s[0]), `<p>${esc(s[1])}</p>${s[2] ? fig(s[2]) : ""}`)).join("\n    ")}
+    ${axSec(String(A.sections.length + 1), "Ssrc", "Sources", src)}
   </main>
   ${AX_JS}
 </body>

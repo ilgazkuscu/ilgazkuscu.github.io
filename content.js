@@ -709,9 +709,24 @@ window.SITE.decks = {
 window.SITE.datapol = {
   france: {
     title: "France Protests: Why This Is Not May 1968",
-    summary: "A DataPol Club analysis by four members comparing the current protests in France with May 1968.",
-    question: "Will the current protests in France escalate the way May 1968 did?",
-    comparison: "May 1968 began with student protests and became a nationwide general strike when workers joined. The current protests have not turned into a labor movement.",
-    conclusion: "We do not expect a May 1968 escalation. We expect a return to normal until the next election."
+    license: "DataPol Club analysis by four members, December 2026.",
+    summary: "Peak turnout in 2026 was 575,000 people, 0.83% of the population, against about 10 million strikers in May 1968, about 20%. Unions held one-day strikes, but no open-ended strike followed, and turnout fell 92% to 44,500 by November 28. We do not expect a May 1968 escalation, and we expect a return to normal until the next presidential election.",
+    sections: [
+      ["Question", "Will the 2026 protests in France, which high school students started in September, escalate the way May 1968 did?"],
+      ["Why workers decide it", "Students can fill the streets, but only workers can stop the economy. In 1968, a general strike of about 10 million workers is what pushed the government to call early elections."],
+      ["Peak size: 1968 against 2026", "At its largest day, the 2026 movement reached about one seventeenth of the 1968 strike in people and about one twenty-fourth as a share of the population.", 1],
+      ["Turnout since October", "Turnout peaked on November 5, a union strike day, and fell on most days after it. The December 1 public-sector strike drew 48,000 people.", 2],
+      ["Conclusion", "The 2026 protests have not turned into a labor movement. We do not expect a May 1968 escalation, and we expect a return to normal until the next presidential election."]
+    ],
+    figs: {
+      1: ["img/papers/fr-peak.svg", "Peak participation in May 1968 and in 2026", "Peak participation by count and share of population. May 1968: about 10 million workers on strike, about 20% of a population of about 50 million. November 5, 2026: 575,000 marchers by the Interior Ministry count (the CGT union counted 1.6 million), 0.83% of 69.1 million residents (INSEE, January 2026). The two counts measure different things, strikers against marchers, and the gap between them is the point: 2026 produced marches, not a strike wave."],
+      2: ["img/papers/fr-turnout.svg", "Protest turnout in France from October 17 to December 1, 2026", "Nationwide protest turnout by Interior Ministry count, with the right axis as a share of the population (69.1 million). Weekend protests and union strike days are shown together."]
+    },
+    sources: [
+      ["Interior Ministry counts via Reuters, AP, AFP and Al Jazeera, October to December 2026", ""],
+      ["INSEE, population of France on 1 January 2026", "https://www.insee.fr/en/statistiques/8726555"],
+      ["May 68, Wikipedia (strike size and share of the labor force)", "https://en.wikipedia.org/wiki/May_68"],
+      ["Encyclopedia.com, General Strike: France 1968", "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/general-strike-france"]
+    ]
   }
 };
