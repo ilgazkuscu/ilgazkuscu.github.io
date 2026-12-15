@@ -396,7 +396,7 @@ window.SITE.paperPages = {
     "The George Washington University"
    ]
   ],
-  "abstract": "Forecasts of discrete political events are increasingly compared with prediction-market prices, yet most text-based forecasters give little account of why a probability changed. We present SignalOS, a forecasting model in which every change in probability can be traced to a dated news report and a fixed classification rule. Reports are classified by phrase rules, weighted by source confidence, recency and redundancy with other coverage, and aggregated into the hazard rate of a single event, from which the model derives a probability for every deadline. We evaluate the model on one event, the announcement of an end to U.S. military operations against Iran, across eight Polymarket deadline contracts (`195` contract-days, 18 March to 1 May 2026). The model and the market reach nearly identical mean Brier scores, `0.073` and `0.072`. The model scores better on the six deadlines that resolved NO, for example `0.068` against `0.152` on the April 30 contract, and worse on the two that resolved YES. An ablation that withholds all news scores `0.074`, which places the marginal contribution of news at about `0.001` and attributes the advantage on NO deadlines to the hazard prior. The evaluation is a retrospective replay of a single event. We present the model as a transparent baseline and as an instrument for measuring how much forecastable information news carries about political events.",
+  "abstract": "SignalOS is a forecasting model that turns dated news reports into the daily probability that a political event happens before a deadline, and records which report moved each probability and by how much. We compare it with Polymarket, a prediction market: traders buy contracts that pay out if the event happens, so a contract price reads as the market’s probability. The test event is the announcement of an end to U.S. military operations against Iran, traded as eight contracts with deadlines from 31 March to 30 June 2026 (`195` contract-days, 18 March to 1 May 2026). Accuracy is measured with the Brier score, the mean squared gap between a forecast and the outcome, where `0` is perfect. SignalOS and the market score nearly the same, `0.073` and `0.072`. SignalOS is more accurate on the six deadlines that passed without the event, for example `0.068` against `0.152` on the April 30 contract, and less accurate on the two that saw it. The same model run with all news removed scores `0.074`, so news adds about `0.001`, and the advantage on the first six deadlines comes from the model’s time structure. The test replays one event after the outcome was known. We offer SignalOS as a transparent baseline and as an instrument for measuring how much forecastable information news carries about political events.",
   "keywords": "event forecasting, hazard models, news text, prediction markets, Brier score, U.S.-Iran relations",
   "code": "https://github.com/ilgazkuscu/SignalOS",
   "rows": [
@@ -472,20 +472,12 @@ window.SITE.paperPages = {
   ],
   "checks": [
    [
-    "News ablation",
-    "The model without news scores `0.074` on all eight deadlines and `0.068` on April 30, so news adds about `0.001` to the mean score."
-   ],
-   [
     "Weight profiles",
     "The conservative, balanced and opportunistic profiles score `0.070` to `0.078` on all eight deadlines, so the result does not depend on one profile."
    ],
    [
     "Out-of-sample forecast",
     "The replay ran after the outcomes were known. The one forecast frozen in advance, from an earlier prototype on 13 April 2026, scored `0.600` against the market's `0.068` on five deadlines."
-   ],
-   [
-    "Announcement day",
-    "On 1 May 2026 the June 30 price rose to `99.95%` while SignalOS reached `53.2%`, so the model scored worse on both YES deadlines."
    ],
    [
     "Dependence",

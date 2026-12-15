@@ -656,87 +656,115 @@ function signalosPaperPage(pub, P) {
   const checks = P.checks.map((c) => `<tr><td>${esc(c[0])}</td><td class="wrap">${mdCode(c[1])}</td></tr>`).join("");
   const refs = P.refs.map((r, i) => `<li id="bib${i + 1}"><span class="k">[${i + 1}]</span><span>${r}</span></li>`).join("");
   const cite = (...ns) => `<span class="ax-cite">[${ns.map((k) => `<a href="#bib${k}">${k}</a>`).join(", ")}]</span>`;
-  const toc = [["", "Abstract", "abstract"], ["1", "Introduction", "S1"], ["2", "Data", "S2"], ["3", "Model", "S3", [["3.1", "Event hazard", "S3.SS1"], ["3.2", "Evidence weights", "S3.SS2"], ["3.3", "Contract probabilities", "S3.SS3"], ["3.4", "News ablation", "S3.SS4"]]], ["4", "Results", "S4", [["4.1", "Replay of the April 30 contract", "S4.SS1"], ["4.2", "Accuracy on all eight deadlines", "S4.SS2"]]], ["5", "Robustness and limitations", "S5"], ["6", "Uses for political science research", "S6"], ["7", "Conclusion", "S7"], ["", "Code and citation", "S8"], ["", "References", "bib"]];
-  const links = `<a href="#S4.SS1">Interactive Figure 1</a><a href="${esc(P.code)}">Code</a><a href="#S8">Cite</a>`;
+  const T = {
+    s1: "A news-based forecast should show which report moved it",
+    s2: "Data: eight deadline contracts on one event, and 47 news reports",
+    s3: "Model: news changes the daily chance that the event happens",
+    s31: "Time left and a daily hazard give the deadline probability",
+    s32: "Each report's weight is a product of seven named factors",
+    s33: "One hazard sets the probability of every deadline",
+    s34: "Removing all news measures what news adds",
+    s4: "Results: SignalOS ties the market overall and leads where the event did not happen",
+    s41: "April 30 replay: the calendar, more than news, moved the forecast",
+    s42: "All eight deadlines: SignalOS and Polymarket score almost the same",
+    s5: "Limits: one event, replayed after the outcome was known",
+    s6: "What SignalOS lets political scientists measure",
+    s7: "Conclusion: a transparent baseline, with a prospective test next"
+  };
+  const toc = [["", "Abstract", "abstract"], ["", "Figure 1 (interactive)", "so-fig"], ["1", T.s1, "S1"], ["2", T.s2, "S2"], ["3", T.s3, "S3", [["3.1", T.s31, "S3.SS1"], ["3.2", T.s32, "S3.SS2"], ["3.3", T.s33, "S3.SS3"], ["3.4", T.s34, "S3.SS4"]]], ["4", T.s4, "S4", [["4.1", T.s41, "S4.SS1"], ["4.2", T.s42, "S4.SS2"]]], ["5", T.s5, "S5"], ["6", T.s6, "S6"], ["7", T.s7, "S7"], ["", "Code and citation", "S8"], ["", "References", "bib"]];
+  const links = `<a href="#so-fig">Interactive Figure 1</a><a href="${esc(P.code)}">Code</a><a href="#S8">Cite</a>`;
   return `${axHead({ title: pub.title, desc: pub.line, file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors, date: "2026/12" })}
 <body>
   ${axChrome({ toc, back: ["All papers", "../index.html#section-papers"] })}
   <main class="ax-main">
     ${axFront({ license: esc(P.license), title: pub.title, aff: P.aff, links, abstract: mdCode(P.abstract), keywords: P.keywords })}
 
-    ${axSec("1", "S1", "Introduction", `
-      <p>Political scientists have long tried to anticipate discrete events such as the onset and termination of armed conflict ${cite(4, 5)}. Two benchmarks now frame this work. Forecasting tournaments show that probabilistic judgment about geopolitical questions can be measured and improved ${cite(3)}, and prediction markets aggregate dispersed information into prices that can be read as probabilities ${cite(6)}.</p>
-      <p>Forecasters built on news text raise a problem of interpretation. When a probability moves, a reader needs to know which report moved it and by how much, and whether ten outlets repeating one source were counted as ten observations. A model that cannot answer these questions is hard to audit, to compare with other models, or to replicate.</p>
-      <p>This paper describes SignalOS, a forecasting model built around that requirement, and evaluates it against market prices. It makes three contributions.</p>
+    <figure class="ax-fig so-lead" id="so-fig">
+      <p class="so-fig-h">Figure 1 replays the April 30 contract day by day. Press Play, or drag the slider to a day.</p>
+      <div class="ax-ctl"><button id="so-play" type="button" class="ax-btn">Play</button><button id="so-reset" type="button" class="ax-btn">Reset</button><input id="so-range" class="ax-range" type="range" min="0" max="44" step="1" value="44" aria-label="Select a day between 18 March and 1 May 2026"></div>
+      <div class="ax-read" aria-live="polite"><div><span>Date</span><b id="so-r-date">May 1, 2026</b></div><div><span>Polymarket</span><b id="so-r-mkt" style="color:#8c1515">0.2%</b></div><div><span>SignalOS</span><b id="so-r-sig">1.2%</b></div><div><span>Without news</span><b id="so-r-nn" style="color:#555">1.2%</b></div><div><span>News contribution</span><b id="so-r-news">0.0 pts</b></div></div>
+      <div class="so-svg"></div>
+      <div class="ax-leg"><span><i style="border-color:#8c1515"></i>Polymarket price</span><span><i style="border-color:#000"></i>SignalOS</span><span><i style="border-color:#777;border-top-style:dashed"></i>SignalOS without news</span><span><i style="border-color:#1b559b;border-top-width:7px;opacity:.5"></i>News contribution</span><span>&#9650; report raised the forecast</span><span>&#9660; report lowered it</span><span>&#9675; report got zero weight</span></div>
+      <figcaption><span class="lab">Figure 1:</span>SignalOS against Polymarket on the contract &ldquo;Trump announces end of military operations against Iran by April 30&rdquo;, 18 March to 1 May 2026. No announcement came by 30 April, so the contract resolved NO and the correct forecast was 0%.</figcaption>
+      <dl class="ax-def so-key">
+        <dt>Polymarket price</dt><dd>is the end-of-day price of the contract on Polymarket, a prediction market. A contract pays one dollar if the event happens by the deadline, so a price of 40 cents reads as a 40% probability.</dd>
+        <dt>SignalOS</dt><dd>is the model's probability for the same contract, computed only from reports published up to that day.</dd>
+        <dt>Without news</dt><dd>is the same model with every report removed. It falls only because the time left to the deadline shrinks.</dd>
+        <dt>News contribution</dt><dd>is SignalOS minus the no-news run, in percentage points (panel b). A percentage point is the plain difference between two percentages: 40% to 41% is one point.</dd>
+        <dt>Markers</dt><dd>place each news report on its publication date at the size of its effect.</dd>
+        <dt>Report list</dt><dd>shows the headlines the model had read by the selected day, newest first, each with its effect in points. Reports of the selected day are highlighted; &ldquo;excl.&rdquo; marks a report judged unrelated to the event.</dd>
+      </dl>
+      <p id="so-feed-h" class="so-feed-h"></p>
+      <ol id="so-feed" class="so-feed"></ol>
+      <noscript><p>Figure 1 needs JavaScript. The data are in <a href="../js/signalos-data.js">signalos-data.js</a>.</p></noscript>
+    </figure>
+
+    ${axSec("1", "S1", T.s1, `
+      <p>SignalOS is a model that reads dated news reports and outputs, for each day, the probability that a political event happens before a deadline. Political scientists have long tried to anticipate events such as the start and end of armed conflict ${cite(4, 5)}. Two benchmarks now frame this work: forecasting tournaments, which score people's probability judgments on geopolitical questions ${cite(3)}, and prediction markets, whose prices can be read as probabilities ${cite(6)}.</p>
+      <p>When a news-based forecast moves, a reader needs to know which report moved it, by how much, and whether ten outlets repeating one source were counted ten times. A model that cannot answer these questions is hard to check or to replicate. SignalOS is built to answer them, and this paper scores it against market prices.</p>
       <ul>
-        <li><span class="ax-para-h">An auditable specification.</span>Each report enters through a fixed classification rule and a weight with named factors, so every daily probability decomposes into contributions from dated reports.</li>
-        <li><span class="ax-para-h">A news ablation.</span>Running the same model without news separates the information carried by news from the prior implied by the deadline structure.</li>
-        <li><span class="ax-para-h">A day-level evaluation.</span>The model is scored against a market benchmark on every deadline of one event with the Brier score ${cite(2)}.</li>
+        <li><span class="ax-para-h">Traceable forecasts.</span>Every report enters through a fixed rule and a weight with named factors, so each daily probability splits into the effects of dated reports.</li>
+        <li><span class="ax-para-h">A no-news test.</span>The same model run with all news removed shows how much of the forecast comes from news and how much from the calendar.</li>
+        <li><span class="ax-para-h">A day-by-day score.</span>The model is scored against Polymarket on every day of every deadline with the Brier score ${cite(2)}, defined in Section 4.2.</li>
       </ul>`)}
 
-    ${axSec("2", "S2", "Data", `
-      <p><span class="ax-para-h">Event and contracts.</span>The event is the Polymarket question &ldquo;Trump announces end of military operations against Iran by ...&rdquo;, listed with eight deadlines from 31 March to 30 June 2026. Six deadlines resolved NO. The May 31 and June 30 deadlines resolved YES after the announcement of 1 May 2026. End-of-day prices come from the Polymarket Gamma and CLOB APIs. The evaluation window runs from 18 March 2026 to the resolution of each contract and contains 195 contract-days with a market price.</p>
-      <p><span class="ax-para-h">News corpus.</span>Twelve sources are monitored. The replay window contains 47 records from 15 outlets, among them the Financial Times, The New York Times, the BBC, Al Jazeera and the Atlantic Council. The classifier admitted 37 records and excluded 10 as unrelated to the event. Of the admitted records, 19 changed the April 30 probability and 18 received zero weight. Every record is listed with its effect under Figure 1.</p>`)}
+    ${axSec("2", "S2", T.s2, `
+      <p><span class="ax-para-h">Event and contracts.</span>A deadline contract is a market bet that pays out if an event happens by a set date; its price, from 0 to 100%, is read as the market's probability. The event here is the Polymarket question &ldquo;Trump announces end of military operations against Iran by ...&rdquo;, listed with eight deadlines from 31 March to 30 June 2026. Six deadlines passed without an announcement and resolved NO; the May 31 and June 30 contracts resolved YES after the announcement of 1 May 2026.</p>
+      <p>End-of-day prices come from Polymarket's public APIs. The test window runs from 18 March 2026 to each deadline and holds 195 contract-days, where a contract-day is one contract on one day with a market price.</p>
+      <p><span class="ax-para-h">News reports.</span>The model monitors twelve news feeds. In the test window they carried 47 reports from 15 outlets, among them the Financial Times, The New York Times, the BBC, Al Jazeera and the Atlantic Council. The model kept 37 reports and excluded 10 as unrelated to the event; of the 37, 19 changed the April 30 forecast and 18 received zero weight.</p>`)}
 
-    ${axSec("3", "S3", "Model", `
-      ${axSub("3.1", "S3.SS1", "Event hazard", `
-        <p>Let $\\lambda$ denote the daily hazard of the event: the probability that it occurs on a given day, conditional on not having occurred before ${cite(1)}. With baseline probability $p_0$ and $T$ days to a deadline, the probability that the event occurs by the deadline is</p>
+    ${axSec("3", "S3", T.s3, `
+      ${axSub("3.1", "S3.SS1", T.s31, `
+        <p>The hazard $\\lambda$ is the probability that the event happens on a given day, given that it has not happened yet ${cite(1)}. With a baseline probability $p_0$, fixed before any news is read, and $T$ days left to a deadline, the probability that the event happens by the deadline is</p>
         <div class="ax-eq">$$P(T) = p_0 + (1 - p_0)\\left(1 - e^{-\\lambda T}\\right). \\tag{1}$$</div>
-        <p>The hazard is linear in the aggregate evidence $L$ of the reports available on that day:</p>
-        <div class="ax-eq">$$\\lambda = 0.018 + 0.085\\,L, \\qquad L = \\sum_i w_i. \\tag{2}$$</div>`)}
-      ${axSub("3.2", "S3.SS2", "Evidence weights", `
-        <p>Fixed phrase rules assign each admitted report $i$ a category and a signed magnitude. Its weight is a product of named factors,</p>
+        <p>As $T$ shrinks, $P(T)$ falls toward $p_0$, so a forecast drops as the deadline nears even when no news arrives. The hazard rises with the evidence $L$, the sum of the weights $w_i$ of all reports available that day:</p>
+        <div class="ax-eq">$$\\lambda = 0.018 + 0.085\\,L, \\qquad L = \\sum_i w_i. \\tag{2}$$</div>
+        <p>Here $0.018$ is the daily hazard with no evidence, and $0.085$ sets how much one unit of evidence raises it.</p>`)}
+      ${axSub("3.2", "S3.SS2", T.s32, `
+        <p>A classification rule is a fixed list of phrases that assigns a report to a category, such as negotiation or military escalation, and gives it a signed size. Each kept report $i$ then receives the weight</p>
         <div class="ax-eq">$$w_i = s_i \\, f_i \\, c_i \\, r_i \\, k \\,\\bigl(1 - p_i^{\\text{contra}}\\bigr)\\bigl(1 - p_i^{\\text{corr}}\\bigr), \\qquad r_i = 0.5^{\\,t_i/h}, \\tag{3}$$</div>
         <p>where</p>
         <dl class="ax-def">
-          <dt>$s_i$</dt><dd>is the signed magnitude assigned by the classification rule, positive when the report makes the event more likely;</dd>
+          <dt>$s_i$</dt><dd>is the signed size from the classification rule, positive when the report makes the event more likely and negative when it makes it less likely;</dd>
           <dt>$f_i$</dt><dd>is the weight of the report's category;</dd>
           <dt>$c_i$</dt><dd>is the confidence assigned to the source;</dd>
-          <dt>$r_i$</dt><dd>is recency, with $t_i$ the hours since publication and $h$ the half-life;</dd>
-          <dt>$k$</dt><dd>is the multiplier of the weight profile;</dd>
-          <dt>$p_i^{\\text{contra}}$</dt><dd>is the probability that the report is contradicted by other coverage;</dd>
+          <dt>$r_i$</dt><dd>is recency, which halves every $h$ hours, with $t_i$ the hours since publication and $h$ the half-life;</dd>
+          <dt>$k$</dt><dd>is the multiplier of the weight profile (Section 3.4);</dd>
+          <dt>$p_i^{\\text{contra}}$</dt><dd>is the probability that other coverage contradicts the report;</dd>
           <dt>$p_i^{\\text{corr}}$</dt><dd>is the probability that the report repeats a story already counted.</dd>
         </dl>
-        <p>The last factor discounts repeated coverage, so outlets that reproduce one wire report move the hazard toward the weight of a single observation. Because each factor is stored with the report, the contribution of any report to any daily forecast can be recovered exactly.</p>`)}
-      ${axSub("3.3", "S3.SS3", "Contract probabilities", `
-        <p>The probability of a contract multiplies $P(T)$ by the probability that an end of operations is formally announced and by a factor for the contract's wording. All deadlines share one hazard, so the model cannot price a later deadline below an earlier one. Separately traded contracts carry no such constraint.</p>`)}
-      ${axSub("3.4", "S3.SS4", "News ablation", `
-        <p>The no-news variant sets $L = 0$ on every day and leaves the prior and the deadline structure unchanged. The difference between the full model and the ablation is the contribution of news, reported in panel (b) of Figure 1. Three weight profiles (conservative, balanced, opportunistic) differ in $k$; results use the balanced profile.</p>`)}`)}
+        <p>The last factor keeps outlets that reprint one news-agency story from counting as many independent observations. Each factor is stored with the report, so the effect of any report on any day's forecast can be recovered exactly.</p>`)}
+      ${axSub("3.3", "S3.SS3", T.s33, `
+        <p>A contract's probability is $P(T)$ times two further terms: the probability that an end of operations is formally announced, and a factor for the contract's exact wording. All deadlines share one hazard, so the model never gives a later deadline a lower probability than an earlier one. Market prices of separately traded contracts carry no such constraint.</p>`)}
+      ${axSub("3.4", "S3.SS4", T.s34, `
+        <p>An ablation removes one part of a model to measure what that part contributes. The no-news ablation sets $L = 0$ on every day and keeps everything else, so it changes only with the calendar. The full model minus the ablation is the news contribution shown in panel (b) of Figure 1.</p>
+        <p>A weight profile is a preset value of $k$. The conservative, balanced and opportunistic profiles differ only in $k$; results use the balanced profile.</p>`)}`)}
 
-    ${axSec("4", "S4", "Results", `
-      ${axSub("4.1", "S4.SS1", "Replay of the April 30 contract", `
-        <figure class="ax-fig" id="so-fig">
-          <div class="ax-ctl"><button id="so-play" type="button" class="ax-btn">Play</button><button id="so-reset" type="button" class="ax-btn">Reset</button><input id="so-range" class="ax-range" type="range" min="0" max="44" step="1" value="44" aria-label="Select a day between 18 March and 1 May 2026"></div>
-          <div class="ax-read" aria-live="polite"><div><span>Date</span><b id="so-r-date">May 1, 2026</b></div><div><span>Polymarket</span><b id="so-r-mkt" style="color:#8c1515">0.2%</b></div><div><span>SignalOS</span><b id="so-r-sig">1.2%</b></div><div><span>Without news</span><b id="so-r-nn" style="color:#555">1.2%</b></div><div><span>News contribution</span><b id="so-r-news">0.0 pts</b></div></div>
-          <div class="so-svg"></div>
-          <div class="ax-leg"><span><i style="border-color:#8c1515"></i>Polymarket price</span><span><i style="border-color:#000"></i>SignalOS</span><span><i style="border-color:#777;border-top-style:dashed"></i>SignalOS without news</span><span><i style="border-color:#1b559b;border-top-width:7px;opacity:.5"></i>News contribution</span><span>&#9650; report raised the probability</span><span>&#9660; report lowered it</span><span>&#9675; zero weight</span></div>
-          <p id="so-feed-h" class="so-feed-h"></p>
-          <ol id="so-feed" class="so-feed"></ol>
-          <noscript><p>Figure 1 needs JavaScript. The data are in <a href="../js/signalos-data.js">signalos-data.js</a>.</p></noscript>
-          <figcaption><span class="lab">Figure 1:</span>The April 30 contract, 18 March to 1 May 2026. Panel (a): end-of-day Polymarket price, SignalOS probability, and the no-news ablation. Panel (b): contribution of news, the SignalOS probability minus the ablation, in percentage points; markers place each admitted report on its publication date at its own effect. Press Play to replay the period or select a day; the list shows the reports available to the model on that day, with each report's effect in points. The contract resolved NO.</figcaption>
-        </figure>
-        <p>On 17 April the market priced the April 30 deadline at <code>52.5%</code> while SignalOS gave <code>13.6%</code>. Most of the model's decline, from <code>44.0%</code> on 18 March to <code>1.2%</code> at the deadline, follows from the shrinking horizon in Equation (1). Panel (b) shows that news moved the model by at most <code>1.3</code> points on any day.</p>
+    ${axSec("4", "S4", T.s4, `
+      ${axSub("4.1", "S4.SS1", T.s41, `
+        <p>On 17 April the market priced the April 30 deadline at <code>52.5%</code> while SignalOS gave <code>13.6%</code> (Figure 1). Most of the SignalOS decline, from <code>44.0%</code> on 18 March to <code>1.2%</code> at the deadline, comes from the shrinking time left in Equation (1). News moved the forecast by at most <code>1.3</code> percentage points on any day.</p>
         <p>The largest single effects came from reports on negotiations. &ldquo;Two-week ceasefire agreed, mediated by Pakistan&rdquo; (Al Jazeera, 8 April) and &ldquo;JD Vance arrives in Pakistan for &lsquo;positive&rsquo; peace talks with Iran&rdquo; (Financial Times, 11 April) each raised the probability by <code>1.0</code> point. &ldquo;Oil supply shock intensifies as final Hormuz tankers reach refineries&rdquo; (Financial Times, 13 April) lowered it by <code>1.1</code> points.</p>`)}
-      ${axSub("4.2", "S4.SS2", "Accuracy on all eight deadlines", `
-        ${axTab(1, "Brier score by deadline, averaged over days with a market price. Lower is better; bold marks the better of Polymarket and SignalOS.", `<th>Deadline</th><th>Outcome</th><th class="r">Days</th><th class="r">Polymarket</th><th class="r">SignalOS</th><th class="r">Without news</th>`, rows + `<tr class="mid"><td>Mean of 8</td><td>6 NO, 2 YES</td><td class="r">195</td>${P.mean.map((v) => `<td class="r">${f3(v)}</td>`).join("")}</tr>`)}
-        <p>The Brier score is the mean squared difference between a daily probability and the binary outcome ${cite(2)}; it is <code>0</code> for a perfect forecast and <code>0.25</code> for a constant forecast of 50%. Across the eight deadlines SignalOS and the market are nearly tied, <code>0.073</code> against <code>0.072</code>. SignalOS scores better on all six deadlines that resolved NO, with a mean of <code>0.018</code> against <code>0.046</code>, and worse on the two that resolved YES. On 1 May the June 30 price rose to <code>99.95%</code> while SignalOS reached <code>53.2%</code>.</p>
-        <p>The ablation scores <code>0.074</code> across all eight deadlines and <code>0.068</code> on April 30, the same as the full model on that contract. The advantage on NO deadlines therefore comes from the hazard prior, and news adds about <code>0.001</code> to the mean score.</p>`)}`)}
+      ${axSub("4.2", "S4.SS2", T.s42, `
+        <p>The Brier score is the mean squared difference between a daily probability and the outcome, coded 1 if the event happened and 0 if not ${cite(2)}. It is <code>0</code> for a perfect forecast and <code>0.25</code> for a constant forecast of 50%; lower is better.</p>
+        ${axTab(1, "Brier score by deadline, averaged over the days with a market price. Lower is better; bold marks the better of Polymarket and SignalOS.", `<th>Deadline</th><th>Outcome</th><th class="r">Days</th><th class="r">Polymarket</th><th class="r">SignalOS</th><th class="r">Without news</th>`, rows + `<tr class="mid"><td>Mean of 8</td><td>6 NO, 2 YES</td><td class="r">195</td>${P.mean.map((v) => `<td class="r">${f3(v)}</td>`).join("")}</tr>`)}
+        <p>Across the eight deadlines SignalOS scores <code>0.073</code> and the market <code>0.072</code>. SignalOS is better on all six deadlines that resolved NO, <code>0.018</code> against <code>0.046</code> on average, and worse on the two that resolved YES: on 1 May the June 30 price jumped to <code>99.95%</code> while SignalOS reached <code>53.2%</code>.</p>
+        <p>The no-news ablation scores <code>0.074</code> overall and <code>0.068</code> on April 30, the same as the full model on that contract. The edge on NO deadlines therefore comes from the hazard prior, the probability the model assigns from the calendar alone, and news improves the mean score by about <code>0.001</code>.</p>`)}`)}
 
-    ${axSec("5", "S5", "Robustness and limitations", `
+    ${axSec("5", "S5", T.s5, `
       ${axTab(2, "Checks on the main result.", `<th>Check</th><th>Result</th>`, checks)}
-      <p>The evidence supports a narrow claim: on one event, a transparent hazard model matched the market overall, and its edge on NO deadlines came from the prior. It does not establish that rule-based reading of news outperforms markets in general.</p>`)}
+      <p>The evidence supports a narrow claim. On one event, a transparent hazard model matched the market overall, and its edge on NO deadlines came from the hazard prior. It does not show that rule-based reading of news beats markets in general.</p>`)}
 
-    ${axSec("6", "S6", "Uses for political science research", `
-      <p>SignalOS is designed as a research instrument rather than a trading tool. Its value for research lies in what it makes measurable.</p>
+    ${axSec("6", "S6", T.s6, `
+      <p>SignalOS is built as a research instrument. Four uses follow from its design.</p>
       <ul>
-        <li><span class="ax-para-h">Information content of news.</span>The ablation design applies to any event. The gap between the full model and the no-news run estimates how much forecastable information the monitored press carried, and on which days. In this case the gap was small, which is itself a finding about news and deadline markets.</li>
-        <li><span class="ax-para-h">A transparent baseline.</span>Language-model forecasters are increasingly evaluated against prediction markets. A rule-based model with traceable weights gives such studies a reference whose errors can be inspected report by report.</li>
-        <li><span class="ax-para-h">Source dependence.</span>The redundancy factor $p^{\\text{corr}}$ makes explicit a modeling choice that matters most where many outlets repeat one state-aligned source, a common condition in coverage of authoritarian states.</li>
-        <li><span class="ax-para-h">Event-history analysis.</span>The hazard form in Equation (1) links deadline contracts to the duration models political scientists use for conflict onset and termination ${cite(1)}, so market prices and news can be studied with the same tools.</li>
+        <li><span class="ax-para-h">How much forecastable information news carries.</span>Running any event with and without news estimates how much the monitored press told forecasters, and on which days. Here the gap was small, which is itself a finding about news and deadline markets.</li>
+        <li><span class="ax-para-h">A baseline for language-model forecasters.</span>Studies now score language-model forecasters against prediction markets. A rule-based model with traceable weights gives them a reference whose errors can be checked report by report.</li>
+        <li><span class="ax-para-h">Dependence among sources.</span>The repetition factor $p^{\\text{corr}}$ makes explicit how to count many outlets that relay one source, which matters most where much of the press repeats official statements.</li>
+        <li><span class="ax-para-h">Event-history analysis.</span>Event-history models estimate how long until an event happens and are standard for the onset and end of conflict ${cite(1)}. Equation (1) has the same form, so market prices and news can be studied with tools political scientists already use.</li>
       </ul>`)}
 
-    ${axSec("7", "S7", "Conclusion", `
-      <p>SignalOS turns dated news reports into probabilities for every deadline of a political event, and every change in those probabilities can be traced to a report and a rule. On eight U.S.-Iran deadline contracts it matched Polymarket overall. The no-news ablation showed that its advantage on NO deadlines came from the hazard prior rather than from news. The next step is a prospective test: forecasts frozen before resolution on new events, scored on the same rules, with uncertainty estimated across events.</p>`)}
+    ${axSec("7", "S7", T.s7, `
+      <p>SignalOS turns dated news reports into probabilities for every deadline of a political event, and every change can be traced to a report and a rule. On eight U.S.-Iran deadline contracts it matched Polymarket overall, and the no-news run showed that its edge on NO deadlines came from the hazard prior. The next step is a prospective test: forecasts frozen before the outcome on new events, scored by the same rules, with uncertainty estimated across events.</p>`)}
 
     ${axSec("", "S8", "Code and citation", `
       <p>Code: <a href="${esc(P.code)}">${esc(P.code.replace(/^https:\/\//, ""))}</a>. Figure 1 data: <a href="../js/signalos-data.js">signalos-data.js</a>.</p>
