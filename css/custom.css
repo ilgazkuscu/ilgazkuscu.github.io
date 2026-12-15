@@ -168,3 +168,6 @@
 .hero-news-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hero-news-cta{flex:none;font-weight:700;color:#9ec5fe}
 @media (max-width:576px){.hero-news{font-size:12px}.hero-news-text{white-space:normal;text-align:left}}
+
+/* Mobile: navbar is white, so the brand must be dark */
+@media (max-width:991.98px){.site-navbar .brand,.site-navbar.scrolled .brand{color:#212529!important}}
