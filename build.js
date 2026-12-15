@@ -841,7 +841,7 @@ function datapolPage(A) {
 <body>
   ${axChrome({ toc, back: ["About", "../index.html#section-about"] })}
   <main class="ax-main">
-    ${axFront({ license: esc(A.license), title: A.title, aff: [["DataPol Club", "The George Washington University"]], links: "", abstract: esc(A.summary) })}
+    ${axFront({ license: esc(A.license), title: A.title, aff: [["Ilgaz Kuscu", "Founder, DataPol Club, The George Washington University"]], links: "", abstract: esc(A.summary) })}
     ${A.sections.map((s, i) => axSec(String(i + 1), `S${i + 1}`, esc(s[0]), `<p>${esc(s[1])}</p>${s[2] ? fig(s[2]) : ""}`)).join("\n    ")}
     ${axSec(String(A.sections.length + 1), "Ssrc", "Sources", src)}
   </main>

@@ -721,7 +721,7 @@ window.SITE.datapol = {
       ["Compared with the population", "At its peak, 1968 involved about 20% of the population. The 2026 protests never passed 1%.", 3],
       ["It is fading", "Since the November 5 peak, turnout has halved about once a week. A simple trend line fits the six protest days well.", 4],
       ["Our call", "The 2026 protests did not turn into a labor movement, and they are getting smaller. We do not expect a May 1968, and we expect a return to normal until the presidential election on April 18, 2027."],
-      ["About DataPol Club", "DataPol Club is a student group at The George Washington University, founded by Ilgaz Kuscu, where data science, international relations and history students analyze ongoing crises with public data. GWU students who want to join can write to ilgazkuscu@gmail.com."]
+      ["About DataPol Club", "DataPol Club is a student group at The George Washington University where data science, international relations and history students analyze ongoing crises with public data. Founder: Ilgaz Kuscu. GWU students who want to join can write to ilgazkuscu@gmail.com."]
     ],
     figs: {
       1: ["img/papers/fr-strike.svg", "Share of workers on strike, 1968 and 2026", "Share of workers on strike. 1968 covers the whole labor force; 2026 covers the public sector, the group the unions called out. Sources are printed under the chart."],
