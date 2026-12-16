@@ -266,9 +266,9 @@ window.SITE = {
     { name: "Outside work", tag: "", text: "Piano, chess, golf and strength training." }
   ],
   interests: [
-    { name: "Conflict and Complex Systems", text: "Power laws and Markov chains for how violence is distributed during a war, built on statistical methods from particle physics at CERN." },
-    { name: "Political Behavior from Data", text: "How leaders act on camera and how news moves before political events, measured with computer vision and hazard models." },
-    { name: "Numerical Linear Algebra", text: "Simpler matrix algorithms for photonic accelerators, chips that compute with light, so reprogramming the hardware costs less." }
+    { name: "Conflict and Complex Systems", text: "When does a war change character, and can the data show it? I measure how violence is distributed during a war with power laws and Markov chains, using statistical methods from particle physics at CERN." },
+    { name: "Political Behavior from Data", text: "What do leaders do on camera, and how much does the news reveal before a political event? I measure both with computer vision and hazard models." },
+    { name: "Numerical Linear Algebra", text: "How cheaply can chips that compute with light be reprogrammed? I design simpler matrix algorithms for these photonic accelerators." }
   ],
   research: {
     lead: "I study political behavior that official records miss: what leaders do on camera, how the tail of violence shifts during a war, and how much the news reveals before an event. Each project builds a measurement, tests it against an independent benchmark, and reports where it fails.",
@@ -289,7 +289,7 @@ window.SITE = {
     applyos: { aff: "Independent project", code: "", status: "Piloting with first users at GW." },
     atlas: { aff: "LMU Munich, ATLAS Open Data", code: "https://github.com/ilgazkuscu/CERN-THESIS", status: "Completed November 2024.", img: ["img/projects/atlas-diphoton.png", "Diphoton invariant mass spectrum with signal plus background fit", "Diphoton invariant-mass spectrum from ATLAS Open Data (13 TeV, 10 fb$^{-1}$) after photon identification, transverse-momentum, isolation and pseudorapidity cuts, with a fourth-order polynomial background and a signal-plus-background fit at $m_H = 125$ GeV. The lower panel shows data minus background."] }
   },
-  paperOrder: ["seeing-diplomacy", null, "pact", "signalos", "conflict-power-laws"],
+  paperOrder: ["seeing-diplomacy", "conflict-power-laws", "signalos", null, "pact"],
   portfolioOrder: ["signalos", "atlas", "portwatch", "imf-geopulse", "oasis", "gdp-nowcast", "applyos"],
 
   publications: [
@@ -361,9 +361,9 @@ window.SITE = {
     { year: "2027", icon: "SP", title: "Conference paper accepted", issuer: "Southern Political Science Association", text: "Seeing Diplomacy, with Prof. Cantay Caliskan.", homeText: "Southern Political Science Association" },
     { year: "2026", icon: "IM", title: "IMF GeoPulse capstone", issuer: "GWU Data Science", text: "One of 3 students selected.", homeText: "One of 3 students selected, GWU Data Science" },
     { year: "2026", icon: "UN", title: "United Nations Hackathon", issuer: "Washington, DC", text: "Pitched OASIS, pooled fresh-food routing for Wards 7 and 8." },
-    { year: "2026", icon: "LA", title: "LAI Data Visualization Competition", issuer: "The George Washington University", text: "Found that active donors collect 46% more items per visit across 877 visits.", homeText: "The George Washington University" },
-    { year: "", icon: "AI", title: "AWS Certified AI Practitioner", issuer: "Amazon Web Services", text: "" },
-    { year: "", icon: "CP", title: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", text: "" }
+    { year: "2026", icon: "LA", home: false, title: "LAI Data Visualization Competition", issuer: "The George Washington University", text: "Found that active donors collect 46% more items per visit across 877 visits.", homeText: "The George Washington University" },
+    { year: "", icon: "AI", home: false, title: "AWS Certified AI Practitioner", issuer: "Amazon Web Services", text: "" },
+    { year: "", icon: "CP", home: false, title: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", text: "" }
   ],
 
   // Tech stack row (template: "Trusted By Leading Brands"). icon = devicon class.

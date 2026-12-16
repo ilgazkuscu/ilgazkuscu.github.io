@@ -129,7 +129,7 @@ function home() {
     <div class="container">
       <p class="honors-label">Selected honors</p>
       <ul class="honors-grid">
-        ${(S.honors || []).map((h) => `<li>${h.year ? `<span class="h-year">${esc(h.year)}</span>` : `<span class="h-year">Certified</span>`}<span class="h-title">${esc(h.title)}</span><span class="h-sub">${esc(h.homeText !== undefined ? h.homeText : (h.text || h.issuer))}</span></li>`).join("")}
+        ${(S.honors || []).filter((h) => h.home !== false).map((h) => `<li>${h.year ? `<span class="h-year">${esc(h.year)}</span>` : `<span class="h-year">Certified</span>`}<span class="h-title">${esc(h.title)}</span><span class="h-sub">${esc(h.homeText !== undefined ? h.homeText : (h.text || h.issuer))}</span></li>`).join("")}
       </ul>
     </div>
   </section>`;
