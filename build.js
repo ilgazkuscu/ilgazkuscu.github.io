@@ -69,7 +69,7 @@ function navbar(base) {
       </button>
       <div class="collapse navbar-collapse" id="navbarsExample09">
         <ul class="navbar-nav">
-          ${link("section-home", "Home")}${link("section-research", "Research")}${link("section-papers", "Papers")}${link("section-portfolio", "Projects")}${link("section-resume", "CV")}${link("section-about", "About")}${link("section-contact", "Contact")}
+          ${link("section-home", "Home")}${link("section-research", "Research")}${link("section-papers", "Papers")}${link("section-portfolio", "Projects")}${link("section-resume", "CV")}${link("section-about", "About")}<li class="nav-item"><a class="nav-link" href="${base}p/blog.html">Blog</a></li>${link("section-contact", "Contact")}
         </ul>
       </div>
     </div>
@@ -886,7 +886,91 @@ function datapolPage(A) {
 `;
 }
 
+
+// ---------- Blog ----------
+// Posts are Markdown files in posts/ (YYYY-MM-DD-slug.md) with a title/date/summary header.
+// Files that start with "_" are skipped. S.blogLinks adds entries that live elsewhere on the site.
+function mdInline(t) {
+  return esc(t)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|[^\s):]+)\)/g, '<a href="$2">$1</a>');
+}
+function mdBlock(src) {
+  const out = []; let para = [], list = null, quote = [];
+  const flush = () => {
+    if (para.length) { out.push(`<p>${mdInline(para.join(" "))}</p>`); para = []; }
+    if (list) { out.push(`<${list.tag}>${list.items.map((x) => `<li>${mdInline(x)}</li>`).join("")}</${list.tag}>`); list = null; }
+    if (quote.length) { out.push(`<blockquote><p>${mdInline(quote.join(" "))}</p></blockquote>`); quote = []; }
+  };
+  for (const raw of src.replace(/\r/g, "").split("\n")) {
+    const line = raw.trimEnd(); let m;
+    if (!line.trim()) { flush(); continue; }
+    if ((m = line.match(/^(#{1,3})\s+(.*)$/))) { flush(); const h = Math.min(m[1].length + 1, 4); out.push(`<h${h}>${mdInline(m[2])}</h${h}>`); continue; }
+    if ((m = line.match(/^\s*[-*]\s+(.*)$/))) { if (!list || list.tag !== "ul") { flush(); list = { tag: "ul", items: [] }; } list.items.push(m[1]); continue; }
+    if ((m = line.match(/^\s*\d+[.)]\s+(.*)$/))) { if (!list || list.tag !== "ol") { flush(); list = { tag: "ol", items: [] }; } list.items.push(m[1]); continue; }
+    if ((m = line.match(/^>\s?(.*)$/))) { if (para.length || list) flush(); quote.push(m[1]); continue; }
+    if (list || quote.length) flush();
+    para.push(line.trim());
+  }
+  flush();
+  return out.join("\n      ");
+}
+function readPosts() {
+  if (!fs.existsSync("posts")) return [];
+  return fs.readdirSync("posts").filter((f) => /\.md$/.test(f) && !f.startsWith("_")).map((f) => {
+    const txt = fs.readFileSync(`posts/${f}`, "utf8");
+    const m = txt.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+    const meta = {}; if (m) for (const l of m[1].split("\n")) { const k = l.match(/^(\w+):\s*(.*)$/); if (k) meta[k[1]] = k[2].trim(); }
+    const slug = f.replace(/\.md$/, "").replace(/^\d{4}-\d{2}-\d{2}-/, "");
+    const date = meta.date || (f.match(/^(\d{4}-\d{2}-\d{2})/) || [])[1] || "";
+    return { slug, title: meta.title || slug, date, summary: meta.summary || "", body: m ? m[2] : txt, href: `blog-${slug}.html` };
+  });
+}
+const fmtDate = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? `${["January","February","March","April","May","June","July","August","September","October","November","December"][+m[2] - 1]} ${+m[3]}, ${m[1]}` : (d || ""); };
+const BLOG_CSS = `<style>.bl-list{list-style:none;margin:0;padding:0}.bl-list li{padding:22px 0;border-bottom:1px solid var(--ax-hair)}.bl-list li:first-child{border-top:1px solid var(--ax-hair)}.bl-date{display:block;font-size:14px;color:var(--ax-muted);margin-bottom:4px}.bl-list a{font-size:21px;font-weight:500;color:var(--ax-ink);text-decoration:none}.bl-list a:hover{color:var(--ax-link)}.bl-kind{margin-left:10px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ax-link)}.bl-sum{margin:6px 0 0;color:#333}.bl-post{font-size:17px;line-height:1.75}.bl-post p{margin:0 0 20px}.bl-post h2{font-size:22px;font-weight:700;margin:34px 0 14px}.bl-post h3{font-size:19px;font-weight:700;margin:28px 0 12px}.bl-post ul,.bl-post ol{margin:0 0 20px;padding-left:24px}.bl-post li{margin-bottom:6px}.bl-post blockquote{margin:0 0 20px;padding:2px 0 2px 18px;border-left:3px solid var(--ax-hair);color:#444}.bl-post blockquote p{margin:0}.bl-post a{color:var(--ax-link)}.bl-post code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:#f4f4f2;padding:1px 5px;border-radius:3px}.bl-back{margin-top:44px;padding-top:18px;border-top:1px solid var(--ax-hair)}.bl-back a{color:var(--ax-link);text-decoration:none}</style>`;
+function blogIndexPage(entries) {
+  return `${axHead({ title: "Blog", desc: "Notes and ideas by Ilgaz Kuscu.", file: "blog.html", authors: ["Ilgaz Kuscu"], extraHead: BLOG_CSS })}
+<body>
+  ${axChrome({ back: ["Home", "../index.html"] })}
+  <main class="ax-main">
+    <p class="ax-license">Notes and ideas by Ilgaz Kuscu.</p>
+    <h1 class="ax-title">Blog</h1>
+    <ul class="bl-list">
+      ${entries.map((e) => `<li><span class="bl-date">${esc(fmtDate(e.date))}</span><a href="${esc(e.href)}">${esc(e.title)}</a>${e.kind ? `<span class="bl-kind">${esc(e.kind)}</span>` : ""}${e.summary ? `<p class="bl-sum">${esc(e.summary)}</p>` : ""}</li>`).join("\n      ")}
+    </ul>
+  </main>
+</body>
+</html>
+`;
+}
+function blogPostPage(post) {
+  return `${axHead({ title: post.title, desc: post.summary || post.title, file: post.href, authors: ["Ilgaz Kuscu"], date: post.date, extraHead: BLOG_CSS })}
+<body>
+  ${axChrome({ back: ["Blog", "blog.html"] })}
+  <main class="ax-main">
+    <p class="ax-license">${esc(fmtDate(post.date))} · Ilgaz Kuscu</p>
+    <h1 class="ax-title">${esc(post.title)}</h1>
+    <hr class="ax-rule"><hr class="ax-rule2">
+    <article class="bl-post">
+      ${mdBlock(post.body)}
+    </article>
+    <p class="bl-back"><a href="blog.html">‹ All posts</a></p>
+  </main>
+</body>
+</html>
+`;
+}
+
 fs.writeFileSync("index.html", home());
+{
+  const posts = readPosts();
+  const entries = [...posts, ...(S.blogLinks || [])].sort((x, y) => (y.date || "").localeCompare(x.date || ""));
+  fs.mkdirSync("p", { recursive: true });
+  fs.writeFileSync("p/blog.html", blogIndexPage(entries));
+  for (const post of posts) fs.writeFileSync(`p/${post.href}`, blogPostPage(post));
+}
 if (S.datapol && S.datapol.france) { fs.mkdirSync("p", { recursive: true }); fs.writeFileSync("p/datapol-france.html", datapolPage(S.datapol.france)); }
 fs.mkdirSync("p", { recursive: true });
 for (const p of S.projects) fs.writeFileSync(`p/${p.id}.html`, detail(p));

@@ -14,7 +14,7 @@ window.SITE = {
     affiliation: "MS Data Science, The George Washington University",
     heroLines: ["MS Data Science, The George Washington University · BS Physics, LMU Munich", "Founder, GWU DataPol Club"],
     heroWith: "Research with Neil F. Johnson (GWU), Cantay Caliskan (Rochester), Guru Venkataramani and Suresh Subramaniam (GWU ECE)",
-    phdPlan: "In a PhD I want to understand how crises emerge, evolve and affect human behavior, using observable data. Next, I want to use the timing of evacuation orders and summits as natural experiments, to move from correlation to cause.",
+    phdPlan: "Crises, conflict and diplomacy: I want to explain them with math. I measure how a crisis starts, how it grows and how it changes what people do, using data anyone can observe.",
     location: "Washington, DC",
     interests: ["Computational social science", "Conflict and complex systems", "Multimodal machine learning", "Political event forecasting"],
     email: "ilgazkuscu@gmail.com",
@@ -753,3 +753,8 @@ window.SITE.datapol = {
     ]
   }
 };
+
+// Blog entries that live elsewhere on the site. Markdown posts go in posts/.
+window.SITE.blogLinks = [
+  { date: "2026-12-15", title: "France Protests: Why This Is Not May 1968", kind: "DataPol analysis", summary: "Two members of GWU DataPol Club compare the 2026 protests in France with May 1968.", href: "datapol-france.html" }
+];
