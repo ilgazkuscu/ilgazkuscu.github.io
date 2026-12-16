@@ -69,7 +69,7 @@ function navbar(base) {
       </button>
       <div class="collapse navbar-collapse" id="navbarsExample09">
         <ul class="navbar-nav">
-          ${link("section-home", "Home")}${link("section-research", "Research")}${link("section-papers", "Papers")}${link("section-portfolio", "Portfolio")}${link("section-resume", "Resume")}${link("section-about", "About")}${link("section-contact", "Let's Connect")}
+          ${link("section-home", "Home")}${link("section-research", "Research")}${link("section-papers", "Papers")}${link("section-portfolio", "Projects")}${link("section-resume", "CV")}${link("section-about", "About")}${link("section-contact", "Contact")}
         </ul>
       </div>
     </div>
@@ -135,7 +135,7 @@ function home() {
   const cats = S.categories.filter((c) => portfolio.some((x) => x.category === c));
   const portfolioSec = `<section class="site-section" id="section-portfolio">
     <div class="container">
-      <div class="row"><div class="section-heading text-center col-md-12"><h2>Featured <strong>Portfolio</strong></h2></div></div>
+      <div class="row"><div class="section-heading text-center col-md-12"><h2>Selected <strong>Projects</strong></h2></div></div>
       <div class="filters">
         <ul aria-label="Filter the portfolio">
           <li><button type="button" class="active" data-filter="*">All</button></li>
@@ -204,7 +204,7 @@ function home() {
   const resume = `<section class="site-section" id="section-resume">
     <div class="container">
       <div class="row">
-        <div class="col-md-12 mb-5"><div class="section-heading text-center"><h2>My <strong>Resume</strong></h2></div></div>
+        <div class="col-md-12 mb-5"><div class="section-heading text-center"><h2>Education and <strong>Experience</strong></h2></div></div>
         <div class="col-md-6">
           <h2 class="mb-5">Education</h2>
           ${S.education.map((e) => item(e.when, e.degree, e.text, e.org, null, e.logo)).join("")}
@@ -227,7 +227,7 @@ function home() {
             ${(S.community || []).map((x) => `<li><strong>${esc(x.name)}</strong>${x.tag ? ` <span class="community-tag">${esc(x.tag)}</span>` : ""}<br>${esc(x.text)}${x.link ? ` <a class="community-link" href="${esc(x.link[1])}">${esc(x.link[0])} <i class="icon-chevron-right"></i></a>` : ""}</li>`).join("")}
           </ul>
           <p class="mt-4">
-            <a href="#section-contact" class="btn btn-primary px-4 py-2 btn-sm smoothscroll">Let's connect</a>
+            <a href="#section-contact" class="btn btn-primary px-4 py-2 btn-sm smoothscroll">Contact</a>
             <a href="${esc(p.links.cv)}" class="btn btn-secondary px-4 py-2 btn-sm" data-cv>Download CV</a>
           </p>
         </div>
@@ -238,7 +238,7 @@ function home() {
   const contact = `<section class="site-section" id="section-contact">
     <div class="container">
       <div class="row">
-        <div class="col-md-12 mb-5"><div class="section-heading text-center"><h2>Let's <strong>Connect!</strong></h2></div></div>
+        <div class="col-md-12 mb-5"><div class="section-heading text-center"><h2><strong>Contact</strong></h2></div></div>
         <div class="col-md-7 mb-5 mb-md-0">
           <h3 class="mb-5">Write to me</h3>
           <p class="lead">Research collaboration and PhD conversations for Fall 2027.</p>
@@ -258,7 +258,7 @@ function home() {
     </div>
   </section>`;
 
-  return `${head("Ilgaz Kuscu: Research and Portfolio", "Ilgaz (John) Kuscu. Computational social scientist trained in physics. Papers and research on diplomacy, conflict and markets. MS Data Science, George Washington University.", "")}
+  return `${head("Ilgaz Kuscu: Research and Papers", "Ilgaz (John) Kuscu. Computational social scientist trained in physics. Papers and research on diplomacy, conflict and markets. MS Data Science, George Washington University.", "")}
 <body data-bs-spy="scroll" data-bs-target="#pb-navbar" data-bs-offset="200"${S.news ? ' class="has-top-news"' : ""}>
   ${S.news ? `<a class="top-news" href="${esc(S.news.href)}"><span class="top-news-tag">${esc(S.news.tag)}</span><span class="top-news-text">${esc(S.news.text)}</span><span class="top-news-cta">${esc(S.news.cta)} ›</span></a>` : ""}
   ${navbar("")}

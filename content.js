@@ -10,7 +10,7 @@ window.SITE = {
     name: "Ilgaz Kuscu",
     goesBy: "John",
     headline: "Computational social scientist trained in physics",
-    mission: "I build statistical models of conflict and diplomacy, from power laws for the size of violent events to hazard models that turn news into probabilities.",
+    mission: "I study political behavior that official records miss: what leaders do on camera, how the tail of violence shifts during a war, and how much the news reveals before an event.",
     affiliation: "MS Data Science, The George Washington University",
     location: "Washington, DC",
     interests: ["Computational social science", "Conflict and complex systems", "Multimodal machine learning", "Political event forecasting"],
