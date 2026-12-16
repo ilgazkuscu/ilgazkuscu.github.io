@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draft: What is a power law and why is it fundamental for studying conflict | Ilgaz Kuscu</title>
+  <meta name="description" content="Draft. A power law describes events whose frequency falls as a fixed power of their size. Deaths in wars and attacks follow one, and that changes how conflict has to be measured.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Draft: What is a power law and why is it fundamental for studying conflict">
+  <meta property="og:description" content="Draft. A power law describes events whose frequency falls as a fixed power of their size. Deaths in wars and attacks follow one, and that changes how conflict has to be measured.">
+  <meta property="og:url" content="https://ilgazkuscu.github.io/p/blog-what-is-a-power-law.html">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/img/ilgaz-hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Draft: What is a power law and why is it fundamental for studying conflict">
+  <meta name="citation_author" content="Ilgaz Kuscu">
+  <meta name="citation_publication_date" content="2026-12-16">
+  <link rel="me" href="https://orcid.org/0009-0006-0860-7327">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/paper.css"><style>.bl-list{list-style:none;margin:0;padding:0}.bl-list li{padding:22px 0;border-bottom:1px solid var(--ax-hair)}.bl-list li:first-child{border-top:1px solid var(--ax-hair)}.bl-date{display:block;font-size:14px;color:var(--ax-muted);margin-bottom:4px}.bl-list a{font-size:21px;font-weight:500;color:var(--ax-ink);text-decoration:none}.bl-list a:hover{color:var(--ax-link)}.bl-kind{margin-left:10px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ax-link)}.bl-sum{margin:6px 0 0;color:#333}.bl-post{font-size:17px;line-height:1.75}.bl-post p{margin:0 0 20px}.bl-post h2{font-size:22px;font-weight:700;margin:34px 0 14px}.bl-post h3{font-size:19px;font-weight:700;margin:28px 0 12px}.bl-post ul,.bl-post ol{margin:0 0 20px;padding-left:24px}.bl-post li{margin-bottom:6px}.bl-post blockquote{margin:0 0 20px;padding:2px 0 2px 18px;border-left:3px solid var(--ax-hair);color:#444}.bl-post blockquote p{margin:0}.bl-post a{color:var(--ax-link)}.bl-post code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:#f4f4f2;padding:1px 5px;border-radius:3px}.bl-back{margin-top:44px;padding-top:18px;border-top:1px solid var(--ax-hair)}.bl-back a{color:var(--ax-link);text-decoration:none}</style>
+</head>
+<body>
+  <header class="ax-bar"><a class="ax-home" href="../index.html">Ilgaz Kuscu</a><nav class="ax-nav"><a href="blog.html">Blog</a></nav></header>
+  
+  <main class="ax-main">
+    <p class="ax-license">December 16, 2026 · Ilgaz Kuscu</p>
+    <h1 class="ax-title">Draft: What is a power law and why is it fundamental for studying conflict</h1>
+    <hr class="ax-rule"><hr class="ax-rule2">
+    <article class="bl-post">
+      <p><strong>This is a draft.</strong> It explains a method. It contains no results from my own papers.</p>
+      <h3>What a power law is</h3>
+      <p>A power law is a distribution where the frequency of an event falls as a fixed power of its size. In symbols: <code>p(x) ∝ x^(-α)</code>. Here <code>x</code> is the size of an event, for example the number of people killed in one attack, and <code>α</code> (alpha) is the exponent, one number that sets how fast large events become rare.</p>
+      <p>The useful way to read it:</p>
+      <ul><li>Take all events with at least <code>x</code> deaths.</li><li>The share of them with at least <code>2x</code> deaths is <code>2^-(α-1)</code>.</li><li>With α = 2.5 that share is about 35%.</li><li>The share is the same whether <code>x</code> is 10 or 10,000.</li></ul>
+      <p>That last line is why a power law is called scale-free. The same ratio holds at every size.</p>
+      <h3>How it differs from a bell curve</h3>
+      <p>Human height follows a bell curve. Nobody is ten times taller than average, so the average describes a typical person.</p>
+      <p>In a power law the largest event can be thousands of times larger than the typical one. Two consequences follow from the math:</p>
+      <ul><li>If α is below 3, the variance is infinite. The spread never settles as data grows.</li><li>If α is below 2, the mean is infinite too.</li></ul>
+      <p>So for conflict data, &quot;the average attack kills N people&quot; is a weak summary. One new large event can move it.</p>
+      <h3>Why it is fundamental for conflict</h3>
+      <ul><li><strong>Wars follow it.</strong> Lewis Fry Richardson, a physicist, showed in 1948 that the number of wars falls as a power of their death toll [1]. Later work found the same shape for terrorist attacks and for events inside single insurgencies [2] [3].</li><li><strong>Most deaths come from a few events.</strong> The tail holds the harm. A method that describes the typical event misses most of what happened.</li><li><strong>One number tracks the character of a war.</strong> A lower α means a heavier tail, so more of the risk sits in rare, very large events. A higher α means violence is spread over many small events. If α changes over time, the war has changed.</li><li><strong>It gives odds for events larger than any on record.</strong> A fitted tail extends past the data. This is how researchers estimate the probability of a war or attack of a given size [2] [4].</li><li><strong>It connects data to mechanism.</strong> Neil Johnson and coauthors built a model in which armed groups keep merging and breaking apart. It predicts α near 2.5, close to what many insurgencies show [3].</li></ul>
+      <h3>How to fit one correctly</h3>
+      <p>A straight line on a log-log plot is not a test. Many distributions look straight there. The standard method comes from Clauset, Shalizi and Newman [5]:</p>
+      <ol><li>Pick a threshold <code>x_min</code>. The power law is fitted only to events at or above it.</li><li>Estimate α by maximum likelihood: <code>α = 1 + n / Σ ln(x_i / x_min)</code>, where <code>n</code> is the number of events above the threshold.</li><li>Choose the <code>x_min</code> that makes the fitted curve closest to the data. Closeness is the Kolmogorov-Smirnov distance, the largest gap between the two cumulative curves.</li><li>Test the fit. Generate many synthetic datasets from the fitted model and count how often they fit worse than the real data. That share is the p-value.</li><li>Compare against other heavy-tailed shapes such as the lognormal.</li></ol>
+      <h3>Limits</h3>
+      <ul><li>The power law describes the tail only. Events below <code>x_min</code> are left out.</li><li>The tail has few data points, so α carries a wide error bar.</li><li>α depends on <code>x_min</code>. Two periods can be compared only on a shared threshold.</li><li>Death counts are estimates. The UCDP Georeferenced Event Dataset, the standard source for event-level conflict data, reports a best, low and high figure for each event [6].</li></ul>
+      <h3>Where I use it</h3>
+      <p>I use this method in a working paper with Neil F. Johnson on the Israel-Palestine conflict. The results will come with the paper.</p>
+      <h3>Sources</h3>
+      <ol><li>L. F. Richardson, &quot;Variation of the Frequency of Fatal Quarrels with Magnitude&quot;, Journal of the American Statistical Association 43 (1948): <a href="https://doi.org/10.1080/01621459.1948.10483278">doi.org</a></li><li>A. Clauset, M. Young, K. S. Gleditsch, &quot;On the Frequency of Severe Terrorist Events&quot;, Journal of Conflict Resolution 51 (2007): <a href="https://doi.org/10.1177/0022002706296157">doi.org</a></li><li>J. C. Bohorquez, S. Gourley, A. R. Dixon, M. Spagat, N. F. Johnson, &quot;Common ecology quantifies human insurgency&quot;, Nature 462 (2009): <a href="https://doi.org/10.1038/nature08631">doi.org</a></li><li>A. Clauset, &quot;Trends and fluctuations in the severity of interstate wars&quot;, Science Advances 4 (2018): <a href="https://doi.org/10.1126/sciadv.aao3580">doi.org</a></li><li>A. Clauset, C. R. Shalizi, M. E. J. Newman, &quot;Power-Law Distributions in Empirical Data&quot;, SIAM Review 51 (2009): <a href="https://arxiv.org/abs/0706.1062">arxiv.org</a></li><li>Uppsala Conflict Data Program, Georeferenced Event Dataset: <a href="https://ucdp.uu.se/downloads/">ucdp.uu.se</a></li></ol>
+    </article>
+    <p class="bl-back"><a href="blog.html">‹ All posts</a></p>
+  </main>
+</body>
+</html>
