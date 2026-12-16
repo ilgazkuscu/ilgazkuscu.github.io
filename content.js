@@ -608,7 +608,7 @@ window.SITE.paperPages = {
 window.SITE.chapters = ["Motivation", "Method", "Result", "Open questions"];
 window.SITE.decks = {
   "seeing-diplomacy": {
-    cite: "Caliskan and Kuscu, SPSA 2027; Kuscu CV, Dec 2026",
+    cite: "Caliskan and Kuscu, SPSA 2027",
     cover: { title: "Leader behavior on camera can be measured as data", text: "Seeing Diplomacy is a study of how U.S. presidents behave in recorded bilateral meetings with foreign leaders.", meta: "Cantay Caliskan and Ilgaz Kuscu. Accepted, Southern Political Science Association Annual Meeting 2027." },
     slides: [
       { ch: "Motivation", title: "Transcripts miss what leaders show in the room", bullets: ["Summits are studied through speeches, transcripts and statements", "Video records posture, distance and expression, which text leaves out", "So video can add a channel to the study of diplomacy"] },
@@ -619,7 +619,7 @@ window.SITE.decks = {
     ]
   },
   "conflict-power-laws": {
-    cite: "Kuscu and Johnson, in preparation; Kuscu CV, Dec 2026",
+    cite: "Kuscu and Johnson, in preparation",
     cover: { title: "The tail of Israel-Palestine violence steepened over time", text: "This project estimates how the size distribution of violent events changes during one conflict.", meta: "Ilgaz Kuscu and Neil F. Johnson. Event-Size Power Laws and Phase Shifts in Israel-Palestine Conflict. In preparation." },
     slides: [
       { ch: "Motivation", title: "One exponent for a whole war hides calm and escalation", bullets: ["Johnson's fusion-fission model predicts power-law event sizes", "A single exponent averages over regime changes", "So we estimate the exponent as it moves in time"], tex: "P(s) \\propto s^{-\\alpha}", look: "Probability of an event of size $s$; a smaller $\\alpha$ means a heavier tail." },
@@ -650,7 +650,7 @@ window.SITE.decks = {
     ]
   },
   "pact": {
-    cite: "Suvizi, Ramichetty, Dogan, Kuscu, Subramaniam and Venkataramani, under review; Kuscu CV, Dec 2026",
+    cite: "Suvizi, Ramichetty, Dogan, Kuscu, Subramaniam and Venkataramani, under review",
     cover: { title: "Reconfiguring by state saves about 80% latency and energy", text: "PACT is our work on programming photonic accelerators, which compute matrix operations with light.", meta: "Ali Suvizi, Srinija Ramichetty, Ege Dogan, Ilgaz Kuscu, Suresh Subramaniam and Guru Venkataramani. Polytropos: State-Aware Matrix Programming of Photonic Accelerators. Under review. GWU Electrical and Computer Engineering." },
     slides: [
       { ch: "Motivation", title: "Photonic hardware spends time on redundant reconfiguration", bullets: ["Moving from electronic to photonic computing changes the cost model", "Each reconfiguration adds latency and energy", "So operations that repeat a state are wasted"] },
