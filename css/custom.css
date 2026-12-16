@@ -194,3 +194,20 @@ html:has(body.has-top-news){scroll-padding-top:110px}
 .mh-icon:hover{color:#0d6efd!important;border-color:#0d6efd}
 .mh-photo{width:240px;height:240px;object-fit:cover;object-position:center 20%;border-radius:50%;filter:grayscale(1)}
 @media (max-width:768px){.mini-hero{padding:132px 0 48px}.mh-grid{grid-template-columns:1fr;gap:24px}.mh-grid picture{order:-1}.mh-photo{width:120px;height:120px}.mh-name{font-size:34px}.mh-puzzle{font-size:18px}}
+
+/* Hero extras, honors strip, PhD plan, paper tag */
+.mh-aff{line-height:1.7}
+.mh-with{font-size:14px;color:#6c757d;margin:-10px 0 22px;max-width:640px}
+.honors-strip{background:#fff;padding:34px 0 38px;border-bottom:1px solid #eef0f2}
+.honors-strip .container{max-width:1010px}
+.honors-label{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6c757d;margin:0 0 16px}
+.honors-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 40px}
+.honors-grid li{display:flex;flex-direction:column;min-width:0}
+.h-year{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0d6efd}
+.h-title{font-size:16px;font-weight:600;color:#212529;line-height:1.35;margin:2px 0}
+.h-sub{font-size:14px;color:#6c757d;line-height:1.45}
+@media (max-width:768px){.honors-grid{grid-template-columns:1fr 1fr;gap:18px 20px}}
+.phd-plan{margin-top:34px;padding-top:26px;border-top:1px solid #e9ecef}
+.phd-plan h3{font-size:18px;font-weight:700;color:#212529;margin:0 0 10px}
+.phd-plan p{font-size:17px;line-height:1.7;color:#343a40;margin:0}
+.paper-tag{display:inline-block;margin-left:10px;padding:1px 9px;border:1px solid #0d6efd;border-radius:999px;color:#0d6efd;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;vertical-align:1px}

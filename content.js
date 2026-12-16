@@ -12,6 +12,9 @@ window.SITE = {
     headline: "Computational social scientist trained in physics",
     mission: "I study political behavior that official records miss: what leaders do on camera, how the tail of violence shifts during a war, and how much the news reveals before an event.",
     affiliation: "MS Data Science, The George Washington University",
+    heroLines: ["MS Data Science, The George Washington University · BS Physics, LMU Munich", "Founder, GWU DataPol Club"],
+    heroWith: "Research with Neil F. Johnson (GWU), Cantay Caliskan (Rochester), Guru Venkataramani and Suresh Subramaniam (GWU ECE)",
+    phdPlan: "In a PhD I want to understand how crises emerge, evolve and affect human behavior, using observable data. Next, I want to use the timing of evacuation orders and summits as natural experiments, to move from correlation to cause.",
     location: "Washington, DC",
     interests: ["Computational social science", "Conflict and complex systems", "Multimodal machine learning", "Political event forecasting"],
     email: "ilgazkuscu@gmail.com",
@@ -295,7 +298,7 @@ window.SITE = {
       authors: ["Ilgaz Kuscu"],
       title: "SignalOS: An Auditable News-Driven Hazard Model for Political Event Forecasting, Evaluated Against a Prediction Market",
       venue: "", date: "Dec 2026",
-      status: "Preprint", thumb: "signalos", venueLogo: "", cover: "img/logos/signalos.jpg",
+      tag: "Interactive figure", status: "Preprint", thumb: "signalos", venueLogo: "", cover: "img/logos/signalos.jpg",
       line: "A transparent hazard model that traces every forecast change to a dated news report, evaluated against market prices on eight U.S.-Iran deadlines.",
       abstract: "",
       project: "signalos"
@@ -355,10 +358,10 @@ window.SITE = {
   ],
 
   honors: [
-    { year: "2027", icon: "SP", title: "Conference paper accepted", issuer: "Southern Political Science Association", text: "Seeing Diplomacy, with Prof. Cantay Caliskan." },
-    { year: "2026", icon: "IM", title: "IMF GeoPulse capstone", issuer: "GWU Data Science", text: "One of 3 students selected." },
+    { year: "2027", icon: "SP", title: "Conference paper accepted", issuer: "Southern Political Science Association", text: "Seeing Diplomacy, with Prof. Cantay Caliskan.", homeText: "Southern Political Science Association" },
+    { year: "2026", icon: "IM", title: "IMF GeoPulse capstone", issuer: "GWU Data Science", text: "One of 3 students selected.", homeText: "One of 3 students selected, GWU Data Science" },
     { year: "2026", icon: "UN", title: "United Nations Hackathon", issuer: "Washington, DC", text: "Pitched OASIS, pooled fresh-food routing for Wards 7 and 8." },
-    { year: "2026", icon: "LA", title: "LAI Data Visualization Competition", issuer: "The George Washington University", text: "Found that active donors collect 46% more items per visit across 877 visits." },
+    { year: "2026", icon: "LA", title: "LAI Data Visualization Competition", issuer: "The George Washington University", text: "Found that active donors collect 46% more items per visit across 877 visits.", homeText: "The George Washington University" },
     { year: "", icon: "AI", title: "AWS Certified AI Practitioner", issuer: "Amazon Web Services", text: "" },
     { year: "", icon: "CP", title: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", text: "" }
   ],
