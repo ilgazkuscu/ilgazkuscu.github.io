@@ -100,7 +100,7 @@ window.SITE = {
       stack: ["Python", "UCDP GED", "Power-law estimation"]
     },
     {
-      id: "signalos", featured: true, logo: "img/logos/signalos.jpg", logoFit: "contain", logoBg: "#07130f", logoPad: "0",
+      id: "signalos", featured: true, logo: "img/papers/signalos-cover.svg", logoFit: "contain", logoBg: "#fff", logoPad: "4%",
       title: "SignalOS",
       category: "Computational Social Science",
       status: "In progress", period: "Jan 2026 - present",
@@ -295,7 +295,7 @@ window.SITE = {
       authors: ["Ilgaz Kuscu"],
       title: "SignalOS: An Auditable News-Driven Hazard Model for Political Event Forecasting, Evaluated Against a Prediction Market",
       venue: "", date: "Dec 2026",
-      status: "Preprint", thumb: "signalos", venueLogo: "", cover: "img/logos/signalos.jpg",
+      status: "Preprint", thumb: "signalos", venueLogo: "", cover: "img/papers/signalos-cover.svg",
       line: "A transparent hazard model that traces every forecast change to a dated news report, evaluated against market prices on eight U.S.-Iran deadlines.",
       abstract: "",
       project: "signalos"
@@ -630,7 +630,7 @@ window.SITE.decks = {
     ]
   },
   "signalos": {
-    cite: "Kuscu CV, Dec 2026; SignalOS dashboard",
+    cite: "Kuscu, SignalOS working paper, December 2026",
     cover: { title: "SignalOS ties Polymarket across eight U.S.-Iran deadlines", text: "SignalOS is an auditable hazard model that turns dated news reports into probabilities for political events.", meta: "Ilgaz Kuscu, working paper, December 2026." },
     slides: [
       { ch: "Motivation", title: "Outlets that echo one source are not independent evidence", bullets: ["Restricted media often repeat one state-aligned signal", "Counting each copy inflates confidence in one view", "So reports are weighted by how dependent their sources are"] },
