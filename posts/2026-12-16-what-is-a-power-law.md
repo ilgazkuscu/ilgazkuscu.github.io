@@ -1,10 +1,11 @@
 ---
-title: Draft: What is a power law and why is it fundamental for studying conflict
+title: What is a power law and why is it fundamental for studying conflict
 date: 2026-12-16
-summary: Draft. A power law describes events whose frequency falls as a fixed power of their size. Deaths in wars and attacks follow one, and that changes how conflict has to be measured.
+status: draft
+summary: A power law describes events whose frequency falls as a fixed power of their size. Deaths in wars and attacks follow one, and that changes how conflict has to be measured.
 ---
 
-**This is a draft.** It explains a method. It contains no results from my own papers.
+**This post is in progress.** It explains a method. It contains no results from my own papers.
 
 ## What a power law is
 

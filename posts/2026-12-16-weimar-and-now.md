@@ -1,10 +1,11 @@
 ---
-title: Draft: Germany in the 1920s and Germany now
+title: Germany in the 1920s and Germany now
 date: 2026-12-16
-summary: Draft. Who voted for the far right in Germany around 1930 and who votes for it now, with the economy and the demographics of each period.
+status: draft
+summary: Who voted for the far right in Germany around 1930 and who votes for it now, with the economy and the demographics of each period.
 ---
 
-**This is a draft.** I am still checking the numbers and the argument. Every figure links to its source at the end.
+**This post is in progress.** I am still checking the numbers and the argument. Every figure links to its source at the end.
 
 This post compares the voters of two periods in Germany: 1928 to 1933, when the NSDAP grew from a fringe party into the largest one, and today, when the AfD leads the national polls. I compare who voted and under what conditions. I do not compare the two parties or their programs. The question is how much of each rise the economy explains. I lay out the evidence on both sides and do not take a side.
 

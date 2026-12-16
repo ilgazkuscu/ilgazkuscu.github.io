@@ -76,7 +76,7 @@ function navbar(base) {
       </button>
       <div class="collapse navbar-collapse justify-content-md-center" id="navbarsExample09">
         <ul class="navbar-nav">
-          ${link("section-home", "Home")}${link("section-research", "Research")}${link("section-papers", "Papers")}${link("section-portfolio", "Projects")}${link("section-resume", "CV")}${link("section-about", "About")}<li class="nav-item"><a class="nav-link" href="${base}p/blog.html">Blog${blogIsNew() ? '<span class="nav-new" title="New posts"><span class="visually-hidden"> (new posts)</span></span>' : ""}</a></li>${link("section-contact", "Contact")}
+          ${link("section-home", "Home")}${link("section-research", "Research")}${link("section-papers", "Papers")}${link("section-portfolio", "Projects")}${link("section-resume", "CV")}${link("section-about", "About")}<li class="nav-item"><a class="nav-link" href="${base}p/blog.html">Blog${blogIsNew() ? '<span class="nav-new">New</span>' : ""}</a></li>${link("section-contact", "Contact")}
         </ul>
       </div>
     </div>
@@ -928,11 +928,11 @@ function readPosts() {
     const meta = {}; if (m) for (const l of m[1].split("\n")) { const k = l.match(/^(\w+):\s*(.*)$/); if (k) meta[k[1]] = k[2].trim(); }
     const slug = f.replace(/\.md$/, "").replace(/^\d{4}-\d{2}-\d{2}-/, "");
     const date = meta.date || (f.match(/^(\d{4}-\d{2}-\d{2})/) || [])[1] || "";
-    return { slug, title: meta.title || slug, date, summary: meta.summary || "", body: m ? m[2] : txt, href: `blog-${slug}.html` };
+    return { slug, title: meta.title || slug, date, summary: meta.summary || "", status: (meta.status || "").toLowerCase(), body: m ? m[2] : txt, href: `blog-${slug}.html` };
   });
 }
 const fmtDate = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? `${["January","February","March","April","May","June","July","August","September","October","November","December"][+m[2] - 1]} ${+m[3]}, ${m[1]}` : (d || ""); };
-const BLOG_CSS = `<style>.bl-list{list-style:none;margin:0;padding:0}.bl-list li{padding:22px 0;border-bottom:1px solid var(--ax-hair)}.bl-list li:first-child{border-top:1px solid var(--ax-hair)}.bl-date{display:block;font-size:14px;color:var(--ax-muted);margin-bottom:4px}.bl-list a{font-size:21px;font-weight:500;color:var(--ax-ink);text-decoration:none}.bl-list a:hover{color:var(--ax-link)}.bl-kind{margin-left:10px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ax-link)}.bl-sum{margin:6px 0 0;color:#333}.bl-post{font-size:17px;line-height:1.75}.bl-post p{margin:0 0 20px}.bl-post h2{font-size:22px;font-weight:700;margin:34px 0 14px}.bl-post h3{font-size:19px;font-weight:700;margin:28px 0 12px}.bl-post ul,.bl-post ol{margin:0 0 20px;padding-left:24px}.bl-post li{margin-bottom:6px}.bl-post blockquote{margin:0 0 20px;padding:2px 0 2px 18px;border-left:3px solid var(--ax-hair);color:#444}.bl-post blockquote p{margin:0}.bl-post a{color:var(--ax-link)}.bl-post code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:#f4f4f2;padding:1px 5px;border-radius:3px}.bl-back{margin-top:44px;padding-top:18px;border-top:1px solid var(--ax-hair)}.bl-back a{color:var(--ax-link);text-decoration:none}</style>`;
+const BLOG_CSS = `<style>.bl-list{list-style:none;margin:0;padding:0}.bl-list li{padding:22px 0;border-bottom:1px solid var(--ax-hair)}.bl-list li:first-child{border-top:1px solid var(--ax-hair)}.bl-date{display:block;font-size:14px;color:var(--ax-muted);margin-bottom:4px}.bl-list a{font-size:21px;font-weight:500;color:var(--ax-ink);text-decoration:none}.bl-list a:hover{color:var(--ax-link)}.bl-kind{margin-left:10px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ax-link)}.bl-wip{display:inline-block;margin-left:10px;padding:1px 8px;border-radius:999px;background:#dc3545;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;vertical-align:3px}.bl-wipline{text-align:center;margin:0 0 6px}.bl-wipline .bl-wip{margin-left:0}.bl-sum{margin:6px 0 0;color:#333}.bl-post{font-size:17px;line-height:1.75}.bl-post p{margin:0 0 20px}.bl-post h2{font-size:22px;font-weight:700;margin:34px 0 14px}.bl-post h3{font-size:19px;font-weight:700;margin:28px 0 12px}.bl-post ul,.bl-post ol{margin:0 0 20px;padding-left:24px}.bl-post li{margin-bottom:6px}.bl-post blockquote{margin:0 0 20px;padding:2px 0 2px 18px;border-left:3px solid var(--ax-hair);color:#444}.bl-post blockquote p{margin:0}.bl-post a{color:var(--ax-link)}.bl-post code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:#f4f4f2;padding:1px 5px;border-radius:3px}.bl-back{margin-top:44px;padding-top:18px;border-top:1px solid var(--ax-hair)}.bl-back a{color:var(--ax-link);text-decoration:none}</style>`;
 function blogIndexPage(entries) {
   return `${axHead({ title: "Blog", desc: "Notes and ideas by Ilgaz Kuscu.", file: "blog.html", authors: ["Ilgaz Kuscu"], extraHead: BLOG_CSS })}
 <body>
@@ -941,7 +941,7 @@ function blogIndexPage(entries) {
     <p class="ax-license">Notes and ideas by Ilgaz Kuscu.</p>
     <h1 class="ax-title">Blog</h1>
     <ul class="bl-list">
-      ${entries.map((e) => `<li><span class="bl-date">${esc(fmtDate(e.date))}</span><a href="${esc(e.href)}">${esc(e.title)}</a>${e.kind ? `<span class="bl-kind">${esc(e.kind)}</span>` : ""}${e.summary ? `<p class="bl-sum">${esc(e.summary)}</p>` : ""}</li>`).join("\n      ")}
+      ${entries.map((e) => `<li><span class="bl-date">${esc(fmtDate(e.date))}</span><a href="${esc(e.href)}">${esc(e.title)}</a>${e.status === "draft" ? `<span class="bl-wip">In progress</span>` : ""}${e.kind ? `<span class="bl-kind">${esc(e.kind)}</span>` : ""}${e.summary ? `<p class="bl-sum">${esc(e.summary)}</p>` : ""}</li>`).join("\n      ")}
     </ul>
   </main>
 </body>
@@ -954,6 +954,7 @@ function blogPostPage(post) {
   ${axChrome({ back: ["Blog", "blog.html"] })}
   <main class="ax-main">
     <p class="ax-license">${esc(fmtDate(post.date))} · Ilgaz Kuscu</p>
+    ${post.status === "draft" ? `<p class="bl-wipline"><span class="bl-wip">In progress</span></p>` : ""}
     <h1 class="ax-title">${esc(post.title)}</h1>
     <hr class="ax-rule"><hr class="ax-rule2">
     <article class="bl-post">
