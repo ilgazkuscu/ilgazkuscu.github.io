@@ -161,7 +161,7 @@ window.SITE = {
       stack: ["Python", "Numerical linear algebra", "Quantization"]
     },
     {
-      id: "atlas", featured: true, badge: "CERN · ATLAS Open Data", logo: "img/projects/atlas-diphoton.png", logoFit: "contain", logoBg: "#fff", logoPad: "5%",
+      id: "atlas", featured: true, badge: "CERN · ATLAS Open Data", logo: "img/logos/cern.png",
       title: "ATLAS Higgs Diphoton Analysis",
       category: "Physics and Computing",
       status: "Completed", period: "Apr 2024 - Nov 2024",
@@ -179,7 +179,7 @@ window.SITE = {
       stack: ["Python", "uproot", "Awkward Array", "NumPy", "matplotlib", "ROOT"]
     },
     {
-      id: "portwatch", featured: true, logo: "img/covers/portwatch.svg", logoFit: "contain", logoBg: "#f4f5f6", logoPad: "0",
+      id: "portwatch", featured: true, logo: "img/logos/portwatch.png", logoFit: "contain", logoBg: "#0e1a2e",
       title: "Trade Disruption Early Warning",
       category: "Forecasting",
       status: "In progress", period: "Sep 2026 - present",
@@ -198,7 +198,7 @@ window.SITE = {
     },
 
     {
-      id: "oasis", featured: false, badge: "United Nations Hackathon", logo: "img/covers/oasis.svg", logoFit: "contain", logoBg: "#f4f5f6", logoPad: "0",
+      id: "oasis", featured: false, badge: "United Nations Hackathon", logo: "img/logos/un.png",
       title: "OASIS, Pooled Fresh-Food Routing",
       category: "Machine Learning",
       status: "Completed", period: "Apr 2026",
@@ -217,7 +217,7 @@ window.SITE = {
     },
 
     {
-      id: "gdp-nowcast", featured: false, badge: "", logo: "img/covers/gdp-nowcast.svg", logoFit: "contain", logoBg: "#f4f5f6", logoPad: "0",
+      id: "gdp-nowcast", featured: false, badge: "", logo: "img/logos/us.png",
       title: "U.S. GDP Nowcasting",
       category: "Forecasting",
       status: "Completed", period: "Aug 2025 - Dec 2025",
@@ -238,7 +238,7 @@ window.SITE = {
 
 
     {
-      id: "imf-geopulse", featured: false, badge: "IMF GeoPulse", logo: "img/covers/geopulse.svg", logoFit: "contain", logoBg: "#f4f5f6", logoPad: "0",
+      id: "imf-geopulse", featured: false, badge: "IMF GeoPulse", logo: "img/logos/imf.png",
       title: "IMF GeoPulse",
       category: "Forecasting",
       status: "Upcoming", period: "Spring 2027",
