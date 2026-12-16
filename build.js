@@ -263,7 +263,6 @@ function home() {
   ${hero}
   ${research}
   ${papers}
-  ${stack}
   ${portfolioSec}
   ${resume}
   ${about}
@@ -499,8 +498,7 @@ function powerLawsPaperPage(pub, P) {
 <body>
   ${axChrome({ toc, back: ["All papers", "../index.html#section-papers"] })}
   <main class="ax-main">
-    ${axFront({ license: esc(P.badge || "Working paper"), title: pub.title, aff: P.aff, links: `<a id="pl-explorer-btn" href="#pl-explorer-msg">Interactive explorer (committee access)</a><button id="pl-manifest-btn" type="button" aria-expanded="false" aria-controls="pl-manifest-box">Export manifest</button>`, absLabel: P.absLabel || "Abstract", abstract: mdCode(P.abstract) })}
-    <p id="pl-explorer-msg" class="pl-explorer-msg" hidden>The password-gated interactive explorer is reserved for committee review and is not linked publicly.</p>
+    ${axFront({ license: esc(P.badge || "Working paper"), title: pub.title, aff: P.aff, links: `<button id="pl-manifest-btn" type="button" aria-expanded="false" aria-controls="pl-manifest-box">Export manifest</button>`, absLabel: P.absLabel || "Abstract", abstract: mdCode(P.abstract) })}
     <div id="pl-manifest-box" class="pl-manifest" hidden></div>
 
     ${axSec("1", "S1", "Data and Estimation", axTab(1, "Data and verification summary.", `<th>Item</th><th>Specification</th>`, dataRows) + `<h3 id="S1.SS1">Estimation</h3>
