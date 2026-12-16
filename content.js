@@ -660,7 +660,7 @@ window.SITE.decks = {
     ]
   },
   "atlas": {
-    cite: "Kuscu CV, Dec 2026; ATLAS Open Data",
+    cite: "Data: ATLAS Open Data, CERN",
     cover: { title: "Our rebuilt ATLAS diphoton analysis runs up to $20\\times$ faster", text: "ATLAS Open Data is CERN's public release of proton collision data from the ATLAS detector.", meta: "Research Assistant, LMU Munich, April to November 2024. Four-person team with the ATLAS Open Data team." },
     slides: [
       { ch: "Motivation", title: "A published analysis should rerun on open data", bullets: ["The 2015 to 2016 Higgs to two photons analysis", "Rebuilt as a transparent workflow that others can rerun"] },
@@ -670,7 +670,7 @@ window.SITE.decks = {
     ]
   },
   "portwatch": {
-    cite: "Kuscu CV, Dec 2026; built on public IMF PortWatch data",
+    cite: "Data: IMF PortWatch, public data",
     cover: { title: "News flags port disruptions with 95% precision", text: "This project extracts port-disruption events from news and matches them to IMF PortWatch records.", meta: "Independent project by Ilgaz Kuscu, September 2026 to present. Built on public IMF PortWatch data." },
     slides: [
       { ch: "Motivation", title: "Import-dependent economies see trade shocks late", bullets: ["Satellite vessel data shows a disruption after it starts", "News often reports it earlier, so news can warn first"] },
@@ -690,7 +690,7 @@ window.SITE.decks = {
     ]
   },
   "gdp-nowcast": {
-    cite: "Kuscu CV, Dec 2026; FRED",
+    cite: "Data: FRED, Federal Reserve Bank of St. Louis",
     cover: { title: "Our model nowcast Q3 2025 U.S. real GDP growth at 2.2%", text: "A nowcast is an estimate of the current quarter's GDP growth made before the official release.", meta: "Ilgaz Kuscu, August to December 2025." },
     slides: [
       { ch: "Motivation", title: "Official GDP arrives weeks after the quarter ends", bullets: ["Monthly indicators arrive earlier", "So they can estimate growth before the release"] },
@@ -699,7 +699,7 @@ window.SITE.decks = {
     ]
   },
   "imf-geopulse": {
-    cite: "Kuscu CV, Dec 2026",
+    cite: "GWU Data Science capstone, Spring 2027",
     cover: { title: "The IMF GeoPulse capstone starts in spring 2027", text: "IMF GeoPulse is a GWU Data Science capstone with the IMF on geopolitical data.", meta: "One of 3 students selected. Spring 2027." },
     slides: [
       { ch: "Method", title: "We apply optimization methods to geopolitical data", bullets: ["Scope set with the project team in spring 2027"] },

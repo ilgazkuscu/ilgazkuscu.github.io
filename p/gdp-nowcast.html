@@ -29,25 +29,25 @@
           <p class="sd-text">Ilgaz Kuscu, August to December 2025.</p>
           <p class="sd-text">The deck covers motivation, method and open questions.</p>
         </div><div class="sd-figure"><picture><source srcset="../img/logos/us.webp" type="image/webp"><img class="cover-full" src="../img/logos/us.png" alt="U.S. GDP Nowcasting" loading="lazy" style=""></picture></div></div>
-        <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; FRED</span><span class="sd-track"><span>Motivation</span><span>Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">1 / 4</span></footer></section><section class="sd-slide" aria-label="Slide 2 of 4">
+        <footer class="sd-foot"><span class="sd-cite">Data: FRED, Federal Reserve Bank of St. Louis</span><span class="sd-track"><span>Motivation</span><span>Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">1 / 4</span></footer></section><section class="sd-slide" aria-label="Slide 2 of 4">
         <h2 class="sd-title">Official GDP arrives weeks after the quarter ends</h2>
         <ul class="sd-bullets"><li>Monthly indicators arrive earlier</li><li>So they can estimate growth before the release</li></ul>
         
         
         
-        <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; FRED</span><span class="sd-track"><span class="on">Motivation</span><span>Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">2 / 4</span></footer></section><section class="sd-slide" aria-label="Slide 3 of 4">
+        <footer class="sd-foot"><span class="sd-cite">Data: FRED, Federal Reserve Bank of St. Louis</span><span class="sd-track"><span class="on">Motivation</span><span>Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">2 / 4</span></footer></section><section class="sd-slide" aria-label="Slide 3 of 4">
         <h2 class="sd-title">An ARIMAX(1,1,1) model on FRED indicators</h2>
         <ul class="sd-bullets"><li>Trained on 2011 to 2024, evaluated out of sample</li><li>Framework supports up to 30 indicators</li></ul>
         <div class="sd-tex" data-tex="\Delta y_t = c + \phi\,\Delta y_{t-1} + \theta\,\varepsilon_{t-1} + \beta^{\top} x_t + \varepsilon_t">\Delta y_t = c + \phi\,\Delta y_{t-1} + \theta\,\varepsilon_{t-1} + \beta^{\top} x_t + \varepsilon_t</div>
         <p class="sd-look">$y$: real GDP; $x_t$: monthly FRED indicators; one autoregressive and one moving-average term.</p>
         
-        <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; FRED</span><span class="sd-track"><span>Motivation</span><span class="on">Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">3 / 4</span></footer></section><section class="sd-slide" aria-label="Slide 4 of 4">
+        <footer class="sd-foot"><span class="sd-cite">Data: FRED, Federal Reserve Bank of St. Louis</span><span class="sd-track"><span>Motivation</span><span class="on">Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">3 / 4</span></footer></section><section class="sd-slide" aria-label="Slide 4 of 4">
         <h2 class="sd-title">One quarter is one data point, so track error over releases</h2>
         <ul class="sd-bullets"><li>The 2.2% nowcast was made before the official release</li><li>Error needs many quarters to judge</li></ul>
         
         
         <p class="sd-link">Code: <a href="https://github.com/ilgazkuscu">github.com/ilgazkuscu</a></p>
-        <footer class="sd-foot"><span class="sd-cite">Kuscu CV, Dec 2026; FRED</span><span class="sd-track"><span>Motivation</span><span>Method</span><span>Result</span><span class="on">Open questions</span></span><span class="sd-page">4 / 4</span></footer></section>
+        <footer class="sd-foot"><span class="sd-cite">Data: FRED, Federal Reserve Bank of St. Louis</span><span class="sd-track"><span>Motivation</span><span>Method</span><span>Result</span><span class="on">Open questions</span></span><span class="sd-page">4 / 4</span></footer></section>
     </div>
     <nav class="sd-nav" aria-label="Slides"><a href="#" data-prev>Previous slide</a><a href="#" data-next>Next slide</a></nav>
   </main>
