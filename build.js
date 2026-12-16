@@ -248,6 +248,7 @@ function home() {
           <h3 class="mb-5">My Contact Details</h3>
           <ul class="site-contact-details">
             <li><span class="text-uppercase">Email</span><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>
+            <li><span class="text-uppercase">Phone</span><a href="tel:+17712411188">+1 (771) 241-1188</a></li>
             <li><span class="text-uppercase">LinkedIn</span><a href="${esc(p.links.linkedin)}">linkedin.com/in/ilgazkuscu</a></li>
             <li><span class="text-uppercase">GitHub</span><a href="${esc(p.links.github)}">github.com/ilgazkuscu</a></li>
             <li><span class="text-uppercase">ORCID</span><a href="${esc(p.links.orcid)}">0009-0006-0860-7327</a></li>
