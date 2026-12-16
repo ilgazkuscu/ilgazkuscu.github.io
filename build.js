@@ -498,6 +498,9 @@ function axFront(o) {
     <hr class="ax-rule"><hr class="ax-rule2">`;
 }
 
+// Background section: the literature a paper builds on, with its own short list of works cited.
+const bgToc = (P) => (P.background ? [["", "Background", "Sbg"]] : []);
+const bgSec = (P) => P.background ? axSec("", "Sbg", "Background", P.background.paras.map((t) => `<p>${esc(t)}</p>`).join("") + `<p class="ax-bgcite">Works cited in this section</p><ol class="ax-bib ax-bgbib">${P.background.refs.map((r) => `<li><span class="k">${esc(r[0])}</span><span>${esc(r[1])}</span></li>`).join("")}</ol>`) : "";
 const axSec = (num, id, title, body) => `<section class="ax-sec" id="${id}"><h2><span>${num}</span>${title}</h2>${body}</section>`;
 const axSub = (num, id, title, body) => `<div id="${id}"><h3><span>${num}</span>${title}</h3>${body}</div>`;
 const axFig = (num, inner, cap) => `<figure class="ax-fig">${inner}<figcaption><span class="lab">Figure ${num}:</span>${cap}</figcaption></figure>`;
@@ -509,7 +512,7 @@ function powerLawsPaperPage(pub, P) {
   const staticFigs = (P.staticFigs || []).map((f, i) => `<figure class="ax-fig"><img src="../${esc(f[0])}" alt="${esc(f[1])}" loading="lazy"><figcaption><span class="lab">Figure ${i + 1}:</span>${mdCode(f[2])}</figcaption></figure>`).join("\n      ");
   const fig3 = P.fig3 ? `<details class="pl-details"><summary>Spatial Coupling Sensitivity (Figure 3)</summary><figure class="ax-fig"><img src="../${esc(P.fig3[0])}" alt="${esc(P.fig3[1])}" loading="lazy"><figcaption><span class="lab">Figure 3:</span>${mdCode(P.fig3[2])}</figcaption></figure></details>` : "";
 
-  const toc = [["", "Abstract", "abstract"], ["1", "Data and estimation", "S1"], ["2", "Causal timeline, spatial footprint and mean-field mechanism", "S2", [["2.1", "No-look-ahead timeline", "S2.SS1"], ["2.2", "Spatial footprint", "S2.SS2"], ["2.3", "Fusion-fission simulator", "S2.SS3"]]], ["3", "Distributions and rolling exponent", "S3"], ["4", "Verification and confounders", "S4"]];
+  const toc = [["", "Abstract", "abstract"], ...bgToc(P), ["1", "Data and estimation", "S1"], ["2", "Causal timeline, spatial footprint and mean-field mechanism", "S2", [["2.1", "No-look-ahead timeline", "S2.SS1"], ["2.2", "Spatial footprint", "S2.SS2"], ["2.3", "Fusion-fission simulator", "S2.SS3"]]], ["3", "Distributions and rolling exponent", "S3"], ["4", "Verification and confounders", "S4"]];
   const dataRows = [["Date range", "2001-08-09 to 2025-12-30"], ["Events", "UCDP GED v26.1, strict: 9,453 events; 7,510 after 7 October 2023; 7,048 in the Gaza Strip"], ["Spatial series", "18 dated Gaza restriction maps, WGS 84 geodesic total 365.01 km&sup2;"], ["Rolling estimate", "797 days, trailing 91-day causal window"], ["Verification", "42 of 42 automated checks; SciPy agreement within 2.80e-14"]].map((r) => `<tr><td>${r[0]}</td><td class="wrap">${r[1]}</td></tr>`).join("");
   return `${axHead({ title: pub.title, desc: pub.line || pub.title, file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors, extraHead: `
   <link rel="stylesheet" href="../css/power-laws.css">
@@ -521,6 +524,7 @@ function powerLawsPaperPage(pub, P) {
     <p id="pl-explorer-msg" class="pl-explorer-msg" hidden>The password-gated interactive explorer is reserved for committee review and is not linked publicly.</p>
     <div id="pl-manifest-box" class="pl-manifest" hidden></div>
 
+    ${bgSec(P)}
     ${axSec("1", "S1", "Data and Estimation", axTab(1, "Data and verification summary.", `<th>Item</th><th>Specification</th>`, dataRows) + `<h3 id="S1.SS1">Estimation</h3>
       <p>Fatalities per event are integers, so we fit a discrete power law to every event at or above a threshold $x_{\\min}$:</p>
       <p>$$P(S=s)=\\frac{s^{-\\alpha}}{\\zeta(\\alpha,x_{\\min})},\\qquad \\zeta(\\alpha,x_{\\min})=\\sum_{k=0}^{\\infty}(k+x_{\\min})^{-\\alpha},\\qquad s\\ge x_{\\min},$$</p>
@@ -706,7 +710,7 @@ function signalosPaperPage(pub, P) {
     s6: "What SignalOS lets political scientists measure",
     s7: "Conclusion: a transparent baseline, with a prospective test next"
   };
-  const toc = [["", "Abstract", "abstract"], ["", "Figure 1 (interactive)", "so-fig"], ["1", T.s1, "S1"], ["2", T.s2, "S2"], ["3", T.s3, "S3", [["3.1", T.s31, "S3.SS1"], ["3.2", T.s32, "S3.SS2"], ["3.3", T.s33, "S3.SS3"], ["3.4", T.s34, "S3.SS4"]]], ["4", T.s4, "S4", [["4.1", T.s41, "S4.SS1"], ["4.2", T.s42, "S4.SS2"]]], ["5", T.s5, "S5"], ["6", T.s6, "S6"], ["7", T.s7, "S7"], ["", "Code and citation", "S8"], ["", "References", "bib"]];
+  const toc = [["", "Abstract", "abstract"], ["", "Figure 1 (interactive)", "so-fig"], ...bgToc(P), ["1", T.s1, "S1"], ["2", T.s2, "S2"], ["3", T.s3, "S3", [["3.1", T.s31, "S3.SS1"], ["3.2", T.s32, "S3.SS2"], ["3.3", T.s33, "S3.SS3"], ["3.4", T.s34, "S3.SS4"]]], ["4", T.s4, "S4", [["4.1", T.s41, "S4.SS1"], ["4.2", T.s42, "S4.SS2"]]], ["5", T.s5, "S5"], ["6", T.s6, "S6"], ["7", T.s7, "S7"], ["", "Code and citation", "S8"], ["", "References", "bib"]];
   const links = `<a href="#so-fig">Interactive Figure 1</a><a href="${esc(P.code)}">Code</a><a href="#S8">Cite</a>`;
   return `${axHead({ title: pub.title, desc: pub.line, file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors, date: "2026/12" })}
 <body>
@@ -734,6 +738,7 @@ function signalosPaperPage(pub, P) {
       <noscript><p>Figure 1 needs JavaScript. The data are in <a href="../js/signalos-data.js">signalos-data.js</a>.</p></noscript>
     </figure>
 
+    ${bgSec(P)}
     ${axSec("1", "S1", T.s1, `
       <p>SignalOS is a model that reads dated news reports and outputs, for each day, the probability that a political event happens before a deadline. Political scientists have long tried to anticipate events such as the start and end of armed conflict ${cite(4, 5)}. Two benchmarks now frame this work: forecasting tournaments, which score people's probability judgments on geopolitical questions ${cite(3)}, and prediction markets, whose prices can be read as probabilities ${cite(6)}.</p>
       <p>When a news-based forecast moves, a reader needs to know which report moved it, by how much, and whether ten outlets repeating one source were counted ten times. A model that cannot answer these questions is hard to check or to replicate. SignalOS is built to answer them, and this paper scores it against market prices.</p>
@@ -830,7 +835,7 @@ function paperPage(pub) {
   for (const im of P.imgs || []) figs.push([`<img class="ax-photo" src="../${esc(im[0])}" alt="${esc(im[1])}" loading="lazy">`, im[2]]);
   if (P.img) figs.push([`<picture><source srcset="../${esc(P.img.replace(/\.(png|jpg)$/, ".webp"))}" type="image/webp"><img class="ax-photo" src="../${esc(P.img)}" alt="${esc(P.imgAlt || "")}"></picture>`, P.imgCap]);
   if (P.fig) figs.push([FIG[P.fig] ? FIG[P.fig]() : art(P.fig), P.figCap]);
-  const toc = [["", "Abstract", "abstract"], ...P.key.map((k, i) => [String(i + 1), k[0], `S${i + 1}`])];
+  const toc = [["", "Abstract", "abstract"], ...bgToc(P), ...P.key.map((k, i) => [String(i + 1), k[0], `S${i + 1}`])];
   const secs = P.key.map((k, i) => axSec(String(i + 1), `S${i + 1}`, esc(k[0]), `<p>${esc(k[1])}</p>`)).join("\n    ");
   const links = [P.pdf ? `<a href="${esc(P.pdf)}">PDF</a>` : ""].filter(Boolean).join("");
   return `${axHead({ title: pub.title, desc: (P.abstract || pub.line || pub.title).slice(0, 240), file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors })}
@@ -839,6 +844,7 @@ function paperPage(pub) {
   <main class="ax-main">
     ${axFront({ license: axStatus(pub, P), title: pub.title, aff: P.aff, links, absLabel: P.absLabel || "Abstract", abstract: P.abstract ? esc(P.abstract) : `<i>${esc(P.absNote || "")}</i>` })}
     ${figs.map((f, j) => axFig(j + 1, f[0], esc(f[1]))).join("")}
+    ${bgSec(P)}
     ${secs}
     ${P.credit ? `<p class="ax-credit"><img src="../${esc(P.credit[0])}" alt="">${esc(P.credit[1])}</p>` : ""}
   </main>

@@ -142,3 +142,7 @@ table.ax-tab{margin:0 auto;border-collapse:collapse;font-family:var(--ax-serif);
 .so-key dt{text-align:left;font-weight:500}
 .ax-langs{display:flex;gap:5px;justify-content:center;margin-top:6px}
 .ax-flag{display:block;border-radius:2px;box-shadow:0 0 0 1px #0000001f}
+/* Background sections: works cited */
+.ax-bgcite{margin:22px 0 10px;font-size:14px;font-weight:600;color:var(--ax-muted)}
+.ax-bgbib li{grid-template-columns:1fr!important;margin:0 0 10px;font-size:14.5px}
+.ax-bgbib .k{display:block;padding-left:0;font-weight:600}
