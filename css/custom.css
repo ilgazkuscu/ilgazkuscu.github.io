@@ -190,7 +190,8 @@ html:has(body.has-top-news){scroll-padding-top:110px}
 .phd-plan{margin-top:34px;padding-top:26px;border-top:1px solid #e9ecef}
 .phd-plan h3{font-size:18px;font-weight:700;color:#212529;margin:0 0 10px}
 .phd-plan p{font-size:17px;line-height:1.7;color:#343a40;margin:0}
-.paper-tag{display:inline-block;margin-left:10px;padding:1px 9px;border:1px solid #0d6efd;border-radius:999px;color:#0d6efd;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;vertical-align:1px}
+.paper-tag{display:inline-block;margin-left:10px;padding:1px 9px;border:1px solid #0d6efd;border-radius:999px;color:#0d6efd;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;vertical-align:1px}
 
 /* Red NEW label on the Blog tab when there are new posts */
 .nav-new{display:inline-block;margin-left:7px;padding:1px 6px;border-radius:4px;background:#fce8e6;color:#c5221f;font-size:11px;font-weight:500;letter-spacing:.01em;text-transform:none;line-height:1.45;vertical-align:.3em}
+.case-study-category,.page-detail .case-study-category{font-size:12px}

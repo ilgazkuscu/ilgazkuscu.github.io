@@ -31,7 +31,6 @@ function head(title, desc, base) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Rezume 3.0.3">
   <title>${esc(title)}</title>
-  <meta name="claude:search" content="A personal research portfolio on the Rezume one-page template: full-height black and white portrait hero, tech stack, filterable project grid with cover art, paper cards, resume, about and contact. Each project has its own page with results. Resembles an academic homepage or online CV.">
   <meta name="description" content="${esc(desc)}">
   <meta name="author" content="Ilgaz Kuscu">
   <link rel="canonical" href="https://ilgazkuscu.github.io/">
@@ -192,7 +191,7 @@ function home() {
       <div class="row">
         ${S.publications.map((x, i) => `<div class="col-lg-6 mb-4">
           <div class="case-study-item" data-aos="fade-up"${i % 2 ? ' data-aos-delay="100"' : ""}>
-            <div class="case-study-image">${x.cover ? `<picture>${/\.svg$/.test(x.cover) ? "" : `<source srcset="${esc(x.cover.replace(/\.(png|jpg)$/, ".webp"))}" type="image/webp">`}<img class="paper-cover" src="${esc(x.cover)}" alt="" loading="lazy"${x.coverPos ? ` style="object-position:${esc(x.coverPos)}"` : ""}></picture>` : art(x.thumb, 200)}${x.venueLogo ? `<img class="venue-logo" src="${esc(x.venueLogo)}" alt="${esc(x.venue)}">` : ""}</div>
+            <div class="case-study-image">${x.cover ? `<picture>${/\.svg$/.test(x.cover) ? "" : `<source srcset="${esc(x.cover.replace(/\.(png|jpg)$/, ".webp"))}" type="image/webp">`}<img class="paper-cover" src="${esc(x.cover)}" alt="${esc(x.title)}" loading="lazy"${x.coverPos ? ` style="object-position:${esc(x.coverPos)}"` : ""}></picture>` : art(x.thumb, 200)}${x.venueLogo ? `<img class="venue-logo" src="${esc(x.venueLogo)}" alt="${esc(x.venue)}">` : ""}</div>
             <div class="case-study-content">
               <span class="case-study-category">${esc(x.kind)}</span>${x.tag ? `<span class="paper-tag">${esc(x.tag)}</span>` : ""}
               <h3>${esc(x.title)}</h3>
@@ -262,7 +261,6 @@ function home() {
           <h3 class="mb-5">My Contact Details</h3>
           <ul class="site-contact-details">
             <li><span class="text-uppercase">Email</span><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>
-            <li><span class="text-uppercase">Phone</span><a href="tel:+17712411188">+1 (771) 241-1188</a></li>
             <li><span class="text-uppercase">LinkedIn</span><a href="${esc(p.links.linkedin)}">linkedin.com/in/ilgazkuscu</a></li>
             <li><span class="text-uppercase">GitHub</span><a href="${esc(p.links.github)}">github.com/ilgazkuscu</a></li>
             <li><span class="text-uppercase">ORCID</span><a href="${esc(p.links.orcid)}">0009-0006-0860-7327</a></li>
