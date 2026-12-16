@@ -87,7 +87,7 @@ function footer(base) {
     <div class="container">
       <div class="row mb-5">
         <p class="col-12 text-center">
-          Copyright &copy; <span class="js-year">${new Date().getFullYear()}</span> All rights reserved | This template is made with <i class="icon-heart text-danger" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank" class="text-primary">Colorlib</a>
+          Copyright &copy; <span class="js-year">${new Date().getFullYear()}</span> Ilgaz Kuscu
         </p>
       </div>
       <div class="row mb-5">
