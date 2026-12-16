@@ -113,7 +113,6 @@ function home() {
           <h1 class="site-heading">Hello, I'm <strong class="d-block">${esc(p.name)}</strong></h1>
           <strong class="d-block text-white text-uppercase letter-spacing">${esc(p.headline)}</strong>
           <p class="hero-cta mt-4 mb-0"><a href="#section-papers" class="btn btn-primary px-4 py-2 smoothscroll">Papers</a> <a href="${esc(p.links.cv)}" class="btn btn-outline-light px-4 py-2" data-cv>CV</a></p>
-          ${S.news ? `<p class="mt-4 mb-0"><a class="hero-news" href="${esc(S.news.href)}"><span class="hero-news-tag">${esc(S.news.tag)}</span><span class="hero-news-text">${esc(S.news.text)}</span><span class="hero-news-cta">${esc(S.news.cta)} ›</span></a></p>` : ""}
         </div>
       </div>
     </div>
@@ -257,7 +256,8 @@ function home() {
   </section>`;
 
   return `${head("Ilgaz Kuscu: Research and Portfolio", "Ilgaz (John) Kuscu. Computational social scientist trained in physics. Papers and research on diplomacy, conflict and markets. MS Data Science, George Washington University.", "")}
-<body data-bs-spy="scroll" data-bs-target="#pb-navbar" data-bs-offset="200">
+<body data-bs-spy="scroll" data-bs-target="#pb-navbar" data-bs-offset="200"${S.news ? ' class="has-top-news"' : ""}>
+  ${S.news ? `<a class="top-news" href="${esc(S.news.href)}"><span class="top-news-tag">${esc(S.news.tag)}</span><span class="top-news-text">${esc(S.news.text)}</span><span class="top-news-cta">${esc(S.news.cta)} ›</span></a>` : ""}
   ${navbar("")}
   <main id="main-content">
   ${hero}
@@ -491,7 +491,7 @@ function powerLawsPaperPage(pub, P) {
   const staticFigs = (P.staticFigs || []).map((f, i) => `<figure class="ax-fig"><img src="../${esc(f[0])}" alt="${esc(f[1])}" loading="lazy"><figcaption><span class="lab">Figure ${i + 1}:</span>${mdCode(f[2])}</figcaption></figure>`).join("\n      ");
   const fig3 = P.fig3 ? `<details class="pl-details"><summary>Spatial Coupling Sensitivity (Figure 3)</summary><figure class="ax-fig"><img src="../${esc(P.fig3[0])}" alt="${esc(P.fig3[1])}" loading="lazy"><figcaption><span class="lab">Figure 3:</span>${mdCode(P.fig3[2])}</figcaption></figure></details>` : "";
 
-  const toc = [["", "Abstract", "abstract"], ["1", "Data", "S1"], ["2", "Causal timeline, spatial footprint and mean-field mechanism", "S2", [["2.1", "No-look-ahead timeline", "S2.SS1"], ["2.2", "Spatial footprint", "S2.SS2"], ["2.3", "Fusion-fission simulator", "S2.SS3"]]], ["3", "Distributions and rolling exponent", "S3"], ["4", "Verification and confounders", "S4"]];
+  const toc = [["", "Abstract", "abstract"], ["1", "Data and estimation", "S1"], ["2", "Causal timeline, spatial footprint and mean-field mechanism", "S2", [["2.1", "No-look-ahead timeline", "S2.SS1"], ["2.2", "Spatial footprint", "S2.SS2"], ["2.3", "Fusion-fission simulator", "S2.SS3"]]], ["3", "Distributions and rolling exponent", "S3"], ["4", "Verification and confounders", "S4"]];
   const dataRows = [["Date range", "2001-08-09 to 2025-12-30"], ["Events", "UCDP GED v26.1, strict: 9,453 events; 7,510 after 7 October 2023; 7,048 in the Gaza Strip"], ["Spatial series", "18 dated Gaza restriction maps, WGS 84 geodesic total 365.01 km&sup2;"], ["Rolling estimate", "797 days, trailing 91-day causal window"], ["Verification", "42 of 42 automated checks; SciPy agreement within 2.80e-14"]].map((r) => `<tr><td>${r[0]}</td><td class="wrap">${r[1]}</td></tr>`).join("");
   return `${axHead({ title: pub.title, desc: pub.line || pub.title, file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors, extraHead: `
   <link rel="stylesheet" href="../css/power-laws.css">
@@ -503,7 +503,16 @@ function powerLawsPaperPage(pub, P) {
     <p id="pl-explorer-msg" class="pl-explorer-msg" hidden>The password-gated interactive explorer is reserved for committee review and is not linked publicly.</p>
     <div id="pl-manifest-box" class="pl-manifest" hidden></div>
 
-    ${axSec("1", "S1", "Data", axTab(1, "Data and verification summary.", `<th>Item</th><th>Specification</th>`, dataRows))}
+    ${axSec("1", "S1", "Data and Estimation", axTab(1, "Data and verification summary.", `<th>Item</th><th>Specification</th>`, dataRows) + `<h3 id="S1.SS1">Estimation</h3>
+      <p>Fatalities per event are integers, so we fit a discrete power law to every event at or above a threshold $x_{\\min}$:</p>
+      <p>$$P(S=s)=\\frac{s^{-\\alpha}}{\\zeta(\\alpha,x_{\\min})},\\qquad \\zeta(\\alpha,x_{\\min})=\\sum_{k=0}^{\\infty}(k+x_{\\min})^{-\\alpha},\\qquad s\\ge x_{\\min},$$</p>
+      <p>where $\\zeta(\\alpha,x_{\\min})$ is the Hurwitz zeta function, the normalizing constant. For $n$ tail events the log-likelihood is</p>
+      <p>$$\\ell(\\alpha)=-n\\ln\\zeta(\\alpha,x_{\\min})-\\alpha\\sum_{i=1}^{n}\\ln s_i .$$</p>
+      <p>Setting $\\ell'(\\alpha)=0$ gives the estimating equation</p>
+      <p>$$\\frac{\\zeta'(\\alpha,x_{\\min})}{\\zeta(\\alpha,x_{\\min})}=-\\frac{1}{n}\\sum_{i=1}^{n}\\ln s_i ,$$</p>
+      <p>which has no closed form and is solved numerically. The standard error comes from the Fisher information, $\\mathrm{SE}(\\hat\\alpha)=\\big[n\\,\\tfrac{d^2}{d\\alpha^2}\\ln\\zeta(\\alpha,x_{\\min})\\big]^{-1/2}$ at $\\hat\\alpha$.</p>
+      <p>The threshold $x_{\\min}$ is the value that minimizes the Kolmogorov-Smirnov distance $D=\\max_{s\\ge x_{\\min}}|F_n(s)-F(s;\\hat\\alpha)|$ between the empirical and fitted tail distributions. The goodness-of-fit $p$ is the share of synthetic datasets drawn from the fitted model whose distance exceeds the observed $D$, following Clauset, Shalizi and Newman (2009).</p>
+      <p>Because $\\hat\\alpha$ depends on $x_{\\min}$, we compare periods two ways: each at its own selected threshold, and both at a shared $x_{\\min}=8$. The two comparisons point in opposite directions, and we report both.</p>`)}
 
     <section class="ax-sec" id="S2">
       <h2><span>2</span>Causal Timeline, Spatial Footprint, and Mean-Field Mechanism</h2>

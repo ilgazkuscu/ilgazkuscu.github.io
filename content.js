@@ -350,8 +350,8 @@ window.SITE = {
   ],
 
   education: [
-    { when: "Expected May 2027", degree: "MS Data Science", org: "The George Washington University", logo: "", text: "Financial Advisor, GWU Data Science Association. Founder, DataPol Club." },
-    { when: "Completed Nov 2024", degree: "BS Physics", org: "Ludwig Maximilian University of Munich", logo: "", text: "Research on ATLAS Open Data (CERN): rebuilt the Higgs diphoton analysis." }
+    { when: "Expected May 2027", degree: "MS Data Science", org: "The George Washington University", logo: "", text: "Coursework: Algorithm Design, Machine Learning, Data Mining, Network Data Science. Financial Advisor, GWU Data Science Association. Founder, DataPol Club." },
+    { when: "Completed Nov 2024", degree: "BS Physics", org: "Ludwig Maximilian University of Munich", logo: "", text: "Coursework: Real Analysis, Deep Learning. Research on ATLAS Open Data (CERN): rebuilt the Higgs diphoton analysis." }
   ],
 
   honors: [
