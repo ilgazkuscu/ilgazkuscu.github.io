@@ -14,7 +14,7 @@ window.SITE = {
     affiliation: "MS Data Science, The George Washington University",
     heroLines: ["MS Data Science, The George Washington University · BS Physics, LMU Munich", "Founder, GWU DataPol Club"],
     heroWith: "Research with Neil F. Johnson (GWU), Cantay Caliskan (Rochester), Guru Venkataramani and Suresh Subramaniam (GWU ECE)",
-    phdPlan: "Crises, conflict and diplomacy: I want to explain them with math. I measure how a crisis starts, how it grows and how it changes what people do, using data anyone can observe.",
+    phdPlan: "Crises, conflict and diplomacy: I want to explain them with math. I measure how a crisis starts, how it grows and how it changes what people do, using data anyone can observe: conflict events from the Uppsala Conflict Data Program (UCDP), videos of leaders' meetings, dated news reports and prediction-market prices.",
     location: "Washington, DC",
     interests: ["Computational social science", "Conflict and complex systems", "Multimodal machine learning", "Political event forecasting"],
     email: "ilgazkuscu@gmail.com",
