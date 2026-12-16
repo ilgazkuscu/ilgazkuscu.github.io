@@ -58,6 +58,13 @@ function head(title, desc, base) {
 </head>`;
 }
 
+// Red dot on the Blog tab while the newest blog entry is under 30 days old at build time.
+function blogIsNew() {
+  let dates = (S.blogLinks || []).map((x) => x.date || "");
+  if (fs.existsSync("posts")) dates = dates.concat(fs.readdirSync("posts").filter((f) => /^\d{4}-\d{2}-\d{2}-.*\.md$/.test(f)).map((f) => f.slice(0, 10)));
+  const newest = dates.sort().pop();
+  return !!newest && (Date.now() - new Date(newest).getTime()) < 30 * 864e5;
+}
 function navbar(base) {
   const link = (h, t) => `<li class="nav-item"><a class="nav-link" href="${base ? base + "index.html" : ""}#${h}">${t}</a></li>`;
   return `<a href="#main-content" class="skip-link visually-hidden-focusable">Skip to main content</a>
@@ -69,7 +76,7 @@ function navbar(base) {
       </button>
       <div class="collapse navbar-collapse justify-content-md-center" id="navbarsExample09">
         <ul class="navbar-nav">
-          ${link("section-home", "Home")}${link("section-research", "Research")}${link("section-papers", "Papers")}${link("section-portfolio", "Projects")}${link("section-resume", "CV")}${link("section-about", "About")}<li class="nav-item"><a class="nav-link" href="${base}p/blog.html">Blog</a></li>${link("section-contact", "Contact")}
+          ${link("section-home", "Home")}${link("section-research", "Research")}${link("section-papers", "Papers")}${link("section-portfolio", "Projects")}${link("section-resume", "CV")}${link("section-about", "About")}<li class="nav-item"><a class="nav-link" href="${base}p/blog.html">Blog${blogIsNew() ? '<span class="nav-new" title="New posts"><span class="visually-hidden"> (new posts)</span></span>' : ""}</a></li>${link("section-contact", "Contact")}
         </ul>
       </div>
     </div>
