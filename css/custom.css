@@ -171,33 +171,13 @@
 .top-news-tag{flex:none;color:#0d6efd;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .top-news-text{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .top-news-cta{flex:none;color:#0d6efd;font-weight:600;text-decoration:none}
+.has-top-news .site-navbar:not(.scrolled){margin-top:34px}
+.has-top-news .site-navbar.scrolled{top:34px}
 html:has(body.has-top-news){scroll-padding-top:110px}
 @media (max-width:576px){.top-news{font-size:12px;gap:8px;justify-content:flex-start}}
 .top-news,.top-news *{text-decoration:none!important}
 
-/* Compact academic header: white fixed navbar, tabs beside the name */
-.site-navbar,.site-navbar.scrolled{position:fixed!important;top:0;left:0;right:0;margin:0!important;background:#fff!important;box-shadow:0 1px 3px #00000017;transform:none!important}
-.has-top-news .site-navbar,.has-top-news .site-navbar.scrolled{top:34px}
-.site-navbar .brand,.site-navbar.scrolled .brand{color:#212529!important;margin-right:36px}
-.site-navbar .navbar-nav>li>a{color:#000000b3!important;padding:22px 13px!important;font-size:13px;letter-spacing:.16em}
-.site-navbar .navbar-nav>li>a:hover,.site-navbar .navbar-nav>li.active>a,.site-navbar .navbar-nav>li>a.active{color:#0d6efd!important}
-@media (max-width:991.98px){.site-navbar .navbar-nav>li>a{padding:10px 0!important}}
-.mini-hero{padding:170px 0 72px;background:#fff;border-bottom:1px solid #eef0f2}
-.mh-grid{display:grid;grid-template-columns:1fr 240px;gap:56px;align-items:center;max-width:980px;margin:0 auto}
-.mh-name{font-size:44px;font-weight:800;margin:0 0 6px;color:#212529;letter-spacing:-.01em}
-.mh-role{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#0d6efd;margin:0 0 22px;font-weight:600}
-.mh-puzzle{font-size:21px;line-height:1.5;color:#343a40;margin:0 0 18px;max-width:640px}
-.mh-aff{font-size:15px;color:#6c757d;margin:0 0 22px}
-.mh-links{display:flex;gap:12px;margin:0}
-.mh-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid #dee2e6;border-radius:50%;color:#495057!important;transition:color .15s,border-color .15s}
-.mh-icon svg{width:19px;height:19px}
-.mh-icon:hover{color:#0d6efd!important;border-color:#0d6efd}
-.mh-photo{width:240px;height:240px;object-fit:cover;object-position:center 20%;border-radius:50%;filter:grayscale(1)}
-@media (max-width:768px){.mini-hero{padding:132px 0 48px}.mh-grid{grid-template-columns:1fr;gap:24px}.mh-grid picture{order:-1}.mh-photo{width:120px;height:120px}.mh-name{font-size:34px}.mh-puzzle{font-size:18px}}
-
 /* Hero extras, honors strip, PhD plan, paper tag */
-.mh-aff{line-height:1.7}
-.mh-with{font-size:14px;color:#6c757d;margin:-10px 0 22px;max-width:640px}
 .honors-strip{background:#fff;padding:34px 0 38px;border-bottom:1px solid #eef0f2}
 .honors-strip .container{max-width:1010px}
 .honors-label{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6c757d;margin:0 0 16px}

@@ -67,7 +67,7 @@ function navbar(base) {
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample09" aria-controls="navbarsExample09" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <div class="collapse navbar-collapse" id="navbarsExample09">
+      <div class="collapse navbar-collapse justify-content-md-center" id="navbarsExample09">
         <ul class="navbar-nav">
           ${link("section-home", "Home")}${link("section-research", "Research")}${link("section-papers", "Papers")}${link("section-portfolio", "Projects")}${link("section-resume", "CV")}${link("section-about", "About")}<li class="nav-item"><a class="nav-link" href="${base}p/blog.html">Blog</a></li>${link("section-contact", "Contact")}
         </ul>
@@ -106,18 +106,14 @@ const sectionHeading = (light, bold, mb = "mb-5") => `<div class="row ${mb}"><di
 // ---------- index.html ----------
 function home() {
   const p = S.person;
-  const hero = `<section class="mini-hero" id="section-home">
+  const hero = `<section class="site-hero" style="background-image: url('img/ilgaz-hero.jpg'); background-image: image-set('img/ilgaz-hero.webp' type('image/webp'), 'img/ilgaz-hero.jpg' type('image/jpeg'));" id="section-home">
     <div class="container">
-      <div class="mh-grid">
-        <div>
-          <h1 class="mh-name">${esc(p.name)}</h1>
-          <p class="mh-role">${esc(p.headline)}</p>
-          <p class="mh-puzzle">${esc(p.mission)}</p>
-          <p class="mh-aff">${p.heroLines.map(esc).join("<br>")}</p>
-          <p class="mh-with">${esc(p.heroWith)}</p>
-          <p class="mh-links"><a class="mh-icon" href="${esc(p.links.cv)}" aria-label="CV" title="CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></a><a class="mh-icon" href="#section-papers" aria-label="Papers" title="Papers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></a><a class="mh-icon" href="${esc(p.links.orcid)}" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><text x="12" y="16" text-anchor="middle" font-family="Arial" font-weight="700" font-size="10" fill="#fff">iD</text></svg></a><a class="mh-icon" href="${esc(p.links.github)}" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a><a class="mh-icon" href="mailto:${esc(p.email)}" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a></p>
+      <div class="row intro-text align-items-center justify-content-center">
+        <div class="col-md-10 text-center pt-5">
+          <h1 class="site-heading">Hello, I'm <strong class="d-block">${esc(p.name)}</strong></h1>
+          <strong class="d-block text-white text-uppercase letter-spacing">${esc(p.headline)}</strong>
+          <p class="hero-cta mt-4 mb-0"><a href="#section-papers" class="btn btn-primary px-4 py-2 smoothscroll">Papers</a> <a href="${esc(p.links.cv)}" class="btn btn-outline-light px-4 py-2" data-cv>CV</a></p>
         </div>
-        <picture><source srcset="${esc(p.photo.webp)}" type="image/webp"><img class="mh-photo" src="${esc(p.photo.jpg)}" alt="${esc(p.name)}" width="240" height="240"></picture>
       </div>
     </div>
   </section>`;
