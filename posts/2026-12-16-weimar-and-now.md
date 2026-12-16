@@ -6,7 +6,7 @@ summary: Draft. Who voted for the far right in Germany around 1930 and who votes
 
 **This is a draft.** I am still checking the numbers and the argument. Every figure links to its source at the end.
 
-This post compares the voters of two periods in Germany: 1928 to 1933, when the NSDAP grew from a fringe party into the largest one, and today, when the AfD leads the national polls. I compare who voted and under what conditions. I do not compare the two parties or their programs. My claim is that "the money ran out" explains the first period much better than the second.
+This post compares the voters of two periods in Germany: 1928 to 1933, when the NSDAP grew from a fringe party into the largest one, and today, when the AfD leads the national polls. I compare who voted and under what conditions. I do not compare the two parties or their programs. The question is how much of each rise the economy explains. I lay out the evidence on both sides and do not take a side.
 
 ## What happened then
 
@@ -15,7 +15,7 @@ This post compares the voters of two periods in Germany: 1928 to 1933, when the 
 - Registered unemployment rose from about 1.9 million in 1929 to about 5.6 million in 1932 [3].
 - The NSDAP reached 18.3% in 1930 and about 37% in July 1932 [1].
 
-A lost war and a humiliating treaty were not enough on their own. The vote moved when the economy collapsed. The bpb, the German federal agency for civic education, puts it this way: the crisis did not cause the dictatorship, but it helped make it possible and sped it up [4].
+The lost war and the treaty came years before the vote moved. The vote moved after the economy collapsed. The bpb, the German federal agency for civic education, puts it this way: the crisis did not cause the dictatorship, but it helped make it possible and sped it up [4].
 
 ## What is happening now
 
@@ -25,7 +25,7 @@ A lost war and a humiliating treaty were not enough on their own. The vote moved
 - GDP grew 0.2% in 2025. The economy is stagnating, it is not collapsing [8].
 - Manufacturing produced 19.9% of German gross value added in 2024, against an EU average of about 15.8% [9].
 
-Germany did not lose a war. It is still the largest economy in the EU, and its manufacturing share is above the EU average. Volkswagen will cut more than 35,000 jobs in Germany by 2030, and that is a serious problem for the regions around its plants [10]. It is not 1932.
+Germany is still the largest economy in the EU, and its manufacturing share is above the EU average. Volkswagen will cut more than 35,000 jobs in Germany by 2030, which weighs on the regions around its plants [10].
 
 ## Demographics then and now
 
@@ -34,7 +34,7 @@ Germany did not lose a war. It is still the largest economy in the EU, and its m
 - Foreign citizens: 756,760 in the 1933 census, about 1.2% of the population [13].
 - Today 21.8 million people have an immigration history, more than a quarter of the population. Destatis counts a person in this group if they or both of their parents immigrated [14].
 
-The minority that the NSDAP made its target was under 1% of the country. Size was never the reason. Today the group at the center of the debate is far larger, and the debate is about immigration policy. These are different situations, and I do not treat them as the same.
+The Jewish minority was under 1% of the country in 1925. Today the population with an immigration history is more than a quarter. The two situations differ in size and in kind, and the numbers are here for scale only.
 
 ## Who voted then and who votes now
 
@@ -53,24 +53,23 @@ In the federal election of 2025:
 
 The two electorates are built differently. The NSDAP was weakest among workers and the unemployed, and the AfD is strongest there.
 
-## Why I do not accept "the money ran out"
+## What speaks against an economic explanation today
 
-In 1932 about 5.6 million people were registered as unemployed, and unemployment benefits had been cut [3]. Today the rate is 6.2%. If hardship in the whole country produced a turn to the right, the AfD should be weak. It is at a record high.
+- In 1932 about 5.6 million people were registered as unemployed, and unemployment benefits had been cut [3]. Today the rate is 6.2% [7].
+- AfD support reached a record high without an economic collapse [5].
+- Voters who name migration as the most important problem give the AfD the highest competence to solve it [19].
 
-So the cause has to be somewhere else. Surveys after the 2025 election point to migration: voters who name it as the most important problem give the AfD the highest competence to solve it [19].
+## What speaks for it
 
-## What cuts against my argument
+- The AfD is strongest among people who rate their own economic situation as poor [17].
+- Worry about the economy rose sharply among German voters before the 2025 election [20].
+- Fear of falling moved the Mittelstand in 1930. The car regions face job cuts now [10].
 
-- The country is not poor, but many AfD voters say they are. The party is strongest among people who rate their own situation as poor [17]. My claim holds for the national economy and is weaker for the individual voter.
-- Worry about the economy rose sharply among German voters before the 2025 election [20]. Three years of stagnation count.
-- Fear of falling moved the Mittelstand in 1930. Fear of falling in the car regions may be doing similar work now.
+## What to watch
 
-## What I expect
-
-- A recovery alone will not bring AfD support down, because support rose without a collapse.
-- Defense money will arrive slower than the headlines suggest. The defense budget including the special fund is about 108 billion euros for 2026 and 139.4 billion for 2027 [21]. Rheinmetall's order backlog reached 78.0 billion euros in September 2026, but the company cut its 2026 sales forecast twice because deliveries come years after the orders [22].
-- Defense jobs will not replace car jobs one for one in the same towns before the next federal election.
-- The test of my claim: if the economy grows again in 2027 and 2028 and AfD support stays above 25%, money was never the main cause.
+- Whether AfD support falls if the economy grows again in 2027 and 2028. If it does, that supports the economic explanation. If it stays above 25%, that weakens it.
+- How fast defense spending turns into jobs. The defense budget including the special fund is about 108 billion euros for 2026 and 139.4 billion for 2027 [21]. Rheinmetall's order backlog reached 78.0 billion euros in September 2026, and the company lowered its 2026 sales forecast because deliveries come years after the orders [22].
+- Whether new defense jobs appear in the same towns that lose car jobs.
 
 ## Sources
 
