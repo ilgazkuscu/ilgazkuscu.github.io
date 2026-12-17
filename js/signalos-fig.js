@@ -34,7 +34,7 @@
     el("line", { x1: L, x2: W - Rm, y1: ya(v), y2: ya(v), stroke: v ? "#e3e3e3" : "#000", "stroke-width": v ? 1 : 1 }, g);
     el("text", { x: L - 8, y: ya(v) + 4, "text-anchor": "end", fill: "#333" }, g, v + "%");
   });
-  el("text", { x: 14, y: (A0 + A1) / 2, "text-anchor": "middle", fill: "#333", transform: "rotate(-90 14 " + (A0 + A1) / 2 + ")" }, g, "Probability");
+  el("text", { x: 14, y: (A0 + A1) / 2, "text-anchor": "middle", fill: "#333", transform: "rotate(-90 14 " + (A0 + A1) / 2 + ")" }, g, "Chance of YES");
   el("text", { x: L + 6, y: A0 + 14, fill: "#000", "font-weight": "700" }, g, "(a)");
   // panel (b) grid
   [-1, 0, 1].forEach(function (v) {

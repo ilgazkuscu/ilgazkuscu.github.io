@@ -34,11 +34,13 @@
     <hr class="ax-rule"><hr class="ax-rule2">
 
     <figure class="ax-fig so-lead" id="so-fig">
-      <p class="so-fig-h">Figure 1 replays the April 30 contract day by day. Press Play, or drag the slider to a day.</p>
+      <p class="so-fig-h">Figure 1 asks one question: will Trump announce the end of U.S. military operations against Iran by April 30, 2026? Every percentage below is the chance of YES. Polymarket is the price traders paid, SignalOS is the model. Press Play, or drag the slider to a day, and that day's news headlines appear under the chart.</p>
       <div class="ax-ctl"><button id="so-play" type="button" class="ax-btn">Play</button><button id="so-reset" type="button" class="ax-btn">Reset</button><input id="so-range" class="ax-range" type="range" min="0" max="44" step="1" value="44" aria-label="Select a day between 18 March and 1 May 2026"></div>
-      <div class="ax-read" aria-live="polite"><div><span>Date</span><b id="so-r-date">May 1, 2026</b></div><div><span>Polymarket</span><b id="so-r-mkt" style="color:#8c1515">0.2%</b></div><div><span>SignalOS</span><b id="so-r-sig">1.2%</b></div><div><span>Without news</span><b id="so-r-nn" style="color:#555">1.2%</b></div><div><span>News contribution</span><b id="so-r-news">0.0 pts</b></div></div>
+      <div class="ax-read" aria-live="polite"><div><span>Date</span><b id="so-r-date">May 1, 2026</b></div><div><span>Polymarket, chance of YES</span><b id="so-r-mkt" style="color:#8c1515">0.2%</b></div><div><span>SignalOS, chance of YES</span><b id="so-r-sig">1.2%</b></div><div><span>Without news</span><b id="so-r-nn" style="color:#555">1.2%</b></div><div><span>News contribution</span><b id="so-r-news">0.0 pts</b></div></div>
       <div class="so-svg"></div>
       <div class="ax-leg"><span><i style="border-color:#8c1515"></i>Polymarket price</span><span><i style="border-color:#000"></i>SignalOS</span><span><i style="border-color:#777;border-top-style:dashed"></i>SignalOS without news</span><span><i style="border-color:#1b559b;border-top-width:7px;opacity:.5"></i>News contribution</span><span>&#9650; report raised the forecast</span><span>&#9660; report lowered it</span><span>&#9675; report got zero weight</span></div>
+      <p id="so-feed-h" class="so-feed-h"></p>
+      <ol id="so-feed" class="so-feed"></ol>
       <figcaption><span class="lab">Figure 1:</span>SignalOS against Polymarket on the contract &ldquo;Trump announces end of military operations against Iran by April 30&rdquo;, 18 March to 1 May 2026. No announcement came by 30 April, so the contract resolved NO and the correct forecast was 0%.</figcaption>
       <dl class="ax-def so-key">
         <dt>Polymarket price</dt><dd>is the end-of-day price of the contract on Polymarket, a prediction market. A contract pays one dollar if the event happens by the deadline, so a price of 40 cents reads as a 40% probability.</dd>
@@ -48,8 +50,6 @@
         <dt>Markers</dt><dd>place each news report on its publication date at the size of its effect.</dd>
         <dt>Report list</dt><dd>shows the headlines the model had read by the selected day, newest first, each with its effect in points. Reports of the selected day are highlighted; &ldquo;excl.&rdquo; marks a report judged unrelated to the event.</dd>
       </dl>
-      <p id="so-feed-h" class="so-feed-h"></p>
-      <ol id="so-feed" class="so-feed"></ol>
       <noscript><p>Figure 1 needs JavaScript. The data are in <a href="../js/signalos-data.js">signalos-data.js</a>.</p></noscript>
     </figure>
 
