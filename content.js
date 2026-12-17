@@ -309,7 +309,7 @@ window.SITE = {
       title: "Seeing Diplomacy: Measuring American Presidential Behavior in 3,500 Bilateral Meeting Videos",
       venue: "Southern Political Science Association (SPSA) Annual Meeting", date: "2027",
       status: "Accepted", thumb: "seeing-diplomacy", venueLogo: "img/logos/spsa.png", cover: "img/papers/sd-reagan-hussein.jpg",
-      line: "A computer-vision dataset of about 3,500 bilateral meeting videos and 35,000+ photos of 1,750 world leaders.",
+      line: "A computer-vision dataset built from these meetings, with 35,000+ reference photos of 1,750 world leaders.",
       abstract: "Treats presidential diplomatic video as behavioral data. A multimodal framework combining face recognition, facial emotion analysis, speech transcription and multimodal LLMs measures affect, distance, body language, hierarchy and signals of cooperation and tension, and tests whether they track the state of bilateral relations beyond what leaders say.",
       project: "seeing-diplomacy"
     },
