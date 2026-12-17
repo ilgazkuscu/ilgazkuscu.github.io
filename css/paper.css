@@ -152,3 +152,4 @@ table.ax-tab{margin:0 auto;border-collapse:collapse;font-family:var(--ax-serif);
 .so-update li{margin:2px 0}
 .so-update .up{color:#1b559b;font-weight:700}.so-update .dn{color:#8c1515;font-weight:700}.so-update .z{color:var(--ax-muted)}
 .so-update .u-c{margin:4px 0 0}
+.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}

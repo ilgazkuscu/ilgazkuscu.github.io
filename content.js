@@ -275,7 +275,7 @@ window.SITE = {
     threads: [
       { title: "Faces, not statements", text: "What leaders do on camera when the communiqué says something else, and how the tail of violence moves during a war. Read from 3,500 meeting videos, conflict event logs and evacuation maps.", href: "#section-papers", cta: "Papers" },
       { title: "News as evidence", text: "An auditable hazard model that traces each forecast change to a dated report, discounts repeated coverage, and is evaluated against market prices.", href: "p/paper-signalos.html", cta: "Paper" },
-      { title: "Light, rewired", text: "Light multiplies matrices fast; reprogramming the chip is what costs. Polytropos programs photonic accelerators by hardware state and skips redundant reconfigurations, cutting latency and energy about 80% on target workloads.", href: "p/paper-polytropos.html", cta: "Polytropos" }
+      { title: "Light, rewired", text: "Light multiplies matrices fast; reprogramming the chip is what costs. Polytropos programs photonic accelerators by hardware state and skips redundant reconfigurations, cutting latency and energy up to 80% on target workloads.", href: "p/paper-polytropos.html", cta: "Polytropos" }
     ],
     next: "Next, I want to use the timing of evacuation orders and summits as natural experiments, to move from correlation to cause.",
     tools: "Toolkit: statistics, machine learning, computer vision and LLMs, and the habit of trying to break my own results."
@@ -329,7 +329,7 @@ window.SITE = {
       title: "Polytropos: State-Aware Matrix Programming of Photonic Accelerators",
       venue: "IEEE Computer Architecture Letters (CAL)", date: "",
       status: "Under review", thumb: "pact", venueLogo: "img/logos/ieee.svg", cover: "img/papers/polytropos-cover.jpg", coverPos: "center 55%",
-      line: "Programming photonic accelerators by hardware state, which cuts latency and energy about 80% on target workloads.",
+      line: "Programming photonic accelerators by hardware state, which cuts latency and energy up to 80% on target workloads.",
       abstract: "",
       project: "pact"
     },
@@ -347,8 +347,8 @@ window.SITE = {
 
   experience: [
     { when: "Oct 2026 - present", role: "Graduate Research Assistant", org: "GWU Electrical and Computer Engineering", text: "Optical-domain computing with Profs. Guru Venkataramani and Suresh Subramaniam. Preliminary: up to 80% lower energy and latency for a MIMO algorithm.", project: "pact" },
-    { when: "Jun 2026 - present", role: "Research Assistant (remote)", org: "University of Rochester", text: "With Prof. Cantay Caliskan. Built the image and validation pipelines behind a multimodal study of 3,500 presidential meeting videos, accepted at SPSA 2027.", project: "seeing-diplomacy" },
-    { when: "Jan 2026 - present", role: "Independent researcher, SignalOS", org: "Working paper", text: "Auditable hazard model that turns dated news reports into probabilities for political events; evaluated against prediction-market prices on eight U.S.-Iran deadlines.", project: "signalos" },
+    { when: "Jun 2026 - present", role: "Research Assistant (remote)", org: "University of Rochester", text: "With Prof. Cantay Caliskan. Built the image and validation pipelines for Seeing Diplomacy, accepted at SPSA 2027.", project: "seeing-diplomacy" },
+    { when: "Jan 2026 - present", role: "Independent researcher, SignalOS", org: "Independent", text: "Designed, built and evaluated the model. Working paper, December 2026.", project: "signalos" },
     { when: "Apr 2024 - Nov 2024", role: "Research Assistant", org: "LMU Munich, ATLAS Open Data (CERN)", text: "Rebuilt the 2015-2016 Higgs diphoton analysis: up to 20× faster processing, about 50% more usable data.", project: "atlas" }
   ],
 
