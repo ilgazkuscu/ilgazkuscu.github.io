@@ -123,10 +123,10 @@
         var eff = r[4] === "moved" ? (v > 0 ? "&#9650; raised P(YES) by " : "&#9660; lowered P(YES) by ") + Math.abs(v).toFixed(1) + " pp" : "&#9675; zero weight";
         return '<li><span class="' + cls + '">' + eff + '</span>: ' + esc(r[2]) + ' <em>' + esc(r[1]) + '</em></li>';
       }).join("") + "</ul>";
-      c = first ? "Forecast on the first day of the test window: SignalOS P(YES) = <b>" + pct(f[2]) + "</b>, against " + pct(f[3]) + " from the time left to the deadline alone. Effect of the new reports: " + pts(newsSum) + " pp." : "Forecast update: SignalOS P(YES) " + (ch ? "moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>" : "held at <b>" + pct(f[2]) + "</b>") + ". Effect of the new reports: " + pts(newsSum) + " pp. Effect of one fewer day to the deadline and the decay of older reports: " + pts(rest) + " pp.";
+      c = first ? "Forecast on the first day of the test window: SignalOS P(YES) = <b>" + pct(f[2]) + "</b>, against " + pct(f[3]) + " from the time left to the deadline alone." : "Forecast update: SignalOS P(YES) " + (ch ? "moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>" : "held at <b>" + pct(f[2]) + "</b>") + ". Effect of the new reports: " + pts(newsSum) + " pp. Effect of one fewer day to the deadline and the decay of older reports: " + pts(rest) + " pp.";
     } else {
       h = day + ": no new reports entered the model" + (skip ? "; " + skip + " excluded as unrelated to the event" : "");
-      c = "Forecast update: SignalOS P(YES) moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>. With no new evidence, the change comes from one fewer day to the deadline and the decay of older reports.";
+      c = ch ? "Forecast update: SignalOS P(YES) moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>. With no new evidence, the change comes from one fewer day to the deadline and the decay of older reports." : "Forecast update: SignalOS P(YES) held at <b>" + pct(f[2]) + "</b>. No new evidence arrived.";
     }
     c += " Polymarket P(YES) on the same day: " + pct(f[1]) + ".";
     upd.innerHTML = '<p class="u-h">' + esc(h) + '</p>' + list + '<p class="u-c">' + c + '</p>';
