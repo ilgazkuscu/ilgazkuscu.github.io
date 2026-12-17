@@ -127,7 +127,7 @@
         var eff = r[4] === "moved" ? (v > 0 ? "&#9650; raised P(YES) by " : "&#9660; lowered P(YES) by ") + Math.abs(v).toFixed(1) + " pts" : "&#9675; no effect";
         return '<li><span class="' + cls + '">' + eff + '</span>: ' + esc(r[2]) + ' <em>' + esc(r[1]) + '</em></li>';
       }).join("") + "</ul>";
-      c = "Conclusion: SignalOS moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>. News added " + pts(newsSum) + " pts; less time to the deadline and older reports losing weight added " + pts(rest) + " pts.";
+      c = "Conclusion: SignalOS " + (ch ? "moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>" : "held at <b>" + pct(f[2]) + "</b>") + ". These reports: " + pts(newsSum) + " pts. Less time to the deadline and older reports losing weight: " + pts(rest) + " pts.";
     } else {
       h = "No new reports on " + day + (skip ? " (" + skip + " unrelated left out)" : "");
       c = "Conclusion: SignalOS moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>, only because less time remains before the deadline and older reports lose weight.";
