@@ -327,7 +327,7 @@ window.SITE = {
       kind: "Research paper",
       authors: ["Ali Suvizi", "Srinija Ramichetty", "Ege Dogan", "Ilgaz Kuscu", "Suresh Subramaniam", "Guru Venkataramani"],
       title: "Polytropos: State-Aware Matrix Programming of Photonic Accelerators",
-      venue: "IEEE Computer Architecture Letters (CAL)", date: "",
+      venue: "IEEE Computer Architecture Letters (CAL)", date: "Dec 2026",
       status: "Under review", thumb: "pact", venueLogo: "img/logos/ieee.svg", cover: "img/papers/polytropos-cover.jpg", coverPos: "center 55%",
       line: "Programming photonic accelerators by hardware state, which cuts latency and energy up to 80% on target workloads.",
       abstract: "",
