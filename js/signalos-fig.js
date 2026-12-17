@@ -112,11 +112,7 @@
     var today = R.filter(function (r) { return r[0] === f[0]; });
     var used = today.filter(function (r) { return r[4] !== "not-used"; });
     var skip = today.length - used.length;
-    if (i === 0) {
-      upd.innerHTML = '<p class="u-h">' + esc(day) + ': start of the test window</p><p class="u-c">Before any report is read, SignalOS sets P(YES) at <b>' + pct(f[2]) + '</b> from the time left to the deadline. Polymarket P(YES): <b>' + pct(f[1]) + '</b>. Each later day lists the reports that entered the model and how each changed the forecast, in percentage points (pp).</p>';
-      return;
-    }
-    var prev = F[i - 1][2], ch = Math.round((f[2] - prev) * 10) / 10;
+    var first = i === 0, prev = first ? f[3] : F[i - 1][2], ch = Math.round((f[2] - prev) * 10) / 10;
     var newsSum = Math.round(used.reduce(function (a, r) { return a + (r[5] || 0); }, 0) * 10) / 10;
     var rest = Math.round((ch - newsSum) * 10) / 10;
     var h, list = "", c;
@@ -127,7 +123,7 @@
         var eff = r[4] === "moved" ? (v > 0 ? "&#9650; raised P(YES) by " : "&#9660; lowered P(YES) by ") + Math.abs(v).toFixed(1) + " pp" : "&#9675; zero weight";
         return '<li><span class="' + cls + '">' + eff + '</span>: ' + esc(r[2]) + ' <em>' + esc(r[1]) + '</em></li>';
       }).join("") + "</ul>";
-      c = "Forecast update: SignalOS P(YES) " + (ch ? "moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>" : "held at <b>" + pct(f[2]) + "</b>") + ". Effect of the new reports: " + pts(newsSum) + " pp. Effect of one fewer day to the deadline and the decay of older reports: " + pts(rest) + " pp.";
+      c = first ? "Forecast on the first day of the test window: SignalOS P(YES) = <b>" + pct(f[2]) + "</b>, against " + pct(f[3]) + " from the time left to the deadline alone. Effect of the new reports: " + pts(newsSum) + " pp." : "Forecast update: SignalOS P(YES) " + (ch ? "moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>" : "held at <b>" + pct(f[2]) + "</b>") + ". Effect of the new reports: " + pts(newsSum) + " pp. Effect of one fewer day to the deadline and the decay of older reports: " + pts(rest) + " pp.";
     } else {
       h = day + ": no new reports entered the model" + (skip ? "; " + skip + " excluded as unrelated to the event" : "");
       c = "Forecast update: SignalOS P(YES) moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>. With no new evidence, the change comes from one fewer day to the deadline and the decay of older reports.";
@@ -146,7 +142,7 @@
     dotS.setAttribute("cx", x(i)); dotS.setAttribute("cy", ya(f[2]));
     out.d.textContent = fmtD(f[0], true);
     out.m.textContent = pct(f[1]); out.s.textContent = pct(f[2]); out.z.textContent = pct(f[3]);
-    out.n.textContent = pts(diff[i]) + " pts";
+    out.n.textContent = pts(diff[i]) + " pp";
     update(i);
     var seen = R.filter(function (r) { return r[0] <= f[0]; });
     var todays = seen.filter(function (r) { return r[0] === f[0]; }).length;
