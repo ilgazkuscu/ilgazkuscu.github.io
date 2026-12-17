@@ -87,6 +87,7 @@
 
   var range = document.getElementById("so-range"), play = document.getElementById("so-play"), reset = document.getElementById("so-reset");
   var out = { d: document.getElementById("so-r-date"), m: document.getElementById("so-r-mkt"), s: document.getElementById("so-r-sig"), z: document.getElementById("so-r-nn"), n: document.getElementById("so-r-news") };
+  var upd = document.getElementById("so-update");
   var feed = document.getElementById("so-feed"), feedH = document.getElementById("so-feed-h");
   range.max = n - 1;
 
@@ -103,6 +104,38 @@
     return li;
   }
 
+
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function update(i) {
+    if (!upd) return;
+    var f = F[i], day = fmtD(f[0], true);
+    var today = R.filter(function (r) { return r[0] === f[0]; });
+    var used = today.filter(function (r) { return r[4] !== "not-used"; });
+    var skip = today.length - used.length;
+    if (i === 0) {
+      upd.innerHTML = '<p class="u-h">' + esc(day) + ': start of the test window</p><p class="u-c">SignalOS starts at P(YES) = <b>' + pct(f[2]) + '</b>; Polymarket is at <b>' + pct(f[1]) + '</b>.</p>';
+      return;
+    }
+    var prev = F[i - 1][2], ch = Math.round((f[2] - prev) * 10) / 10;
+    var newsSum = Math.round(used.reduce(function (a, r) { return a + (r[5] || 0); }, 0) * 10) / 10;
+    var rest = Math.round((ch - newsSum) * 10) / 10;
+    var h, list = "", c;
+    if (used.length) {
+      h = "News on " + day + ": " + used.length + (used.length > 1 ? " reports" : " report") + (skip ? " (" + skip + " unrelated left out)" : "");
+      list = "<ul>" + used.map(function (r) {
+        var v = r[5] || 0, cls = r[4] === "moved" ? (v > 0 ? "up" : "dn") : "z";
+        var eff = r[4] === "moved" ? (v > 0 ? "&#9650; raised P(YES) by " : "&#9660; lowered P(YES) by ") + Math.abs(v).toFixed(1) + " pts" : "&#9675; no effect";
+        return '<li><span class="' + cls + '">' + eff + '</span>: ' + esc(r[2]) + ' <em>' + esc(r[1]) + '</em></li>';
+      }).join("") + "</ul>";
+      c = "Conclusion: SignalOS moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>. News added " + pts(newsSum) + " pts; less time to the deadline and older reports losing weight added " + pts(rest) + " pts.";
+    } else {
+      h = "No new reports on " + day + (skip ? " (" + skip + " unrelated left out)" : "");
+      c = "Conclusion: SignalOS moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>, only because less time remains before the deadline and older reports lose weight.";
+    }
+    c += " Polymarket: " + pct(f[1]) + ".";
+    upd.innerHTML = '<p class="u-h">' + esc(h) + '</p>' + list + '<p class="u-c">' + c + '</p>';
+  }
+
   var cur = n - 1, timer = null;
   function show(i) {
     cur = i; range.value = i;
@@ -114,6 +147,7 @@
     out.d.textContent = fmtD(f[0], true);
     out.m.textContent = pct(f[1]); out.s.textContent = pct(f[2]); out.z.textContent = pct(f[3]);
     out.n.textContent = pts(diff[i]) + " pts";
+    update(i);
     var seen = R.filter(function (r) { return r[0] <= f[0]; });
     var todays = seen.filter(function (r) { return r[0] === f[0]; }).length;
     feedH.textContent = seen.length ? seen.length + " of " + R.length + " reports available by " + fmtD(f[0]) + (todays ? ", " + todays + " published this day" : "") : "No reports yet on " + fmtD(f[0]);
