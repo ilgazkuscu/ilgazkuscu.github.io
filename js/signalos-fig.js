@@ -113,7 +113,7 @@
     var used = today.filter(function (r) { return r[4] !== "not-used"; });
     var skip = today.length - used.length;
     if (i === 0) {
-      upd.innerHTML = '<p class="u-h">' + esc(day) + ': start of the test window</p><p class="u-c">SignalOS starts at P(YES) = <b>' + pct(f[2]) + '</b>; Polymarket is at <b>' + pct(f[1]) + '</b>.</p>';
+      upd.innerHTML = '<p class="u-h">' + esc(day) + ': start of the test window</p><p class="u-c">Before any report is read, SignalOS sets P(YES) at <b>' + pct(f[2]) + '</b> from the time left to the deadline. Polymarket P(YES): <b>' + pct(f[1]) + '</b>. Each later day lists the reports that entered the model and how each changed the forecast, in percentage points (pp).</p>';
       return;
     }
     var prev = F[i - 1][2], ch = Math.round((f[2] - prev) * 10) / 10;
@@ -121,18 +121,18 @@
     var rest = Math.round((ch - newsSum) * 10) / 10;
     var h, list = "", c;
     if (used.length) {
-      h = "News on " + day + ": " + used.length + (used.length > 1 ? " reports" : " report") + (skip ? " (" + skip + " unrelated left out)" : "");
+      h = day + ": " + used.length + (used.length > 1 ? " new reports" : " new report") + " entered the model" + (skip ? "; " + skip + " excluded as unrelated to the event" : "");
       list = "<ul>" + used.map(function (r) {
         var v = r[5] || 0, cls = r[4] === "moved" ? (v > 0 ? "up" : "dn") : "z";
-        var eff = r[4] === "moved" ? (v > 0 ? "&#9650; raised P(YES) by " : "&#9660; lowered P(YES) by ") + Math.abs(v).toFixed(1) + " pts" : "&#9675; no effect";
+        var eff = r[4] === "moved" ? (v > 0 ? "&#9650; raised P(YES) by " : "&#9660; lowered P(YES) by ") + Math.abs(v).toFixed(1) + " pp" : "&#9675; zero weight";
         return '<li><span class="' + cls + '">' + eff + '</span>: ' + esc(r[2]) + ' <em>' + esc(r[1]) + '</em></li>';
       }).join("") + "</ul>";
-      c = "Conclusion: SignalOS " + (ch ? "moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>" : "held at <b>" + pct(f[2]) + "</b>") + ". These reports: " + pts(newsSum) + " pts. Less time to the deadline and older reports losing weight: " + pts(rest) + " pts.";
+      c = "Forecast update: SignalOS P(YES) " + (ch ? "moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>" : "held at <b>" + pct(f[2]) + "</b>") + ". Effect of the new reports: " + pts(newsSum) + " pp. Effect of one fewer day to the deadline and the decay of older reports: " + pts(rest) + " pp.";
     } else {
-      h = "No new reports on " + day + (skip ? " (" + skip + " unrelated left out)" : "");
-      c = "Conclusion: SignalOS moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>, only because less time remains before the deadline and older reports lose weight.";
+      h = day + ": no new reports entered the model" + (skip ? "; " + skip + " excluded as unrelated to the event" : "");
+      c = "Forecast update: SignalOS P(YES) moved from " + pct(prev) + " to <b>" + pct(f[2]) + "</b>. With no new evidence, the change comes from one fewer day to the deadline and the decay of older reports.";
     }
-    c += " Polymarket: " + pct(f[1]) + ".";
+    c += " Polymarket P(YES) on the same day: " + pct(f[1]) + ".";
     upd.innerHTML = '<p class="u-h">' + esc(h) + '</p>' + list + '<p class="u-c">' + c + '</p>';
   }
 
