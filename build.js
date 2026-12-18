@@ -305,7 +305,7 @@ function detail(p) {
 <body>
   <header class="sd-top">
     <a href="../index.html#section-home">Ilgaz Kuscu</a>
-    <a href="../index.html#${back}">Back to ${back === "section-papers" ? "papers" : "portfolio"}</a>
+    <a href="${back === "section-papers" ? "../index.html#section-papers" : "projects.html"}">Back to ${back === "section-papers" ? "publications" : "projects"}</a>
   </header>
   <main class="sd-stage">
     <div class="sd-deck" tabindex="0" aria-roledescription="slide deck" aria-label="${esc(p.title)}">
@@ -369,7 +369,7 @@ const FIG = {
 
 // ---------- p/paper-<pid>.html: arXiv HTML (LaTeXML) style paper pages ----------
 const mdCode = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
-const AX_ICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">`;
+const AX_ICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e8f8a'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">`;
 const AX_CSS = `<link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap">
@@ -412,7 +412,8 @@ function axHead(o) {
 // Dark top bar and the contents panel. toc: [[num, label, id, [[num, label, id], ...]], ...]
 function axChrome(o) {
   const li = (t) => `<li><a href="#${t[2]}"><span class="n">${esc(t[0])}</span>${esc(t[1])}</a>${t[3] && t[3].length ? `<ol>${t[3].map(li).join("")}</ol>` : ""}</li>`;
-  return `<header class="ax-bar"><a class="ax-home" href="../index.html">Ilgaz Kuscu</a><nav class="ax-nav">${o.toc ? `<button id="ax-toc-btn" type="button" aria-controls="ax-toc">Contents</button>` : ""}${(o.links || []).map((k) => `<a href="${esc(k[1])}">${esc(k[0])}</a>`).join("")}<a href="${esc(o.back[1])}">${esc(o.back[0])}</a></nav></header>
+  const menu = [["../index.html", "about"], ["../index.html#section-papers", "publications"], ["projects.html", "projects"], ["blog.html", "blog"], ["cv.html", "cv"]];
+  return `<header class="ax-bar"><a class="ax-home" href="../index.html">Ilgaz Kuscu</a><nav class="ax-nav">${o.toc ? `<button id="ax-toc-btn" type="button" aria-controls="ax-toc">Contents</button>` : ""}${(o.links || []).map((k) => `<a href="${esc(k[1])}">${esc(k[0])}</a>`).join("")}${menu.map((k) => `<a href="${k[0]}">${k[1]}</a>`).join("")}</nav></header>
   ${o.toc ? `<nav id="ax-toc" class="ax-toc" aria-label="Contents"><h2>Contents</h2><ol>${o.toc.map(li).join("")}</ol></nav>` : ""}`;
 }
 

@@ -20,7 +20,7 @@ window.SITE = {
     // Home page bio: paragraphs before and after the research interests. html allowed.
     bio: [
       "I do research with Neil F. Johnson (GWU), Cantay Caliskan (Rochester), and Guru Venkataramani and Suresh Subramaniam (GWU ECE).",
-      "Research: conflict and complex systems, political behavior from data, numerical linear algebra for photonic chips.",
+      "I study how information shapes beliefs, how political actors communicate, and how crises evolve.",
       "Crises, conflict and diplomacy: I want to explain them with math."
     ],
     bioEnd: [
