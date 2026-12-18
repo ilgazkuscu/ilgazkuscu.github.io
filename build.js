@@ -127,7 +127,7 @@ function folio(base, active, title, main) {
   const homeMain = `    <span id="section-home"></span>
     <header class="fo-head" id="section-about">
       <h1><b>${esc(first)}</b> ${esc(rest.join(" "))}</h1>
-      <p class="fo-desc">${esc(p.headline)}</p>
+      <p class="fo-desc">${esc(p.headline)}${p.headline2 ? `<br>${esc(p.headline2)}` : ""}</p>
     </header>
 
     <article>

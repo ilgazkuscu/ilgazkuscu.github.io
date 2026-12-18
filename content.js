@@ -19,7 +19,8 @@ window.SITE = {
   person: {
     name: "Ilgaz Kuscu",
     goesBy: "John",
-    headline: "MS Data Science candidate, The George Washington University | BS Physics, LMU Munich | CERN ATLAS Open Data",
+    headline: "MS Data Science candidate, The George Washington University",
+    headline2: "BS Physics, LMU Munich | CERN ATLAS Open Data",
     // Home page bio: paragraphs before and after the research interests. html allowed.
     bio: [
       "I am an MS student in Data Science at George Washington University and a Graduate Research Assistant in Electrical and Computer Engineering. Previously, I completed my BS in Physics at LMU Munich, where my undergraduate thesis focused on Higgs boson reconstruction using CERN ATLAS Open Data.",
