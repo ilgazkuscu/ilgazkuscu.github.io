@@ -22,14 +22,16 @@ window.SITE = {
     headline: "MS Data Science candidate, The George Washington University | BS Physics, LMU Munich | CERN ATLAS Open Data",
     // Home page bio: paragraphs before and after the research interests. html allowed.
     bio: [
-      "<i>Ground truth</i>: what actually happened, established by direct observation. I look for it in political crises.",
-      "Many news channels echoing one source are not independent observations, so I built SignalOS, a model that forecasts political events from news and accounts for shared sources.",
-      "Beyond the news, Cantay Caliskan (Rochester) and I developed a methodology from scratch to measure what leaders show on camera beyond official statements.",
-      "With Neil F. Johnson (GWU), I measure how violence in a conflict shifts over time.",
-      "As a Graduate Research Assistant in photonic computing at GWU ECE, with Guru Venkataramani and Suresh Subramaniam, I developed a state-aware reconfiguration method that cuts latency and energy by up to 80% on target workloads."
+      "I am an MS student in Data Science at George Washington University and a Graduate Research Assistant in Electrical and Computer Engineering. Previously, I completed my BS in Physics at LMU Munich, where my undergraduate thesis focused on Higgs boson reconstruction using CERN ATLAS Open Data.",
+      "I work with Professor Neil F. Johnson at GWU on the statistical physics of political conflict. Our research examines how the scaling behavior of political violence evolves over time and how measurement choices influence the dynamics we observe.",
+      "With Professor Cantay Caliskan at the University of Rochester, I study nonverbal behavior in international diplomacy. We developed a computer vision methodology to analyze approximately 3,500 diplomatic meeting videos, examining what political leaders communicate beyond their official statements.",
+      "I independently developed SignalOS to study information aggregation in geopolitical forecasting. I am particularly interested in how dependencies between news sources affect the reliability of forecasts and how these forecasts compare with prediction markets.",
+      "In electrical and computer engineering, I work with Professors Guru Venkataramani and Suresh Subramaniam on photonic computing architectures, focusing on workload-adaptive hardware, reconfiguration latency, and energy efficiency.",
+      "I also work on the reliability of language model agents, particularly how the representation of permission history influences their decisions under identical action supervision.",
+      "I am applying to PhD programs for Fall 2027 and am interested in continuing research at the intersection of physics, computation, and complex systems."
     ],
     bioEnd: [
-      'Applying to PhD programs for Fall 2027. <a href="mailto:ilgazkuscu@gmail.com">ilgazkuscu@gmail.com</a> · <a href="files/Ilgaz_Kuscu_CV.pdf" data-cv>CV</a>'
+      'Feel free to reach out to discuss any of my research. <a href="mailto:ilgazkuscu@gmail.com">ilgazkuscu@gmail.com</a> · <a href="files/Ilgaz_Kuscu_CV.pdf" data-cv>CV</a>'
     ],
     // About block on the CV page.
     aboutLines: [
