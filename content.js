@@ -337,8 +337,8 @@ window.SITE = {
       kind: "Conference paper",
       authors: ["Ali Suvizi", "Ilgaz Kuscu", "Guru Venkataramani"],
       title: "Prisma: A Workload-Adaptive Photonic Chiplet Architecture for Heterogeneous AI Computation",
-      venue: "ACM International Symposium on High-Performance Parallel and Distributed Computing (HPDC)", date: "2027",
-      status: "In preparation", thumb: "pact", venueLogo: "img/logos/hpdc.svg", cover: "img/papers/prisma-cover.svg",
+      venue: "IEEE/ACM International Symposium on Microarchitecture (MICRO)", date: "2027",
+      status: "In preparation", thumb: "pact", venueLogo: "img/logos/micro.svg", cover: "img/papers/prisma-cover.svg",
       line: "A photonic chiplet architecture for AI workloads.",
       abstract: "",
       project: "prisma"
@@ -573,7 +573,7 @@ window.SITE.paperPages = {
   "abstract": "A photonic chiplet architecture for AI workloads. Details will follow with the paper.",
   "key": [],
   "pdf": "",
-  "note": "In preparation for ACM HPDC 2027."
+  "note": "In preparation for IEEE/ACM MICRO 2027."
  },
  "pact": {
   "background": {"paras": ["Photonic processors compute a matrix product by sending light through a mesh of interferometers. Any unitary matrix can be built from such a mesh (Reck et al. 1994; Clements et al. 2016), and Shen et al. (2017) used one to run neural network computations.", "Phase shifters in the mesh set the matrix, so changing the matrix means retuning the hardware. Work on these accelerators therefore asks how to program them so that reconfiguration costs less. Polytropos addresses that question."], "refs": [["Reck et al. 1994", "Michael Reck, Anton Zeilinger, Herbert J. Bernstein, Philip Bertani. Experimental realization of any discrete unitary operator. Physical Review Letters, 73(1), 1994."], ["Clements et al. 2016", "William R. Clements et al. Optimal design for universal multiport interferometers. Optica, 3(12), 2016."], ["Shen et al. 2017", "Yichen Shen et al. Deep learning with coherent nanophotonic circuits. Nature Photonics, 11, 2017."]]},
