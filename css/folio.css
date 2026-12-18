@@ -102,12 +102,12 @@ th{width:20%;font-weight:700;white-space:nowrap}
 @media print{.fo-nav,.fo-foot{position:static}body{padding:0}}
 
 /* Fixed headline bar above the menu */
-.fo-top{position:fixed;top:0;left:0;right:0;z-index:25;height:34px;display:flex;align-items:center;justify-content:center;gap:.6rem;padding:0 12px;background:radial-gradient(ellipse 46% 180% at 50% 50%,rgba(14,143,138,.2) 0,rgba(14,143,138,.07) 55%,rgba(14,143,138,0) 100%) #fff;color:#000;font-size:.9rem;font-weight:300;white-space:nowrap;overflow:hidden}
+.fo-top{position:fixed;top:0;left:0;right:0;z-index:25;height:34px;display:flex;align-items:center;justify-content:center;gap:.6rem;padding:0 12px;background:linear-gradient(90deg,#fff 0,rgba(18,168,108,.06) 22%,rgba(18,168,108,.26) 50%,rgba(18,168,108,.06) 78%,#fff 100%) #fff;color:#000;font-size:.9rem;font-weight:300;white-space:nowrap;overflow:hidden}
 .fo-top:hover{text-decoration:none}
-.fo-top:hover .fo-top-text{color:var(--fo-theme)}
-.fo-top-tag{padding:1px 7px;border-radius:3px;background:rgba(14,143,138,.14);color:var(--fo-theme);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.fo-top:hover .fo-top-text{text-decoration:underline}
+.fo-top-tag{padding:1px 7px;border-radius:3px;background:rgba(255,255,255,.55);border:1px solid rgba(18,168,108,.35);color:#0c8a57;backdrop-filter:blur(4px);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .fo-top-date{font-weight:500}
-.fo-top-text{overflow:hidden;text-overflow:ellipsis;color:var(--fo-theme)}
+.fo-top-text{overflow:hidden;text-overflow:ellipsis;color:#0c8a57}
 .has-top{padding-top:91px}
 .has-top .fo-nav{top:34px}
 html:has(.has-top){scroll-padding-top:106px}
