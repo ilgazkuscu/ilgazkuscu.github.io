@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prisma: A Workload-Adaptive Photonic Chiplet Architecture for Heterogeneous AI Computation | Ilgaz Kuscu</title>
-  <meta name="description" content="Prisma is a photonic chiplet architecture for AI computation. It combines chiplets of different photonic designs in one package and maps each part of a workload, such as attention, feed-forward layers or convolution, to the chiplet that sui">
+  <meta name="description" content="A photonic chiplet architecture for AI workloads. Details will follow with the paper.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Prisma: A Workload-Adaptive Photonic Chiplet Architecture for Heterogeneous AI Computation">
-  <meta property="og:description" content="Prisma is a photonic chiplet architecture for AI computation. It combines chiplets of different photonic designs in one package and maps each part of a workload, such as attention, feed-forward layers or convolution, to the chiplet that sui">
+  <meta property="og:description" content="A photonic chiplet architecture for AI workloads. Details will follow with the paper.">
   <meta property="og:url" content="https://ilgazkuscu.github.io/p/paper-prisma.html">
   <meta property="og:image" content="https://ilgazkuscu.github.io/img/ilgaz-hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,17 +26,17 @@
 </head>
 <body>
   <header class="ax-bar"><a class="ax-home" href="../index.html">Ilgaz Kuscu</a><nav class="ax-nav"><button id="ax-toc-btn" type="button" aria-controls="ax-toc">Contents</button><a href="../index.html#section-papers">All papers</a></nav></header>
-  <nav id="ax-toc" class="ax-toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#abstract"><span class="n"></span>Abstract</a></li><li><a href="#Sbg"><span class="n"></span>Background</a></li><li><a href="#S1"><span class="n">1</span>Motivation</a></li></ol></nav>
+  <nav id="ax-toc" class="ax-toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#abstract"><span class="n"></span>Abstract</a></li></ol></nav>
   <main class="ax-main">
     <p class="ax-license">In preparation for ACM HPDC 2027.</p>
     <h1 class="ax-title">Prisma: A Workload-Adaptive Photonic Chiplet Architecture for Heterogeneous AI Computation</h1>
     <div class="ax-authors"><span class="ax-author"><span class="nm">Ali Suvizi</span></span><span class="ax-author"><span class="nm">Ilgaz Kuscu</span></span><span class="ax-author"><span class="nm">Guru Venkataramani</span></span></div>
     
-    <div class="ax-abstract" id="abstract"><h6>Summary</h6><p>Prisma is a photonic chiplet architecture for AI computation. It combines chiplets of different photonic designs in one package and maps each part of a workload, such as attention, feed-forward layers or convolution, to the chiplet that suits it. The paper compares this heterogeneous design with homogeneous ones built from a single chiplet type.</p></div>
+    <div class="ax-abstract" id="abstract"><h6>Summary</h6><p>A photonic chiplet architecture for AI workloads. Details will follow with the paper.</p></div>
     <hr class="ax-rule"><hr class="ax-rule2">
-    <figure class="ax-fig"><img class="ax-photo" src="../img/papers/prisma-cover.svg" alt="Schematic of Prisma: workload parts mapped to photonic chiplets of different designs on one package" loading="lazy"><figcaption><span class="lab">Figure 1:</span>Schematic. Each part of an AI workload is mapped to the chiplet design that suits it; an electronic chiplet holds memory and control.</figcaption></figure>
-    <section class="ax-sec" id="Sbg"><h2><span></span>Background</h2><p>A chiplet is a small die; several chiplets are packaged together and linked so they work as one processor. Photonic accelerators compute matrix products with light (Shen et al. 2017), and published designs, such as Lightening-Transformer (Zhu et al. 2024), differ in how they encode, multiply and read out data, so each design is fast on some operations and slow on others.</p><p>Most photonic accelerators repeat one design across the whole chip. Prisma asks whether a package that mixes chiplets of different photonic designs, and maps each part of an AI workload to the chiplet that suits it, does better than a package built from one design.</p><p class="ax-bgcite">Works cited in this section</p><ol class="ax-bib ax-bgbib"><li><span class="k">Shen et al. 2017</span><span>Yichen Shen et al. Deep learning with coherent nanophotonic circuits. Nature Photonics, 11, 2017.</span></li><li><span class="k">Zhu et al. 2024</span><span>Hanqing Zhu et al. Lightening-Transformer: A dynamically-operated optically-interconnected photonic Transformer accelerator. IEEE International Symposium on High-Performance Computer Architecture (HPCA), 2024.</span></li></ol></section>
-    <section class="ax-sec" id="S1"><h2><span>1</span>Motivation</h2><p>AI workloads mix operations with different shapes and costs. A single photonic design is efficient on some of them and pays in energy or latency on the rest. Choosing hardware per operation is one way to remove that mismatch.</p></section>
+    
+    
+    
     
   </main>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
