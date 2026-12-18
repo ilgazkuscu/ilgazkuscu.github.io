@@ -22,7 +22,8 @@ window.SITE = {
     headline: "MS Data Science candidate, The George Washington University | BS Physics, LMU Munich | CERN ATLAS Open Data",
     // Home page bio: paragraphs before and after the research interests. html allowed.
     bio: [
-      "I look for ground truth in political crises. Many news channels echoing one source are not independent observations, so I built SignalOS, a model that forecasts political events from news and accounts for shared sources.",
+      "<i>Ground truth</i>: what actually happened, established by direct observation. I look for it in political crises.",
+      "Many news channels echoing one source are not independent observations, so I built SignalOS, a model that forecasts political events from news and accounts for shared sources.",
       "Beyond the news, Cantay Caliskan (Rochester) and I developed a methodology from scratch to measure what leaders show on camera beyond official statements.",
       "With Neil F. Johnson (GWU), I measure how violence in a conflict shifts over time.",
       "As a Graduate Research Assistant in photonic computing at GWU ECE, with Guru Venkataramani and Suresh Subramaniam, I developed a state-aware reconfiguration method that cuts latency and energy by up to 80% on target workloads."
