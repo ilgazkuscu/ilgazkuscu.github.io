@@ -289,7 +289,7 @@ window.SITE = {
     applyos: { aff: "Independent project", code: "", status: "Piloting with first users at GW." },
     atlas: { aff: "LMU Munich, ATLAS Open Data", code: "https://github.com/ilgazkuscu/CERN-THESIS", status: "Completed November 2024.", img: ["img/projects/atlas-diphoton.png", "Diphoton invariant mass spectrum with signal plus background fit", "Diphoton invariant-mass spectrum from ATLAS Open Data (13 TeV, 10 fb$^{-1}$) after photon identification, transverse-momentum, isolation and pseudorapidity cuts, with a fourth-order polynomial background and a signal-plus-background fit at $m_H = 125$ GeV. The lower panel shows data minus background."] }
   },
-  paperOrder: ["seeing-diplomacy", "conflict-power-laws", "signalos", null, "pact"],
+  paperOrder: ["seeing-diplomacy", "conflict-power-laws", "signalos", null, "pact", "prisma"],
   portfolioOrder: ["signalos", "atlas", "portwatch", "imf-geopulse", "oasis", "gdp-nowcast", "applyos"],
 
   publications: [
@@ -332,6 +332,16 @@ window.SITE = {
       line: "Programming photonic accelerators by hardware state, which cuts latency and energy up to 80% on target workloads.",
       abstract: "",
       project: "pact"
+    },
+    {
+      kind: "Conference paper",
+      authors: ["Ali Suvizi", "Ilgaz Kuscu", "Guru Venkataramani"],
+      title: "Prisma: A Workload-Adaptive Photonic Chiplet Architecture for Heterogeneous AI Computation",
+      venue: "ACM International Symposium on High-Performance Parallel and Distributed Computing (HPDC)", date: "2027",
+      status: "In preparation", thumb: "pact", venueLogo: "img/logos/hpdc.svg", cover: "img/papers/prisma-cover.svg",
+      line: "One package with photonic chiplets of different designs, so each part of an AI workload runs on the hardware that suits it.",
+      abstract: "",
+      project: "prisma"
     },
     {
       kind: "Working paper",
@@ -555,6 +565,17 @@ window.SITE.paperPages = {
   "key": [["Motivation", "Agents that act for a user, such as cancelling orders or editing contacts, often get approval early in a conversation and a change of mind later. An agent that ignores a withdrawal does work the user no longer wants, and an agent that forgets an approval stops work the user still wants, so both errors matter."]],
   "pdf": "",
   "note": "Under review at ACL Rolling Review, October 2026."
+ },
+ "prisma": {
+  "background": {"paras": ["A chiplet is a small die; several chiplets are packaged together and linked so they work as one processor. Photonic accelerators compute matrix products with light (Shen et al. 2017), and published designs, such as Lightening-Transformer (Zhu et al. 2024), differ in how they encode, multiply and read out data, so each design is fast on some operations and slow on others.", "Most photonic accelerators repeat one design across the whole chip. Prisma asks whether a package that mixes chiplets of different photonic designs, and maps each part of an AI workload to the chiplet that suits it, does better than a package built from one design."], "refs": [["Shen et al. 2017", "Yichen Shen et al. Deep learning with coherent nanophotonic circuits. Nature Photonics, 11, 2017."], ["Zhu et al. 2024", "Hanqing Zhu et al. Lightening-Transformer: A dynamically-operated optically-interconnected photonic Transformer accelerator. IEEE International Symposium on High-Performance Computer Architecture (HPCA), 2024."]]},
+  "pid": "prisma",
+  "aff": [["Ali Suvizi",""],["Ilgaz Kuscu",""],["Guru Venkataramani",""]],
+  "absLabel": "Summary",
+  "abstract": "Prisma is a photonic chiplet architecture for AI computation. It combines chiplets of different photonic designs in one package and maps each part of a workload, such as attention, feed-forward layers or convolution, to the chiplet that suits it. The paper compares this heterogeneous design with homogeneous ones built from a single chiplet type.",
+  "imgs": [["img/papers/prisma-cover.svg", "Schematic of Prisma: workload parts mapped to photonic chiplets of different designs on one package", "Schematic. Each part of an AI workload is mapped to the chiplet design that suits it; an electronic chiplet holds memory and control."]],
+  "key": [["Motivation", "AI workloads mix operations with different shapes and costs. A single photonic design is efficient on some of them and pays in energy or latency on the rest. Choosing hardware per operation is one way to remove that mismatch."]],
+  "pdf": "",
+  "note": "In preparation for ACM HPDC 2027."
  },
  "pact": {
   "background": {"paras": ["Photonic processors compute a matrix product by sending light through a mesh of interferometers. Any unitary matrix can be built from such a mesh (Reck et al. 1994; Clements et al. 2016), and Shen et al. (2017) used one to run neural network computations.", "Phase shifters in the mesh set the matrix, so changing the matrix means retuning the hardware. Work on these accelerators therefore asks how to program them so that reconfiguration costs less. Polytropos addresses that question."], "refs": [["Reck et al. 1994", "Michael Reck, Anton Zeilinger, Herbert J. Bernstein, Philip Bertani. Experimental realization of any discrete unitary operator. Physical Review Letters, 73(1), 1994."], ["Clements et al. 2016", "William R. Clements et al. Optimal design for universal multiport interferometers. Optica, 3(12), 2016."], ["Shen et al. 2017", "Yichen Shen et al. Deep learning with coherent nanophotonic circuits. Nature Photonics, 11, 2017."]]},

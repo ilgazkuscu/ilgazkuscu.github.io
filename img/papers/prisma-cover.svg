@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-label="Schematic: an AI workload's layers routed to photonic chiplets of different designs on one package"><style>.t{font:15px Georgia,serif;fill:#333}.h{font:700 17px Georgia,serif;fill:#1a1a1a}.s{font:13px Georgia,serif;fill:#555}.l{stroke:#8c1515;stroke-width:2;fill:none}</style>
+<rect width="1000" height="400" fill="#fbfaf7"/>
+<text x="40" y="44" class="h">AI workload</text>
+<g class="t">
+<rect x="40" y="62" width="150" height="38" rx="4" fill="#fff" stroke="#999"/><text x="56" y="87">Attention</text>
+<rect x="40" y="112" width="150" height="38" rx="4" fill="#fff" stroke="#999"/><text x="56" y="137">Feed-forward</text>
+<rect x="40" y="162" width="150" height="38" rx="4" fill="#fff" stroke="#999"/><text x="56" y="187">Convolution</text>
+<rect x="40" y="212" width="150" height="38" rx="4" fill="#fff" stroke="#999"/><text x="56" y="237">Nonlinear ops</text>
+</g>
+<rect x="290" y="120" width="140" height="70" rx="6" fill="#8c1515"/><text x="306" y="150" style="font:700 16px Georgia,serif;fill:#fff">Workload-</text><text x="306" y="172" style="font:700 16px Georgia,serif;fill:#fff">aware mapping</text>
+<path class="l" d="M190 81 C240 81 250 140 290 140"/><path class="l" d="M190 131 C240 131 250 150 290 150"/><path class="l" d="M190 181 C240 181 250 165 290 165"/><path class="l" d="M190 231 C240 231 250 178 290 178"/>
+<rect x="520" y="40" width="440" height="300" rx="10" fill="#eceae4" stroke="#bbb"/><text x="540" y="70" class="h">One package, chiplets of different designs</text>
+<g>
+<rect x="545" y="95" width="125" height="95" rx="6" fill="#fff" stroke="#175e54" stroke-width="2"/><text x="560" y="130" class="t">Photonic</text><text x="560" y="152" class="t">design A</text>
+<rect x="685" y="95" width="125" height="95" rx="6" fill="#fff" stroke="#175e54" stroke-width="2"/><text x="700" y="130" class="t">Photonic</text><text x="700" y="152" class="t">design B</text>
+<rect x="825" y="95" width="115" height="95" rx="6" fill="#fff" stroke="#175e54" stroke-width="2"/><text x="840" y="130" class="t">Photonic</text><text x="840" y="152" class="t">design C</text>
+<rect x="545" y="210" width="395" height="50" rx="6" fill="#fff" stroke="#666"/><text x="560" y="241" class="t">Electronic chiplet: memory and control</text>
+<rect x="545" y="280" width="395" height="40" rx="6" fill="#d9d6cc"/><text x="560" y="305" class="s">Interposer links between chiplets</text>
+</g>
+<path class="l" d="M430 150 C480 150 490 140 545 140" marker-end="url(#a)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8c1515"/></marker></defs>
+
+</svg>
