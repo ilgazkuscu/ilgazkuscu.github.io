@@ -19,9 +19,9 @@ window.SITE = {
     headline: "MS Data Science candidate, The George Washington University",
     // Home page bio: paragraphs before and after the research interests. html allowed.
     bio: [
-      "I do research with Neil F. Johnson (GWU), Cantay Caliskan (Rochester), and Guru Venkataramani and Suresh Subramaniam (GWU ECE).",
-      "I study how information shapes beliefs, how political actors communicate, and how crises evolve.",
-      "Crises, conflict and diplomacy: I want to explain them with math."
+      "I look for ground truth in political crises. Many news channels echoing one source are not independent observations, so I built SignalOS, a model that forecasts political events from news and accounts for shared sources.",
+      "Beyond the news, I measure what leaders show on camera with Cantay Caliskan (Rochester), and how violence in a conflict shifts over time with Neil F. Johnson (GWU).",
+      "In photonic computing, with Guru Venkataramani and Suresh Subramaniam (GWU ECE), I developed a state-aware reconfiguration method that cuts latency and energy by up to 80% on target workloads."
     ],
     bioEnd: [
       'Applying to PhD programs for Fall 2027. <a href="mailto:ilgazkuscu@gmail.com">ilgazkuscu@gmail.com</a> · <a href="files/Ilgaz_Kuscu_CV.pdf" data-cv>CV</a>'
