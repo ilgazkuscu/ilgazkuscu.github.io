@@ -16,7 +16,7 @@ window.SITE = {
   person: {
     name: "Ilgaz Kuscu",
     goesBy: "John",
-    headline: "Computational social scientist trained in physics",
+    headline: "MS Data Science candidate, The George Washington University",
     // Home page bio: paragraphs before and after the research interests. html allowed.
     bio: [
       "I do research with Neil F. Johnson (GWU), Cantay Caliskan (Rochester), and Guru Venkataramani and Suresh Subramaniam (GWU ECE)."
