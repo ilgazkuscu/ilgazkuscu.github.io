@@ -109,183 +109,120 @@ function footer(base) {
 
 const sectionHeading = (light, bold, mb = "mb-5") => `<div class="row ${mb}"><div class="col-md-12"><div class="section-heading text-center"><h2>${light} <strong>${bold}</strong></h2></div></div></div>`;
 
-// ---------- index.html ----------
+// ---------- index.html (al-folio layout) ----------
+const ABBR = [[/SPSA/, "SPSA"], [/ACL Rolling Review/, "ARR"], [/Computer Architecture Letters/, "IEEE CAL"], [/MICRO/, "MICRO"]];
+const abbr = (x) => (ABBR.find(([re]) => re.test(x.venue || "")) || [0, x.status === "Preprint" ? "Preprint" : "Working paper"])[1];
 function home() {
   const p = S.person;
-  const hero = `<section class="site-hero" style="background-image: url('img/ilgaz-hero.jpg'); background-image: image-set('img/ilgaz-hero.webp' type('image/webp'), 'img/ilgaz-hero.jpg' type('image/jpeg'));" id="section-home">
-    <div class="container">
-      <div class="row intro-text align-items-center justify-content-center">
-        <div class="col-md-10 text-center pt-5">
-          <h1 class="site-heading">Hello, I'm <strong class="d-block">${esc(p.name)}</strong></h1>
-          <strong class="d-block text-white text-uppercase letter-spacing">${esc(p.headline)}</strong>
-          <p class="hero-cta mt-4 mb-0"><a href="#section-papers" class="btn btn-primary px-4 py-2 smoothscroll">Papers</a> <a href="${esc(p.links.cv)}" class="btn btn-outline-light px-4 py-2" data-cv>CV</a></p>
-        </div>
-      </div>
-    </div>
-  </section>`;
+  const nav = [["#section-about", "about"], ["#section-papers", "publications"], ["#section-portfolio", "projects"], ["p/blog.html", "blog"], ["#section-resume", "cv"]];
+  const au = (a) => a.map((n) => (n === p.name ? `<em>${esc(n)}</em>` : esc(n))).join(", ");
+  const paperHref = (x) => `p/paper-${S.paperPages[x.project || "permission-history"].pid}.html`;
+  const [first, ...rest] = p.name.split(" ");
+  const icons = `<a href="mailto:${esc(p.email)}" aria-label="Email"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg></a>
+          <a href="${esc(p.links.orcid)}" aria-label="ORCID" class="fo-orcid">iD</a>
+          <a href="${esc(p.links.github)}" aria-label="GitHub"><svg viewBox="0 0 16 16" width="29" height="29" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+          <a href="${esc(p.links.linkedin)}" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="29" height="29" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>`;
+  const row = (when, title, org, text, link) => `<tr><th scope="row">${esc(when)}</th><td><span class="fo-cv-title">${esc(title)}</span>, ${esc(org)}<br><span class="fo-cv-text">${esc(text)}${link ? ` <a href="p/${link}.html">Project</a>` : ""}</span></td></tr>`;
 
-  const honors = `<section class="honors-strip" id="section-honors" aria-label="Selected honors">
-    <div class="container">
-      <p class="honors-label">Selected honors</p>
-      <ul class="honors-grid">
-        ${(S.honors || []).filter((h) => h.home !== false).map((h) => `<li>${h.year ? `<span class="h-year">${esc(h.year)}</span>` : `<span class="h-year">Certified</span>`}<span class="h-title">${esc(h.title)}</span><span class="h-sub">${esc(h.homeText !== undefined ? h.homeText : (h.text || h.issuer))}</span></li>`).join("")}
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ilgaz Kuscu</title>
+  <meta name="description" content="Ilgaz (John) Kuscu. Computational social scientist trained in physics. Papers and research on diplomacy, conflict and markets. MS Data Science, George Washington University.">
+  <meta name="author" content="Ilgaz Kuscu">
+  <link rel="canonical" href="https://ilgazkuscu.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Ilgaz Kuscu">
+  <meta property="og:description" content="Computational social scientist trained in physics. Papers and research on diplomacy, conflict and markets.">
+  <meta property="og:url" content="https://ilgazkuscu.github.io/">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/img/ilgaz-hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="css/folio.css">
+</head>
+<body>
+  <a href="#main-content" class="fo-skip">Skip to main content</a>
+  <header class="fo-nav" id="pb-navbar">
+    <nav class="fo-wrap" aria-label="Main navigation">
+      <input type="checkbox" id="fo-menu" class="fo-menu-box" aria-label="Toggle navigation">
+      <label for="fo-menu" class="fo-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+      <ul>
+        ${nav.map(([h, t], i) => `<li><a href="${h}"${i === 0 ? ' class="active"' : ""}>${t}${t === "blog" && blogIsNew() ? '<span class="fo-new">new</span>' : ""}</a></li>`).join("")}
       </ul>
-    </div>
-  </section>`;
+    </nav>
+  </header>
+  <main id="main-content" class="fo-wrap">
+    <span id="section-home"></span>
+    <header class="fo-head" id="section-about">
+      <h1><b>${esc(first)}</b> ${esc(rest.join(" "))}</h1>
+      <p class="fo-desc">${esc(p.headline)}. ${esc(p.affiliation)}.</p>
+    </header>
 
-  const stack = `<section class="site-section bg-light" id="section-clients">
-    <div class="container">
-      ${sectionHeading("My", "Tech Stack", "mb-4")}
-      <div class="row align-items-center justify-content-center">
-        ${S.stack.map((t, i) => `<div class="col-6 col-md-4 col-lg-2 text-center mb-4">
-          <div class="client-logo" data-aos="fade-up" data-aos-delay="${(i % 6) * 100}"><i class="${esc(t.icon)} colored client-icon" aria-hidden="true"></i><span class="client-name">${esc(t.name)}</span></div>
-        </div>`).join("")}
+    <article>
+      <div class="fo-profile">
+        <picture><source srcset="img/ilgaz-profile.webp" type="image/webp"><img src="img/ilgaz-profile.jpg" alt="Ilgaz Kuscu" width="780" height="800"></picture>
       </div>
-    </div>
-  </section>`;
-
-  const cats = S.categories.filter((c) => portfolio.some((x) => x.category === c));
-  const portfolioSec = `<section class="site-section" id="section-portfolio">
-    <div class="container">
-      <div class="row"><div class="section-heading text-center col-md-12"><h2>Selected <strong>Projects</strong></h2></div></div>
-      <div class="filters">
-        <ul aria-label="Filter the portfolio">
-          <li><button type="button" class="active" data-filter="*">All</button></li>
-          ${cats.map((c) => `<li><button type="button" data-filter=".${slug(c)}">${esc(c)}</button></li>`).join("")}
+      <div class="fo-bio" id="section-research">
+        ${p.bio.map((t) => `<p>${t}</p>`).join("\n        ")}
+        <ul class="fo-interests">
+          ${(S.interests || []).map((t) => `<li><b>${esc(t.name)}.</b> ${esc(t.text)}</li>`).join("\n          ")}
         </ul>
+        <p>${esc(p.phdPlan)}</p>
+        ${p.bioEnd.map((t) => `<p>${t}</p>`).join("\n        ")}
       </div>
-      <div class="filters-content">
-        <div class="row grid justify-content-center" data-filter-grid>
-          ${portfolio.map((x) => `<div class="single-portfolio col-sm-4 all ${slug(x.category)}">
-            <div class="relative">
-              <div class="thumb"><div class="overlay overlay-bg"></div>${cover(x.id)}</div>
-              <a href="p/project-${x.id}.html" class="plink" aria-label="Open project: ${esc(x.title)}"><div class="middle"><div class="text align-self-center d-flex">View project</div></div></a>
-            </div>
-            <div class="p-inner"><h3>${esc(x.title)}</h3><div class="cat">${esc(x.category)}</div></div>
-          </div>`).join("")}
-        </div>
-      </div>
-      <p class="text-center more-work">More projects and code on <a href="${esc(S.person.links.github)}">my GitHub <i class="icon-chevron-right"></i></a></p>
-    </div>
-  </section>`;
 
-  const au = (a) => a.map((n) => (n === p.name ? `<b>${esc(n)}</b>` : esc(n))).join(", ");
-  const R = S.research;
-  const research = `<section class="site-section" id="section-research">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-          <div class="section-heading text-center mb-4"><h2>Research <strong>Interests</strong></h2></div>
-          <ul class="interest-list">
-            ${(S.interests || []).map((t) => `<li><strong>${esc(t.name)}:</strong> ${esc(t.text)}</li>`).join("")}
-          </ul>
-          ${p.phdPlan ? `<div class="phd-plan"><h3>What I want to do in a PhD</h3><p>${esc(p.phdPlan)}</p></div>` : ""}
-        </div>
-      </div>
-    </div>
-  </section>`;
+      <h2>news</h2>
+      <table class="fo-news">
+        ${S.newsItems.map((n) => `<tr><th scope="row">${esc(n.date)}</th><td>${n.html}</td></tr>`).join("\n        ")}
+      </table>
 
-  const papers = `<section class="site-section bg-light" id="section-papers">
-    <div class="container">
-      ${sectionHeading("Featured", "Papers")}
-      <div class="row">
-        ${S.publications.map((x, i) => `<div class="col-lg-6 mb-4">
-          <div class="case-study-item" data-aos="fade-up"${i % 2 ? ' data-aos-delay="100"' : ""}>
-            <div class="case-study-image">${x.cover ? `<picture>${/\.svg$/.test(x.cover) ? "" : `<source srcset="${esc(x.cover.replace(/\.(png|jpg)$/, ".webp"))}" type="image/webp">`}<img class="paper-cover" src="${esc(x.cover)}" alt="${esc(x.title)}" loading="lazy"${x.coverPos ? ` style="object-position:${esc(x.coverPos)}"` : ""}></picture>` : art(x.thumb, 200)}${x.venueLogo ? `<img class="venue-logo" src="${esc(x.venueLogo)}" alt="${esc(x.venue)}">` : ""}</div>
-            <div class="case-study-content">
-              <span class="case-study-category">${esc(x.kind)}</span>${x.tag ? `<span class="paper-tag">${esc(x.tag)}</span>` : ""}
-              <h3>${esc(x.title)}</h3>
-              ${x.line ? `<p class="paper-line">${esc(x.line)}</p>` : ""}
-              <p>${au(x.authors)}${x.venue ? `<br>${esc(x.venue)}` : ""}</p>
-              <div class="case-study-metrics">
-                <div class="metric"><span class="metric-value status${x.status === "Accepted" ? " status-ok" : ""}">${x.status === "Accepted" ? `<span class="status-check" aria-hidden="true">✓</span> ` : ""}${esc(x.status)}</span>${x.date ? `<span class="metric-label">${esc(x.date)}</span>` : ""}</div>
-              </div>
-              <a href="p/paper-${S.paperPages[x.project || "permission-history"].pid}.html" class="btn btn-sm btn-outline-primary mt-3 stretched-link">Read</a>
-            </div>
+      <h2 id="section-papers">publications</h2>
+      <ol class="fo-pubs">
+        ${S.publications.map((x) => `<li>
+          <div class="fo-abbr"><abbr>${esc(abbr(x))}</abbr></div>
+          <div class="fo-pub">
+            <div class="fo-title">${esc(x.title)}</div>
+            <div class="fo-author">${au(x.authors)}</div>
+            <div class="fo-venue">${x.venue ? `<i>${esc(x.venue)}</i>, ` : ""}${esc([x.date, x.status].filter(Boolean).join(". "))}</div>
+            ${x.line ? `<div class="fo-line">${esc(x.line)}</div>` : ""}
+            <div class="fo-links"><a class="fo-btn" href="${paperHref(x)}">Read</a>${x.tag ? `<a class="fo-btn" href="${paperHref(x)}">${esc(x.tag)}</a>` : ""}</div>
           </div>
-        </div>`).join("")}
-      </div>
-    </div>
-  </section>`;
+        </li>`).join("\n        ")}
+      </ol>
 
-  const item = (date, title, text, place, link, logo) => `<div class="resume-item mb-4">
-            <span class="date"><span class="icon-calendar"></span> ${esc(date)}</span>
-            <h3>${esc(title)}</h3>
-            <p>${esc(text)}${link ? ` <a href="p/${link}.html">Project <i class="icon-chevron-right"></i></a>` : ""}</p>
-            <span class="school">${logo ? `<img class="school-logo" src="${esc(logo)}" alt="">` : ""}${esc(place)}</span>
-          </div>`;
-  const resume = `<section class="site-section" id="section-resume">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-12 mb-5"><div class="section-heading text-center"><h2>Education and <strong>Experience</strong></h2></div></div>
-        <div class="col-md-6">
-          <h2 class="mb-5">Education</h2>
-          ${S.education.map((e) => item(e.when, e.degree, e.text, e.org, null, e.logo)).join("")}
-        </div>
-        <div class="col-md-6">
-          <h2 class="mb-5">Experience</h2>
-          ${S.experience.map((e) => item(e.when, e.role, e.text, e.org, e.project)).join("")}
-        </div>
+      <h2 id="section-portfolio">projects</h2>
+      <div class="fo-grid">
+        ${portfolio.map((x) => `<a class="fo-card" href="p/project-${x.id}.html">
+          <div class="fo-cover">${cover(x.id)}</div>
+          <div class="fo-card-body"><h3>${esc(x.title)}</h3><p>${esc(x.summary || "")}</p><span class="fo-cat">${esc(x.category)}</span></div>
+        </a>`).join("\n        ")}
       </div>
-    </div>
-  </section>`;
+      <p class="fo-more">More projects and code on <a href="${esc(p.links.github)}">GitHub</a>.</p>
 
-  const about = `<section class="site-section bg-light" id="section-about">
-    <div class="container">
-      <div class="row mb-5 justify-content-center">
-        <div class="col-lg-8">
-          <div class="section-heading"><h2>About <strong>Me</strong></h2></div>
-          <ul class="about-bullets">${S.about.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-          <ul class="community-list">
-            ${(S.community || []).map((x) => `<li><strong>${esc(x.name)}</strong>${x.tag ? ` <span class="community-tag">${esc(x.tag)}</span>` : ""}<br>${esc(x.text)}${x.link ? ` <a class="community-link" href="${esc(x.link[1])}">${esc(x.link[0])} <i class="icon-chevron-right"></i></a>` : ""}</li>`).join("")}
-          </ul>
-          <p class="mt-4">
-            <a href="#section-contact" class="btn btn-primary px-4 py-2 btn-sm smoothscroll">Contact</a>
-            <a href="${esc(p.links.cv)}" class="btn btn-secondary px-4 py-2 btn-sm" data-cv>Download CV</a>
-          </p>
+      <h2 id="section-resume">cv</h2>
+      <p><a class="fo-btn" href="${esc(p.links.cv)}" data-cv>Download CV (PDF)</a></p>
+      <h3 class="fo-sub">Education</h3>
+      <table class="fo-cv">${S.education.map((e) => row(e.when, e.degree, e.org, e.text)).join("")}</table>
+      <h3 class="fo-sub">Experience</h3>
+      <table class="fo-cv">${S.experience.map((e) => row(e.when, e.role, e.org, e.text, e.project)).join("")}</table>
+      <h3 class="fo-sub">Community</h3>
+      <table class="fo-cv">${(S.community || []).filter((x) => x.tag).map((x) => `<tr><th scope="row">${esc(x.tag)}</th><td><span class="fo-cv-title">${esc(x.name)}</span><br><span class="fo-cv-text">${esc(x.text)}${x.link ? ` <a href="${esc(x.link[1])}">${esc(x.link[0])}</a>` : ""}</span></td></tr>`).join("")}</table>
+
+      <div class="fo-social" id="section-contact">
+        <div class="fo-icons">
+          ${icons}
         </div>
+        <p class="fo-note">Research collaboration and PhD conversations for Fall 2027: <a href="mailto:${esc(p.email)}">${esc(p.email)}</a></p>
       </div>
-    </div>
-  </section>`;
-
-  const contact = `<section class="site-section" id="section-contact">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-12 mb-5"><div class="section-heading text-center"><h2><strong>Contact</strong></h2></div></div>
-        <div class="col-md-7 mb-5 mb-md-0">
-          <h3 class="mb-5">Write to me</h3>
-          <p class="lead">Research collaboration and PhD conversations for Fall 2027.</p>
-          <a href="mailto:${esc(p.email)}" class="btn btn-primary px-4 py-2">Send an email</a> <a href="${esc(p.links.linkedin)}" class="btn btn-outline-primary px-4 py-2">Message on LinkedIn</a>
-        </div>
-        <div class="col-md-5 ps-md-5">
-          <h3 class="mb-5">My Contact Details</h3>
-          <ul class="site-contact-details">
-            <li><span class="text-uppercase">Email</span><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>
-            <li><span class="text-uppercase">LinkedIn</span><a href="${esc(p.links.linkedin)}">linkedin.com/in/ilgazkuscu</a></li>
-            <li><span class="text-uppercase">GitHub</span><a href="${esc(p.links.github)}">github.com/ilgazkuscu</a></li>
-            <li><span class="text-uppercase">ORCID</span><a href="${esc(p.links.orcid)}">0009-0006-0860-7327</a></li>
-            <li><span class="text-uppercase">Based in</span>${esc(p.location)}</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>`;
-
-  return `${head("Ilgaz Kuscu: Research and Papers", "Ilgaz (John) Kuscu. Computational social scientist trained in physics. Papers and research on diplomacy, conflict and markets. MS Data Science, George Washington University.", "")}
-<body data-bs-spy="scroll" data-bs-target="#pb-navbar" data-bs-offset="200"${S.news ? ' class="has-top-news"' : ""}>
-  ${S.news ? `<a class="top-news" href="${esc(S.news.href)}"><span class="top-news-tag">${esc(S.news.tag)}</span><span class="top-news-text">${esc(S.news.text)}</span><span class="top-news-cta">${esc(S.news.cta)} ›</span></a>` : ""}
-  ${navbar("")}
-  <main id="main-content">
-  ${hero}
-  ${honors}
-  ${research}
-  ${papers}
-  ${portfolioSec}
-  ${resume}
-  ${about}
-  ${contact}
+    </article>
   </main>
-  ${footer("")}
+  <footer class="fo-foot"><div class="fo-wrap">&copy; Copyright ${new Date().getFullYear()} Ilgaz Kuscu. Based in ${esc(p.location)}.</div></footer>
+  <script src="js/site.js"></script>
 </body>
 </html>
 `;

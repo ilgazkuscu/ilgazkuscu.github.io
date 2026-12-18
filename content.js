@@ -3,13 +3,29 @@
 // Status values: "Published" | "Accepted" | "Under review" | "Working paper" | "In progress" | "Pilot" | "Completed" | "Upcoming"
 
 window.SITE = {
-  // Hero announcement. Set to null to hide.
-  news: { tag: "New", text: "GWU DataPol Club: is France heading for another May 1968?", href: "p/datapol-france.html", cta: "Read" },
+  // News table on the home page, newest first. html may contain links.
+  newsItems: [
+    { date: "Dec 2026", html: 'GWU DataPol Club published its first analysis: <a href="p/datapol-france.html">is France heading for another May 1968?</a>' },
+    { date: "Dec 2026", html: 'The <a href="p/paper-signalos.html">SignalOS working paper</a> is online, with an interactive figure.' },
+    { date: "Dec 2026", html: "Polytropos submitted to IEEE Computer Architecture Letters." },
+    { date: "Oct 2026", html: "Started as a Graduate Research Assistant at GWU Electrical and Computer Engineering." },
+    { date: "Oct 2026", html: "Learning to Act on Permission History submitted to ACL Rolling Review." },
+    { date: "Jun 2026", html: "Started as a remote Research Assistant with Cantay Caliskan at the University of Rochester." }
+  ],
 
   person: {
     name: "Ilgaz Kuscu",
     goesBy: "John",
     headline: "Computational social scientist trained in physics",
+    // Home page bio: paragraphs before and after the research interests. html allowed.
+    bio: [
+      "I do research with Neil F. Johnson (GWU), Cantay Caliskan (Rochester), and Guru Venkataramani and Suresh Subramaniam (GWU ECE)."
+    ],
+    bioEnd: [
+      "I am from Turkey, studied physics in Germany (BS, LMU Munich), and now live in Washington, DC. I follow politics in North America, Europe and the Middle East. I speak Turkish, English, German, and now Spanish.",
+      "Outside work: piano, chess, golf and strength training. I am a regular at Station DC and Data2DC.",
+      'I am applying to PhD programs for Fall 2027. Write to me at <a href="mailto:ilgazkuscu@gmail.com">ilgazkuscu@gmail.com</a>, or read my <a href="files/Ilgaz_Kuscu_CV.pdf" data-cv>CV</a>.'
+    ],
     mission: "I study political behavior that official records miss: what leaders do on camera, how the tail of violence shifts during a war, and how much the news reveals before an event.",
     affiliation: "MS Data Science, The George Washington University",
     heroLines: ["MS Data Science, The George Washington University · BS Physics, LMU Munich", "Founder, GWU DataPol Club"],
@@ -365,15 +381,6 @@ window.SITE = {
   education: [
     { when: "Expected May 2027", degree: "MS Data Science", org: "The George Washington University", logo: "", text: "Coursework: Algorithm Design, Machine Learning, Data Mining, Network Data Science. Financial Advisor, GWU Data Science Association. Founder, DataPol Club." },
     { when: "Completed Nov 2024", degree: "BS Physics", org: "Ludwig Maximilian University of Munich", logo: "", text: "Coursework: Real Analysis, Deep Learning. Research on ATLAS Open Data (CERN): rebuilt the Higgs diphoton analysis." }
-  ],
-
-  honors: [
-    { year: "2027", icon: "SP", title: "Conference paper accepted", issuer: "Southern Political Science Association", text: "Seeing Diplomacy, with Prof. Cantay Caliskan.", homeText: "Southern Political Science Association" },
-    { year: "2026", icon: "IM", title: "IMF GeoPulse capstone", issuer: "GWU Data Science", text: "One of 3 students selected.", homeText: "One of 3 students selected, GWU Data Science" },
-    { year: "2026", icon: "UN", title: "United Nations Hackathon", issuer: "Washington, DC", text: "Pitched OASIS, pooled fresh-food routing for Wards 7 and 8." },
-    { year: "2026", icon: "LA", home: false, title: "LAI Data Visualization Competition", issuer: "The George Washington University", text: "Found that active donors collect 46% more items per visit across 877 visits.", homeText: "The George Washington University" },
-    { year: "", icon: "AI", home: false, title: "AWS Certified AI Practitioner", issuer: "Amazon Web Services", text: "" },
-    { year: "", icon: "CP", home: false, title: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", text: "" }
   ],
 
   // Tech stack row (template: "Trusted By Leading Brands"). icon = devicon class.
