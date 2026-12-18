@@ -100,3 +100,15 @@ th{width:20%;font-weight:700;white-space:nowrap}
   th{width:28%}
 }
 @media print{.fo-nav,.fo-foot{position:static}body{padding:0}}
+
+/* Fixed headline bar above the menu */
+.fo-top{position:fixed;top:0;left:0;right:0;z-index:25;height:34px;display:flex;align-items:center;justify-content:center;gap:.6rem;padding:0 12px;background:var(--fo-theme);color:#fff;font-size:.9rem;font-weight:400;white-space:nowrap;overflow:hidden}
+.fo-top:hover{text-decoration:none;filter:brightness(1.08)}
+.fo-top-tag{padding:1px 7px;border-radius:3px;background:#fff;color:var(--fo-theme);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.fo-top-date{font-weight:700}
+.fo-top-text{overflow:hidden;text-overflow:ellipsis;text-decoration:underline;text-underline-offset:3px}
+.has-top{padding-top:91px}
+.has-top .fo-nav{top:34px}
+html:has(.has-top){scroll-padding-top:106px}
+@media (max-width:575px){.fo-top{font-size:.78rem;gap:.4rem}.fo-top-date{display:none}}
+@media print{.fo-top{display:none}}

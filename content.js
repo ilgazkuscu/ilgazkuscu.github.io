@@ -3,6 +3,9 @@
 // Status values: "Published" | "Accepted" | "Under review" | "Working paper" | "In progress" | "Pilot" | "Completed" | "Upcoming"
 
 window.SITE = {
+  // Fixed headline bar at the top of the site. Set to null to hide.
+  headliner: { tag: "New", date: "Dec 2026", text: "DataPol Club: is France heading for another May 1968?", href: "p/datapol-france.html" },
+
   // News table on the home page, newest first. html may contain links.
   newsItems: [
     { date: "Dec 2026", html: 'DataPol Club: <a href="p/datapol-france.html">is France heading for another May 1968?</a>' },

@@ -205,8 +205,9 @@ function folio(base, active, title, main) {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
   <link rel="stylesheet" href="${base}css/folio.css">
 </head>
-<body>
+<body${S.headliner ? ' class="has-top"' : ""}>
   <a href="#main-content" class="fo-skip">Skip to main content</a>
+  ${S.headliner ? `<a class="fo-top" href="${base}${esc(S.headliner.href)}"><span class="fo-top-tag">${esc(S.headliner.tag)}</span><span class="fo-top-date">${esc(S.headliner.date)}</span><span class="fo-top-text">${esc(S.headliner.text)}</span></a>` : ""}
   <header class="fo-nav" id="pb-navbar">
     <nav class="fo-wrap" aria-label="Main navigation">
       ${active === "about" ? `<div class="fo-brand" id="section-contact">
