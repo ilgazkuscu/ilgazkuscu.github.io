@@ -75,7 +75,7 @@ function navbar(base) {
       </button>
       <div class="collapse navbar-collapse justify-content-md-center" id="navbarsExample09">
         <ul class="navbar-nav">
-          ${link("section-home", "Home")}${link("section-research", "Research")}${link("section-papers", "Papers")}${link("section-portfolio", "Projects")}${link("section-resume", "CV")}${link("section-about", "About")}<li class="nav-item"><a class="nav-link" href="${base}p/blog.html">Blog${blogIsNew() ? '<span class="nav-new">New</span>' : ""}</a></li>${link("section-contact", "Contact")}
+          ${link("section-home", "Home")}${link("section-papers", "Papers")}<li class="nav-item"><a class="nav-link" href="${base}p/projects.html">Projects</a></li><li class="nav-item"><a class="nav-link" href="${base}p/cv.html">CV</a></li><li class="nav-item"><a class="nav-link" href="${base}p/blog.html">Blog${blogIsNew() ? '<span class="nav-new">New</span>' : ""}</a></li>${link("section-contact", "Contact")}
         </ul>
       </div>
     </div>
@@ -112,9 +112,9 @@ const sectionHeading = (light, bold, mb = "mb-5") => `<div class="row ${mb}"><di
 // ---------- index.html (al-folio layout) ----------
 const ABBR = [[/SPSA/, "SPSA"], [/ACL Rolling Review/, "ARR"], [/Computer Architecture Letters/, "IEEE CAL"], [/MICRO/, "MICRO"]];
 const abbr = (x) => (ABBR.find(([re]) => re.test(x.venue || "")) || [0, x.status === "Preprint" ? "Preprint" : "Working paper"])[1];
-function home() {
+function folio(base, active, title, main) {
   const p = S.person;
-  const nav = [["#section-about", "about"], ["#section-papers", "publications"], ["#section-portfolio", "projects"], ["p/blog.html", "blog"], ["#section-resume", "cv"]];
+  const nav = [["index.html", "about"], ["index.html#section-papers", "publications"], ["p/projects.html", "projects"], ["p/blog.html", "blog"], ["p/cv.html", "cv"]];
   const au = (a) => a.map((n) => (n === p.name ? `<em>${esc(n)}</em>` : esc(n))).join(", ");
   const paperHref = (x) => `p/paper-${S.paperPages[x.project || "permission-history"].pid}.html`;
   const [first, ...rest] = p.name.split(" ");
@@ -122,42 +122,9 @@ function home() {
           <a href="${esc(p.links.orcid)}" aria-label="ORCID" class="fo-orcid">iD</a>
           <a href="${esc(p.links.github)}" aria-label="GitHub"><svg viewBox="0 0 16 16" width="29" height="29" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
           <a href="${esc(p.links.linkedin)}" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="29" height="29" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>`;
-  const row = (when, title, org, text, link) => `<tr><th scope="row">${esc(when)}</th><td><span class="fo-cv-title">${esc(title)}</span>, ${esc(org)}<br><span class="fo-cv-text">${esc(text)}${link ? ` <a href="p/${link}.html">Project</a>` : ""}</span></td></tr>`;
+  const row = (when, title, org, text, link) => `<tr><th scope="row">${esc(when)}</th><td><span class="fo-cv-title">${esc(title)}</span>, ${esc(org)}<br><span class="fo-cv-text">${esc(text)}${link ? ` <a href="${base}p/${link}.html">Project</a>` : ""}</span></td></tr>`;
 
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ilgaz Kuscu</title>
-  <meta name="description" content="Ilgaz (John) Kuscu. MS Data Science candidate at The George Washington University. Papers and research on diplomacy, conflict and markets.">
-  <meta name="author" content="Ilgaz Kuscu">
-  <link rel="canonical" href="https://ilgazkuscu.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e8f8a'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Ilgaz Kuscu">
-  <meta property="og:description" content="MS Data Science candidate at The George Washington University. Papers and research on diplomacy, conflict and markets.">
-  <meta property="og:url" content="https://ilgazkuscu.github.io/">
-  <meta property="og:image" content="https://ilgazkuscu.github.io/img/ilgaz-hero.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
-  <link rel="stylesheet" href="css/folio.css">
-</head>
-<body>
-  <a href="#main-content" class="fo-skip">Skip to main content</a>
-  <header class="fo-nav" id="pb-navbar">
-    <nav class="fo-wrap" aria-label="Main navigation">
-      <input type="checkbox" id="fo-menu" class="fo-menu-box" aria-label="Toggle navigation">
-      <label for="fo-menu" class="fo-burger" aria-hidden="true"><span></span><span></span><span></span></label>
-      <ul>
-        ${nav.map(([h, t], i) => `<li><a href="${h}"${i === 0 ? ' class="active"' : ""}>${t}${t === "blog" && blogIsNew() ? '<span class="fo-new">new</span>' : ""}</a></li>`).join("")}
-      </ul>
-    </nav>
-  </header>
-  <main id="main-content" class="fo-wrap">
-    <span id="section-home"></span>
+  const homeMain = `    <span id="section-home"></span>
     <header class="fo-head" id="section-about">
       <h1><b>${esc(first)}</b> ${esc(rest.join(" "))}</h1>
       <p class="fo-desc">${esc(p.headline)}</p>
@@ -169,10 +136,6 @@ function home() {
       </div>
       <div class="fo-bio" id="section-research">
         ${p.bio.map((t) => `<p>${t}</p>`).join("\n        ")}
-        <ul class="fo-interests">
-          ${(S.interests || []).map((t) => `<li><b>${esc(t.name)}.</b> ${esc(t.text)}</li>`).join("\n          ")}
-        </ul>
-        <p>${esc(p.phdPlan)}</p>
         ${p.bioEnd.map((t) => `<p>${t}</p>`).join("\n        ")}
       </div>
 
@@ -189,46 +152,88 @@ function home() {
             <div class="fo-title">${esc(x.title)}</div>
             <div class="fo-author">${au(x.authors)}</div>
             <div class="fo-venue">${x.venue ? `<i>${esc(x.venue)}</i>, ` : ""}${esc([x.date, x.status].filter(Boolean).join(". "))}</div>
-            ${x.line ? `<div class="fo-line">${esc(x.line)}</div>` : ""}
             <div class="fo-links"><a class="fo-btn" href="${paperHref(x)}">Read</a>${x.tag ? `<a class="fo-btn" href="${paperHref(x)}">${esc(x.tag)}</a>` : ""}</div>
           </div>
         </li>`).join("\n        ")}
       </ol>
 
-      <h2 id="section-portfolio">projects</h2>
+      <div class="fo-social" id="section-contact">
+        <div class="fo-icons">
+          ${icons}
+        </div>
+      </div>
+    </article>
+`;
+  const projMain = `    <header class="fo-head"><h1>projects</h1></header>
+    <article>
       <div class="fo-grid">
-        ${portfolio.map((x) => `<a class="fo-card" href="p/project-${x.id}.html">
-          <div class="fo-cover">${cover(x.id)}</div>
+        ${portfolio.map((x) => `<a class="fo-card" href="${base}p/project-${x.id}.html">
+          <div class="fo-cover">${cover(x.id, 300, base)}</div>
           <div class="fo-card-body"><h3>${esc(x.title)}</h3><p>${esc(x.summary || "")}</p><span class="fo-cat">${esc(x.category)}</span></div>
         </a>`).join("\n        ")}
       </div>
       <p class="fo-more">More projects and code on <a href="${esc(p.links.github)}">GitHub</a>.</p>
 
-      <h2 id="section-resume">cv</h2>
-      <p><a class="fo-btn" href="${esc(p.links.cv)}" data-cv>Download CV (PDF)</a></p>
+    </article>`;
+  const cvMain = `    <header class="fo-head"><h1>cv</h1></header>
+    <article>
+      <p><a class="fo-btn" href="${base}${esc(p.links.cv)}" data-cv>Download CV (PDF)</a></p>
       <h3 class="fo-sub">Education</h3>
       <table class="fo-cv">${S.education.map((e) => row(e.when, e.degree, e.org, e.text)).join("")}</table>
       <h3 class="fo-sub">Experience</h3>
       <table class="fo-cv">${S.experience.map((e) => row(e.when, e.role, e.org, e.text, e.project)).join("")}</table>
       <h3 class="fo-sub">Community</h3>
-      <table class="fo-cv">${(S.community || []).filter((x) => x.tag).map((x) => `<tr><th scope="row">${esc(x.tag)}</th><td><span class="fo-cv-title">${esc(x.name)}</span><br><span class="fo-cv-text">${esc(x.text)}${x.link ? ` <a href="${esc(x.link[1])}">${esc(x.link[0])}</a>` : ""}</span></td></tr>`).join("")}</table>
+      <table class="fo-cv">${(S.community || []).filter((x) => x.tag).map((x) => `<tr><th scope="row">${esc(x.tag)}</th><td><span class="fo-cv-title">${esc(x.name)}</span><br><span class="fo-cv-text">${esc(x.text)}${x.link ? ` <a href="${base}${esc(x.link[1])}">${esc(x.link[0])}</a>` : ""}</span></td></tr>`).join("")}</table>
 
-      <div class="fo-social" id="section-contact">
-        <div class="fo-icons">
-          ${icons}
-        </div>
-        <p class="fo-note">Research collaboration and PhD conversations for Fall 2027: <a href="mailto:${esc(p.email)}">${esc(p.email)}</a></p>
-      </div>
-    </article>
+      <h3 class="fo-sub">About</h3>
+      ${p.aboutLines.map((t) => `<p>${t}</p>`).join("")}
+    </article>`;
+  const inner = { about: homeMain, projects: projMain, cv: cvMain }[active];
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="Ilgaz (John) Kuscu. MS Data Science candidate at The George Washington University. Papers and research on diplomacy, conflict and markets.">
+  <meta name="author" content="Ilgaz Kuscu">
+  <link rel="canonical" href="https://ilgazkuscu.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e8f8a'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Ilgaz Kuscu">
+  <meta property="og:description" content="MS Data Science candidate at The George Washington University. Papers and research on diplomacy, conflict and markets.">
+  <meta property="og:url" content="https://ilgazkuscu.github.io/">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/img/ilgaz-hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="${base}css/folio.css">
+</head>
+<body>
+  <a href="#main-content" class="fo-skip">Skip to main content</a>
+  <header class="fo-nav" id="pb-navbar">
+    <nav class="fo-wrap" aria-label="Main navigation">
+      <input type="checkbox" id="fo-menu" class="fo-menu-box" aria-label="Toggle navigation">
+      <label for="fo-menu" class="fo-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+      <ul>
+        ${nav.map(([h, t], i) => `<li><a href="${base}${h}"${t === active ? ' class="active"' : ""}>${t}${t === "blog" && blogIsNew() ? '<span class="fo-new">new</span>' : ""}</a></li>`).join("")}
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" class="fo-wrap">
+${inner}
   </main>
   <footer class="fo-foot"><div class="fo-wrap">&copy; Copyright ${new Date().getFullYear()} Ilgaz Kuscu. Based in ${esc(p.location)}.</div></footer>
-  <script src="js/site.js"></script>
+  <script src="${base}js/site.js"></script>
 </body>
 </html>
 `;
 }
 
 // ---------- slide deck for a project page ----------
+const home = () => folio("", "about", "Ilgaz Kuscu", null);
+
 function deck(p) {
   const s = p.slides;
   const slide = (x, i) => {
@@ -910,6 +915,9 @@ function blogPostPage(post) {
 }
 
 fs.writeFileSync("index.html", home());
+fs.mkdirSync("p", { recursive: true });
+fs.writeFileSync("p/projects.html", folio("../", "projects", "Projects, Ilgaz Kuscu"));
+fs.writeFileSync("p/cv.html", folio("../", "cv", "CV, Ilgaz Kuscu"));
 {
   const posts = readPosts();
   const entries = [...posts, ...(S.blogLinks || [])].sort((x, y) => (y.date || "").localeCompare(x.date || ""));
