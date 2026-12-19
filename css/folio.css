@@ -7,6 +7,9 @@ a{color:var(--fo-theme);text-decoration:none}
 a:hover{text-decoration:underline}
 b,strong{font-weight:500}
 .fo-wrap{max-width:930px;margin:0 auto;padding:0 15px}
+/* Safari paints selection highlights out to the nearest positioned box; keep them inside the text column */
+main.fo-wrap,.fo-head,.fo-bio,.fo-profile,article{position:relative}
+::selection{background:rgba(14,143,138,.22)}
 .fo-skip{position:absolute;left:-9999px}
 .fo-skip:focus{left:8px;top:8px;z-index:30;background:#fff;padding:6px 10px}
 

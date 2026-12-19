@@ -161,3 +161,7 @@ table.ax-tab{margin:0 auto;border-collapse:collapse;font-family:var(--ax-serif);
 .ax-home{font-weight:500}
 .ax-nav{gap:18px;flex-wrap:wrap}
 @media (max-width:600px){.ax-bar{font-size:14.5px}.ax-nav{gap:12px}}
+
+/* Keep Safari selection highlights inside the text column */
+main,article,.ax-main,.ax-paper{position:relative}
+::selection{background:rgba(14,143,138,.22)}
