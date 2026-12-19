@@ -29,7 +29,7 @@ window.SITE = {
       "I <mark>independently developed SignalOS</mark>, a <mark>news reading system for prediction markets</mark>, to study information aggregation in <mark>geopolitical forecasting</mark>. I am particularly interested in how dependencies between news sources affect the reliability of forecasts and how these forecasts compare with prediction markets.",
       "In electrical and computer engineering, I work with Professors Guru Venkataramani and Suresh Subramaniam on <mark>photonic computing architectures</mark>, focusing on workload-adaptive hardware, reconfiguration latency, and energy efficiency.",
       "I also work on the <mark>reliability of language model agents</mark>, particularly how the representation of permission history influences their decisions under identical action supervision.",
-      "I am applying to PhD programs for Fall 2027 and am interested in continuing research at the intersection of physics, computation, and complex systems."
+      '<span class="fo-phd">I am interested in all of these different topics, and I am <mark>applying to PhD programs for Fall 2027</mark> to continue research at the intersection of <mark>physics, computation, and complex systems</mark>.</span>'
     ],
     bioEnd: [
       'Feel free to reach out to discuss any of my research. <a href="mailto:ilgazkuscu@gmail.com">ilgazkuscu@gmail.com</a> · <a href="files/Ilgaz_Kuscu_CV.pdf" data-cv>CV</a>'
