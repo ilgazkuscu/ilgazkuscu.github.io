@@ -23,12 +23,12 @@ window.SITE = {
     headline2: "BS Physics, LMU Munich | CERN ATLAS Open Data",
     // Home page bio: paragraphs before and after the research interests. html allowed.
     bio: [
-      "I am an MS student in Data Science at George Washington University and a Graduate Research Assistant in Electrical and Computer Engineering. Previously, I completed my BS in Physics at LMU Munich, where my undergraduate thesis focused on Higgs boson reconstruction using CERN ATLAS Open Data.",
-      "I work with Professor Neil F. Johnson at GWU on the statistical physics of political conflict. Our research examines how the scaling behavior of political violence evolves over time and how measurement choices influence the dynamics we observe.",
-      "With Professor Cantay Caliskan at the University of Rochester, I study nonverbal behavior in international diplomacy. We developed a computer vision methodology to analyze approximately 3,500 diplomatic meeting videos, examining what political leaders communicate beyond their official statements.",
-      "I independently developed SignalOS to study information aggregation in geopolitical forecasting. I am particularly interested in how dependencies between news sources affect the reliability of forecasts and how these forecasts compare with prediction markets.",
-      "In electrical and computer engineering, I work with Professors Guru Venkataramani and Suresh Subramaniam on photonic computing architectures, focusing on workload-adaptive hardware, reconfiguration latency, and energy efficiency.",
-      "I also work on the reliability of language model agents, particularly how the representation of permission history influences their decisions under identical action supervision.",
+      "I am an MS student in Data Science at George Washington University and a <mark>Graduate Research Assistant in Electrical and Computer Engineering</mark>. Previously, I completed my BS in Physics at LMU Munich, where my undergraduate thesis focused on <mark>Higgs boson reconstruction using CERN ATLAS Open Data</mark>.",
+      "I work with Professor Neil F. Johnson at GWU on the <mark>statistical physics of political conflict</mark>. Our research examines how the scaling behavior of political violence evolves over time and how measurement choices influence the dynamics we observe.",
+      "With Professor Cantay Caliskan at the University of Rochester, I study nonverbal behavior in international diplomacy. We <mark>developed a computer vision methodology</mark> to analyze approximately <mark>3,500 diplomatic meeting videos</mark>, examining what political leaders communicate beyond their official statements.",
+      "I <mark>independently developed SignalOS</mark> to study information aggregation in <mark>geopolitical forecasting</mark>. I am particularly interested in how dependencies between news sources affect the reliability of forecasts and how these forecasts compare with prediction markets.",
+      "In electrical and computer engineering, I work with Professors Guru Venkataramani and Suresh Subramaniam on <mark>photonic computing architectures</mark>, focusing on workload-adaptive hardware, reconfiguration latency, and energy efficiency.",
+      "I also work on the <mark>reliability of language model agents</mark>, particularly how the representation of permission history influences their decisions under identical action supervision.",
       "I am applying to PhD programs for Fall 2027 and am interested in continuing research at the intersection of physics, computation, and complex systems."
     ],
     bioEnd: [
