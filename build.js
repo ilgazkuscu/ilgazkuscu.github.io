@@ -59,6 +59,7 @@ function head(title, desc, base) {
   <link rel="stylesheet" href="${base}css/style.min.css?v=3.0.3">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
   <link rel="stylesheet" href="${base}css/custom.css">
+  <script defer src="/js/v.js"></script>
 </head>`;
 }
 
@@ -219,6 +220,7 @@ function folio(base, active, title, main) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
   <link rel="stylesheet" href="${base}css/folio.css">
+  <script defer src="/js/v.js"></script>
 </head>
 <body${HL ? ' class="has-top"' : ""}>
   <a href="#main-content" class="fo-skip">Skip to main content</a>
@@ -315,6 +317,7 @@ function detail(p) {
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="../css/deck.css">
+  <script defer src="/js/v.js"></script>
 </head>
 <body>
   <header class="sd-top">
@@ -421,6 +424,7 @@ function axHead(o) {
   <link rel="me" href="https://orcid.org/0009-0006-0860-7327">
   ${AX_ICON}
   ${AX_CSS}${o.extraHead || ""}
+  <script defer src="/js/v.js"></script>
 </head>`;
 }
 
