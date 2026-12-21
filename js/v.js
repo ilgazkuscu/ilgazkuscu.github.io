@@ -10,10 +10,11 @@
     if (L.getItem("nt") || navigator.webdriver) return leave();
     if (q.get("r")) S.setItem("r", q.get("r"));
     var U = "https://site-visits.clever-carson.workers.dev/v";
-    var id = Math.random().toString(36).slice(2, 12), ts = Date.now(), sc = 0;
+    var id = Math.random().toString(36).slice(2, 12), ts = Date.now(), sc = 0, clicks = [];
     var from = document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer.replace(/^https?:\/\//, "") : "";
     function send(c) {
-      var d = JSON.stringify({ id: id, ts: ts, p: location.pathname, r: from, ref: S.getItem("r") || "", t: Math.round((Date.now() - ts) / 1000), sc: sc, c: typeof c === "string" ? c : "" });
+      if (typeof c === "string" && c && clicks.indexOf(c) < 0 && clicks.length < 6) clicks.push(c);
+      var d = JSON.stringify({ id: id, ts: ts, p: location.pathname, r: from, ref: S.getItem("r") || "", t: Math.round((Date.now() - ts) / 1000), sc: sc, c: clicks });
       if (!navigator.sendBeacon || !navigator.sendBeacon(U, d)) fetch(U, { method: "POST", body: d, keepalive: true });
     }
     addEventListener("scroll", function () {
