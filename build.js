@@ -198,7 +198,7 @@ function folio(base, active, title, main) {
   const inner = { about: homeMain, projects: projMain, cv: cvMain, notfound: nfMain }[active];
   const pagePath = { about: "", projects: "p/projects.html", cv: "p/cv.html" }[active];
   const canon = pagePath === undefined ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE_URL}${pagePath}">`;
-  const ld = active === "about" ? `\n  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: p.name, url: SITE_URL, image: SITE_URL + "img/ilgaz-profile.jpg", affiliation: { "@type": "CollegeOrUniversity", name: "The George Washington University" }, alumniOf: { "@type": "CollegeOrUniversity", name: "LMU Munich" }, sameAs: [p.links.github, p.links.linkedin, p.links.orcid, p.links.scholar] })}</script>` : "";
+  const ld = active === "about" ? `\n  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: p.name, url: SITE_URL, image: SITE_URL + "img/ilgaz-profile.jpg", affiliation: { "@type": "CollegeOrUniversity", name: "The George Washington University" }, alumniOf: { "@type": "CollegeOrUniversity", name: "LMU Munich" }, sameAs: [p.links.github, p.links.linkedin, p.links.orcid, p.links.scholar, p.links.semanticscholar] })}</script>` : "";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>

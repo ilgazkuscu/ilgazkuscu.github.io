@@ -61,6 +61,7 @@ window.SITE = {
       linkedin: "https://www.linkedin.com/in/ilgazkuscu",
       orcid: "https://orcid.org/0009-0006-0860-7327",
       scholar: "https://scholar.google.com/citations?user=_D7Qv_4AAAAJ",
+      semanticscholar: "https://www.semanticscholar.org/author/Ilgaz-Kuscu/2597953946",
       cv: "files/Ilgaz_Kuscu_CV.pdf"
     }
   },
