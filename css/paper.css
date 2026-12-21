@@ -122,7 +122,25 @@ table.ax-tab{margin:0 auto;border-collapse:collapse;font-family:var(--ax-serif);
   .ax-bib li{grid-template-columns:44px 1fr}
   .ax-def{grid-template-columns:1fr;padding-left:0}.ax-def dt{text-align:left;margin-top:6px}
 }
-@media print{.ax-bar,.ax-toc,.ax-ctl{display:none}}
+/* Print and PDF. .ax-screen shows on screen only, .ax-print and .ax-print-block on paper only. */
+.ax-print,.ax-print-block{display:none}
+.so-app{width:100%;font-size:12.5px;line-height:16px}
+.so-app th,.so-app td{padding:3px 8px}
+.so-app .d,.so-app .r{white-space:nowrap}
+.so-app a{color:#000;text-decoration:none}
+.so-app em{color:var(--ax-muted);font-size:11.5px}
+@media print{
+  .ax-bar,.ax-toc,.ax-ctl,.ax-screen{display:none!important}
+  .ax-print{display:inline}
+  .ax-print-block{display:block}
+  .ax-main{max-width:none;padding:0}
+  h2,h3,h4,.ax-tabcap,.so-fig-h,.ax-para-h{break-after:avoid}
+  .ax-fig:not(.so-lead),.ax-tabwrap,.ax-eq,.ax-read,.so-update,.so-svg,.ax-leg,.ax-bibtex,.ax-bib li,.ax-def dd,.ax-bgcite,tr{break-inside:avoid}
+  .ax-tabwrap,.ax-eq{overflow:visible}
+  .ax-print-block .ax-tabwrap,.so-app{break-inside:auto}
+  .so-app thead{display:table-header-group}
+  p,li,dd{orphans:2;widows:2}
+}
 
 /* SignalOS Figure 1: report list under the replay */
 .so-feed-h{margin:14px 0 6px;font-weight:400;font-size:14.5px;color:var(--ax-muted)}

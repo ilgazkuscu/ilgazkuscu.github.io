@@ -335,7 +335,7 @@ window.SITE = {
       authors: ["Ilgaz Kuscu"],
       title: "SignalOS: An Auditable News-Driven Hazard Model for Political Event Forecasting, Evaluated Against a Prediction Market",
       venue: "", date: "Dec 2026",
-      tag: "Interactive figure", status: "Working paper", links: [["Code", "https://github.com/ilgazkuscu/SignalOS"]], thumb: "signalos", venueLogo: "", cover: "img/logos/signalos.jpg",
+      tag: "Interactive figure", status: "Working paper", links: [["PDF", "files/Kuscu_2026_SignalOS_working_paper.pdf"], ["Code", "https://github.com/ilgazkuscu/SignalOS"]], thumb: "signalos", venueLogo: "", cover: "img/logos/signalos.jpg",
       line: "A transparent hazard model that traces every forecast change to a dated news report, evaluated against market prices on eight U.S.-Iran deadlines.",
       abstract: "",
       project: "signalos"
@@ -431,6 +431,7 @@ window.SITE.paperPages = {
  "signalos": {
   "background": {"paras": ["Political forecasting has three traditions. Event-history models estimate how the chance of an event changes with time and conditions (Box-Steffensmeier and Jones 2004). Event data and early-warning systems turn news text into signals of conflict (Schrodt 2012; Mueller and Rauh 2018). Forecasting tournaments show that forecasters who update often and in small steps beat most experts (Mellers et al. 2014).", "Prediction markets give a fourth benchmark: prices that pool what traders know (Wolfers and Zitzewitz 2004). Ward, Greenhill and Bakke (2010) argued that conflict models should be judged by how well they predict out of sample, not by statistical significance.", "SignalOS combines the first two traditions and tests the result against the fourth. It asks whether a model whose every change traces to a dated report can be compared with market prices, and where the two disagree."], "refs": [["Box-Steffensmeier and Jones 2004", "Janet M. Box-Steffensmeier, Bradford S. Jones. Event History Modeling: A Guide for Social Scientists. Cambridge University Press, 2004."], ["Wolfers and Zitzewitz 2004", "Justin Wolfers, Eric Zitzewitz. Prediction markets. Journal of Economic Perspectives, 18(2), 2004."], ["Ward et al. 2010", "Michael D. Ward, Brian D. Greenhill, Kristin M. Bakke. The perils of policy by p-value: Predicting civil conflicts. Journal of Peace Research, 47(4), 2010."], ["Schrodt 2012", "Philip A. Schrodt. Precedents, progress, and prospects in political event data. International Interactions, 38(4), 2012."], ["Mellers et al. 2014", "Barbara Mellers et al. Psychological strategies for winning a geopolitical forecasting tournament. Psychological Science, 25(5), 2014."], ["Mueller and Rauh 2018", "Hannes Mueller, Christopher Rauh. Reading between the lines: Prediction of political violence using newspaper text. American Political Science Review, 112(2), 2018."]]},
   "pid": "signalos",
+  "pdf": "files/Kuscu_2026_SignalOS_working_paper.pdf",
   "template": "signalos-preprint",
   "license": "Working paper, December 2026. Not peer reviewed.",
   "aff": [

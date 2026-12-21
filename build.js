@@ -158,7 +158,7 @@ function folio(base, active, title, main) {
             <div class="fo-title">${esc(x.title)}</div>
             <div class="fo-author">${au(x.authors)}</div>
             <div class="fo-venue">${x.venue ? `<i>${esc(x.venue)}</i>, ` : ""}${esc([x.date, x.status].filter(Boolean).join(". "))}</div>
-            ${x.noPage && !(x.links || []).length ? "" : `<div class="fo-links">${x.noPage ? "" : `<a class="fo-btn" href="${paperHref(x)}">Read</a>${x.tag ? `<a class="fo-btn" href="${paperHref(x)}">${esc(x.tag)}</a>` : ""}`}${(x.links || []).map((k) => `<a class="fo-btn" href="${esc(k[1])}">${esc(k[0])}</a>`).join("")}</div>`}
+            ${x.noPage && !(x.links || []).length ? "" : `<div class="fo-links">${x.noPage ? "" : `<a class="fo-btn" href="${paperHref(x)}">Read</a>${x.tag ? `<a class="fo-btn" href="${paperHref(x)}">${esc(x.tag)}</a>` : ""}`}${(x.links || []).map((k) => `<a class="fo-btn" href="${/^(https?:|mailto:)/.test(k[1]) ? "" : base}${esc(k[1])}">${esc(k[0])}</a>`).join("")}</div>`}
           </div>
         </li>`).join("\n        ")}
       </ol>
@@ -666,7 +666,7 @@ function signalosPaperPage(pub, P) {
     s7: "Conclusion: a transparent baseline, with a prospective test next"
   };
   const toc = [["", "Abstract", "abstract"], ["", "Figure 1 (interactive)", "so-fig"], ...bgToc(P), ["1", T.s1, "S1"], ["2", T.s2, "S2"], ["3", T.s3, "S3", [["3.1", T.s31, "S3.SS1"], ["3.2", T.s32, "S3.SS2"], ["3.3", T.s33, "S3.SS3"], ["3.4", T.s34, "S3.SS4"]]], ["4", T.s4, "S4", [["4.1", T.s41, "S4.SS1"], ["4.2", T.s42, "S4.SS2"]]], ["5", T.s5, "S5"], ["6", T.s6, "S6"], ["7", T.s7, "S7"], ["", "Code and citation", "S8"], ["", "References", "bib"]];
-  const links = `<a href="#so-fig">Interactive Figure 1</a><a href="${esc(P.code)}">Code</a><a href="#S8">Cite</a>`;
+  const links = `<a class="ax-screen" href="#so-fig">Interactive Figure 1</a>${P.pdf ? `<a class="ax-screen" href="../${esc(P.pdf)}">PDF</a>` : ""}<a href="${esc(P.code)}">Code</a><a class="ax-screen" href="#S8">Cite</a><a class="ax-print" href="${SITE_URL}p/paper-${P.pid}.html">Web version with the interactive figure</a>`;
   return `${axHead({ title: pub.title, desc: pub.line, file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors, date: "2026/12" })}
 <body>
   ${axChrome({ toc, back: ["All papers", "../index.html#section-papers"] })}
@@ -674,14 +674,14 @@ function signalosPaperPage(pub, P) {
     ${axFront({ license: esc(P.license), title: pub.title, aff: P.aff, links, abstract: mdCode(P.abstract), keywords: P.keywords })}
 
     <figure class="ax-fig so-lead" id="so-fig">
-      <p class="so-fig-h">Figure 1 tracks one event: a U.S. presidential announcement ending military operations against Iran on or before 30 April 2026. Each value is the probability that the event occurs, P(YES). The Polymarket series is the market-implied probability; prediction markets aggregate information dispersed across many traders into a single price ${cite(6)}. The SignalOS series is the model forecast, conditioned only on news reports published up to that day. Press Play or drag the slider to select a day; the reports available on that day are listed below the chart.</p>
+      <p class="so-fig-h">Figure 1 tracks one event: a U.S. presidential announcement ending military operations against Iran on or before 30 April 2026. Each value is the probability that the event occurs, P(YES). The Polymarket series is the market-implied probability; prediction markets aggregate information dispersed across many traders into a single price ${cite(6)}. The SignalOS series is the model forecast, conditioned only on news reports published up to that day. <span class="ax-screen">Press Play or drag the slider to select a day; the reports available on that day are listed below the chart.</span><span class="ax-print">This PDF shows the last day, 1 May 2026. The reports are listed in Appendix A.</span></p>
       <div class="ax-ctl"><button id="so-play" type="button" class="ax-btn">Play</button><button id="so-reset" type="button" class="ax-btn">Reset</button><input id="so-range" class="ax-range" type="range" min="0" max="44" step="1" value="44" aria-label="Select a day between 18 March and 1 May 2026"></div>
       <div class="ax-read" aria-live="polite"><div><span>Date</span><b id="so-r-date">May 1, 2026</b></div><div><span>Polymarket, P(YES)</span><b id="so-r-mkt" style="color:#8c1515">0.2%</b></div><div><span>SignalOS, P(YES)</span><b id="so-r-sig">1.2%</b></div><div><span>Without news</span><b id="so-r-nn" style="color:#555">1.2%</b></div><div><span>Cumulative news effect</span><b id="so-r-news">0.0 pp</b></div></div>
       <div id="so-update" class="so-update" aria-live="polite"></div>
       <div class="so-svg"></div>
       <div class="ax-leg"><span><i style="border-color:#8c1515"></i>Polymarket price</span><span><i style="border-color:#000"></i>SignalOS</span><span><i style="border-color:#777;border-top-style:dashed"></i>SignalOS without news</span><span><i style="border-color:#1b559b;border-top-width:7px;opacity:.5"></i>Cumulative news effect</span><span>&#9650; report raised the forecast</span><span>&#9660; report lowered it</span><span>&#9675; report got zero weight</span></div>
-      <p id="so-feed-h" class="so-feed-h"></p>
-      <ol id="so-feed" class="so-feed"></ol>
+      <p id="so-feed-h" class="so-feed-h ax-screen"></p>
+      <ol id="so-feed" class="so-feed ax-screen"></ol>
       <figcaption><span class="lab">Figure 1:</span>SignalOS against Polymarket on the contract &ldquo;Trump announces end of military operations against Iran by April 30&rdquo;, 18 March to 1 May 2026. No announcement came by 30 April, so the contract resolved NO and the correct forecast was 0%.</figcaption>
       <dl class="ax-def so-key">
         <dt>Polymarket price</dt><dd>is the end-of-day price of the contract on Polymarket, a prediction market. A contract pays one dollar if the event happens by the deadline, so a price of 40 cents reads as a 40% probability.</dd>
@@ -689,7 +689,7 @@ function signalosPaperPage(pub, P) {
         <dt>Without news</dt><dd>is the same model with every report removed. It falls only because the time left to the deadline shrinks.</dd>
         <dt>Cumulative news effect</dt><dd>is SignalOS minus the no-news run on the selected day, in percentage points (pp; panel b). It sums every report read so far, net of the decay of older reports, so it differs from the effect of that day's reports alone, shown in the daily update. A percentage point is the plain difference between two percentages: 40% to 41% is one point.</dd>
         <dt>Markers</dt><dd>place each news report on its publication date at the size of its effect.</dd>
-        <dt>Report list</dt><dd>shows the headlines the model had read by the selected day, newest first, each with its effect in points. Reports of the selected day are highlighted; &ldquo;excl.&rdquo; marks a report judged unrelated to the event.</dd>
+        <dt class="ax-screen">Report list</dt><dd class="ax-screen">shows the headlines the model had read by the selected day, newest first, each with its effect in points. Reports of the selected day are highlighted; &ldquo;excl.&rdquo; marks a report judged unrelated to the event.</dd>
       </dl>
       <noscript><p>Figure 1 needs JavaScript. The data are in <a href="../js/signalos-data.js">signalos-data.js</a>.</p></noscript>
     </figure>
@@ -773,6 +773,8 @@ function signalosPaperPage(pub, P) {
 }</pre>`)}
 
     ${axSec("", "bib", "References", `<ol class="ax-bib">${refs}</ol>`)}
+
+    ${soAppendix()}
   </main>
   <script src="../js/signalos-data.js"></script>
   <script src="../js/signalos-fig.js"></script>
@@ -780,6 +782,22 @@ function signalosPaperPage(pub, P) {
 </body>
 </html>
 `;
+}
+
+// Appendix for the PDF only: the report list of Figure 1 as a static table, read from js/signalos-data.js.
+// Same order and same number format as the list on screen (js/signalos-fig.js).
+function soAppendix() {
+  const w = {};
+  new Function("window", fs.readFileSync(__dirname + "/js/signalos-data.js", "utf8"))(w);
+  const reports = w.SO_DATA.reports.slice().reverse();
+  const fmtD = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  const pts = (v) => (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1);
+  const rows = reports.map((r) => `<tr><td class="d">${fmtD(r[0])}</td><td>${r[3] ? `<a href="${esc(r[3])}">${esc(r[2])}</a>` : esc(r[2])} <em>${esc(r[1])}</em></td><td class="r">${r[4] === "moved" ? pts(r[5]) : r[4] === "no-effect" ? "0.0" : "excl."}</td></tr>`).join("\n          ");
+  return `<div class="ax-print-block">${axSec("A", "appA", `The ${reports.length} news reports behind Figure 1`, `
+      <p class="ax-tabcap"><span class="lab">Table A1:</span>The ${reports.length} news reports the model had read by 1 May 2026, newest first, each with its effect on the April 30 probability in points. &ldquo;excl.&rdquo; marks a report judged unrelated to the event.</p>
+      <div class="ax-tabwrap"><table class="ax-tab so-app"><thead><tr><th>Date</th><th>Report</th><th class="r">Effect</th></tr></thead><tbody>
+          ${rows}
+      </tbody></table></div>`)}</div>`;
 }
 
 // Every other paper page: front matter, figures and numbered sections.
