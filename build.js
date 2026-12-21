@@ -988,3 +988,6 @@ for (const [from, pub] of [["conflict-power-laws", "paper-power-laws"], ["paper-
   fs.writeFileSync("404.html", folio("/", "notfound", "Page not found, Ilgaz Kuscu"));
 }
 console.log(`built index.html and ${S.projects.length} project pages`);
+
+// Personal links to the PDFs: p/go.html?to=cv&r=<code> counts the open (js/v.js), then goes to the file.
+fs.writeFileSync("p/go.html", `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Ilgaz Kuscu</title><script src="/js/v.js"></script></head><body><a href="/">Ilgaz Kuscu</a></body></html>\n`);
