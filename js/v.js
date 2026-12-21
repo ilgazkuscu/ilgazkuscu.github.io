@@ -12,9 +12,27 @@
     var U = "https://site-visits.clever-carson.workers.dev/v";
     var id = Math.random().toString(36).slice(2, 12), ts = Date.now(), sc = 0, clicks = [];
     var from = document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer.replace(/^https?:\/\//, "") : "";
+    var secs = {}, last = Date.now();
+    var marks = [].filter.call(document.querySelectorAll("[id]"), function (el) { return /^(section-.+|S\d+|abstract)$/.test(el.id); });
+    function label(el) {
+      var id = el.id, h = /^S\d+$/.test(id) && (/^H\d$/.test(el.tagName) ? el : el.querySelector("h1,h2,h3"));
+      if (h) id = h.textContent.replace(/^[\d.\s]+/, "");
+      return id.replace(/^section-/, "").replace(/[,:]/g, " ").trim().slice(0, 18);
+    }
+    ["scroll", "mousemove", "keydown", "touchstart"].forEach(function (ev) { addEventListener(ev, function () { last = Date.now(); }, { passive: true }); });
+    setInterval(function () {
+      if (document.visibilityState !== "visible" || !marks.length || Date.now() - last > 60000) return;
+      var cur = marks[0], mid = innerHeight / 2;
+      marks.forEach(function (el) { if (el.getBoundingClientRect().top <= mid) cur = el; });
+      var k = label(cur);
+      secs[k] = (secs[k] || 0) + 1;
+    }, 1000);
+    function read() {
+      return Object.keys(secs).sort(function (x, y) { return secs[y] - secs[x]; }).slice(0, 4).map(function (k) { return k + ":" + secs[k]; }).join(",");
+    }
     function send(c) {
-      if (typeof c === "string" && c && clicks.indexOf(c) < 0 && clicks.length < 6) clicks.push(c);
-      var d = JSON.stringify({ id: id, ts: ts, p: location.pathname, r: from, ref: S.getItem("r") || "", t: Math.round((Date.now() - ts) / 1000), sc: sc, c: clicks });
+      if (typeof c === "string" && c && clicks.indexOf(c) < 0 && clicks.length < 5) clicks.push(c);
+      var d = JSON.stringify({ id: id, ts: ts, p: location.pathname, r: from, ref: S.getItem("r") || "", t: Math.round((Date.now() - ts) / 1000), sc: sc, c: clicks, s: read() });
       if (!navigator.sendBeacon || !navigator.sendBeacon(U, d)) fetch(U, { method: "POST", body: d, keepalive: true });
     }
     addEventListener("scroll", function () {
