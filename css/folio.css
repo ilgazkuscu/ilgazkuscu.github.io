@@ -1,5 +1,5 @@
 /* Home page in the al-folio academic layout: fixed top menu, 930px column, fixed footer. */
-:root{--fo-bg:#fff;--fo-text:#000;--fo-light:#828282;--fo-theme:#0e8f8a;--fo-div:rgba(0,0,0,.1);--fo-foot:#1c1c1d;--fo-foot-text:#e8e8e8}
+:root{--fo-bg:#fff;--fo-text:#000;--fo-light:#6e6e6e;--fo-theme:#0b7f7a;--fo-div:rgba(0,0,0,.1);--fo-foot:#1c1c1d;--fo-foot-text:#e8e8e8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;padding:57px 0 60px;background:var(--fo-bg);color:var(--fo-text);font:300 16px/1.6 Roboto,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}

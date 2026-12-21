@@ -6,6 +6,11 @@ global.window = {};
 require("./content.js");
 require("./thumbs.js");
 const S = window.SITE, T = window.THUMBS;
+// Feature switches from content.js. A switch that is missing counts as on.
+const SW = Object.assign({ headliner: true, bioHighlights: true, blogNavBadge: true, blogDrafts: true }, S.switches || {});
+const HL = SW.headliner ? S.headliner : null;
+const bioHtml = (t) => (SW.bioHighlights ? t : t.replace(/<\/?mark>/g, ""));
+const SITE_URL = "https://ilgazkuscu.github.io/";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -39,7 +44,7 @@ function head(title, desc, base) {
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
   <meta property="og:url" content="https://ilgazkuscu.github.io/">
-  <meta property="og:image" content="https://ilgazkuscu.github.io/img/ilgaz-hero.jpg">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/img/ilgaz-profile.jpg">
   <meta property="profile:first_name" content="Ilgaz">
   <meta property="profile:last_name" content="Kuscu">
   <meta name="twitter:card" content="summary_large_image">
@@ -59,6 +64,7 @@ function head(title, desc, base) {
 
 // Red dot on the Blog tab while the newest blog entry is under 30 days old at build time.
 function blogIsNew() {
+  if (!SW.blogNavBadge) return false;
   let dates = (S.blogLinks || []).map((x) => x.date || "");
   if (fs.existsSync("posts")) dates = dates.concat(fs.readdirSync("posts").filter((f) => /^\d{4}-\d{2}-\d{2}-.*\.md$/.test(f)).map((f) => f.slice(0, 10)));
   const newest = dates.sort().pop();
@@ -111,7 +117,7 @@ const sectionHeading = (light, bold, mb = "mb-5") => `<div class="row ${mb}"><di
 
 // ---------- index.html (al-folio layout) ----------
 const ABBR = [[/SPSA/, "SPSA"], [/ACL Rolling Review/, "ARR"], [/Computer Architecture Letters/, "IEEE CAL"], [/MICRO/, "MICRO"]];
-const abbr = (x) => (ABBR.find(([re]) => re.test(x.venue || "")) || [0, x.status === "Preprint" ? "Preprint" : "Working paper"])[1];
+const abbr = (x) => x.badge || (ABBR.find(([re]) => re.test(x.venue || "")) || [0, x.status === "Preprint" ? "Preprint" : "Working paper"])[1];
 function folio(base, active, title, main) {
   const p = S.person;
   const nav = [["index.html", "about"], ["index.html#section-papers", "publications"], ["p/projects.html", "projects"], ["p/blog.html", "blog"], ["p/cv.html", "cv"]];
@@ -135,7 +141,7 @@ function folio(base, active, title, main) {
         <picture><source srcset="img/ilgaz-profile.webp" type="image/webp"><img src="img/ilgaz-profile.jpg" alt="Ilgaz Kuscu" width="780" height="800"></picture>
       </div>
       <div class="fo-bio" id="section-research">
-        ${p.bio.map((t) => `<p>${t}</p>`).join("\n        ")}
+        ${p.bio.map((t) => `<p>${bioHtml(t)}</p>`).join("\n        ")}
         ${p.bioEnd.map((t) => `<p>${t}</p>`).join("\n        ")}
       </div>
 
@@ -152,7 +158,7 @@ function folio(base, active, title, main) {
             <div class="fo-title">${esc(x.title)}</div>
             <div class="fo-author">${au(x.authors)}</div>
             <div class="fo-venue">${x.venue ? `<i>${esc(x.venue)}</i>, ` : ""}${esc([x.date, x.status].filter(Boolean).join(". "))}</div>
-            <div class="fo-links"><a class="fo-btn" href="${paperHref(x)}">Read</a>${x.tag ? `<a class="fo-btn" href="${paperHref(x)}">${esc(x.tag)}</a>` : ""}</div>
+            ${x.noPage && !(x.links || []).length ? "" : `<div class="fo-links">${x.noPage ? "" : `<a class="fo-btn" href="${paperHref(x)}">Read</a>${x.tag ? `<a class="fo-btn" href="${paperHref(x)}">${esc(x.tag)}</a>` : ""}`}${(x.links || []).map((k) => `<a class="fo-btn" href="${esc(k[1])}">${esc(k[0])}</a>`).join("")}</div>`}
           </div>
         </li>`).join("\n        ")}
       </ol>
@@ -183,7 +189,15 @@ function folio(base, active, title, main) {
       <h3 class="fo-sub">About</h3>
       ${p.aboutLines.map((t) => `<p>${t}</p>`).join("")}
     </article>`;
-  const inner = { about: homeMain, projects: projMain, cv: cvMain }[active];
+  const nfMain = `    <header class="fo-head"><h1>page not found</h1></header>
+    <article>
+      <p>The page you opened does not exist or has moved.</p>
+      <p class="fo-links"><a class="fo-btn" href="${base}index.html">About</a><a class="fo-btn" href="${base}index.html#section-papers">Publications</a><a class="fo-btn" href="${base}p/projects.html">Projects</a><a class="fo-btn" href="${base}p/cv.html">CV</a></p>
+    </article>`;
+  const inner = { about: homeMain, projects: projMain, cv: cvMain, notfound: nfMain }[active];
+  const pagePath = { about: "", projects: "p/projects.html", cv: "p/cv.html" }[active];
+  const canon = pagePath === undefined ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE_URL}${pagePath}">`;
+  const ld = active === "about" ? `\n  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: p.name, url: SITE_URL, image: SITE_URL + "img/ilgaz-profile.jpg", affiliation: { "@type": "CollegeOrUniversity", name: "The George Washington University" }, alumniOf: { "@type": "CollegeOrUniversity", name: "LMU Munich" }, sameAs: [p.links.github, p.links.linkedin, p.links.orcid] })}</script>` : "";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -192,22 +206,22 @@ function folio(base, active, title, main) {
   <title>${esc(title)}</title>
   <meta name="description" content="Ilgaz (John) Kuscu. MS Data Science candidate at The George Washington University. Papers and research on diplomacy, conflict and markets.">
   <meta name="author" content="Ilgaz Kuscu">
-  <link rel="canonical" href="https://ilgazkuscu.github.io/">
+  ${canon}
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e8f8a'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Ilgaz Kuscu">
   <meta property="og:description" content="MS Data Science candidate at The George Washington University. Papers and research on diplomacy, conflict and markets.">
-  <meta property="og:url" content="https://ilgazkuscu.github.io/">
-  <meta property="og:image" content="https://ilgazkuscu.github.io/img/ilgaz-hero.jpg">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="${SITE_URL}${pagePath || ""}">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/img/ilgaz-profile.jpg">
+  <meta name="twitter:card" content="summary">${ld}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
   <link rel="stylesheet" href="${base}css/folio.css">
 </head>
-<body${S.headliner ? ' class="has-top"' : ""}>
+<body${HL ? ' class="has-top"' : ""}>
   <a href="#main-content" class="fo-skip">Skip to main content</a>
-  ${S.headliner ? `<a class="fo-top" href="${base}${esc(S.headliner.href)}"><span class="fo-top-tag">${esc(S.headliner.tag)}</span><span class="fo-top-date">${esc(S.headliner.date)}</span><span class="fo-top-text">${esc(S.headliner.text)}</span></a>` : ""}
+  ${HL ? `<a class="fo-top" href="${base}${esc(HL.href)}"><span class="fo-top-tag">${esc(HL.tag)}</span><span class="fo-top-date">${esc(HL.date)}</span><span class="fo-top-text">${esc(HL.text)}</span></a>` : ""}
   <header class="fo-nav" id="pb-navbar">
     <nav class="fo-wrap" aria-label="Main navigation">
       ${active === "about" ? `<div class="fo-brand" id="section-contact">
@@ -292,7 +306,7 @@ function detail(p) {
   <title>${esc(p.title)} | Ilgaz Kuscu</title>
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ilgazkuscu.github.io/p/${p.id}.html">
-  <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(p.logo || "img/ilgaz-hero.jpg")}">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(p.logo || "img/ilgaz-profile.jpg")}">
   <meta name="description" content="${esc(D.cover.text)}">
   <meta name="author" content="Ilgaz Kuscu">
   <meta property="og:title" content="${esc(p.title)} | Ilgaz Kuscu">
@@ -396,8 +410,9 @@ function axHead(o) {
   <meta property="og:type" content="article">
   <meta property="og:title" content="${esc(o.title)}">
   <meta property="og:description" content="${esc(o.desc)}">
+  <link rel="canonical" href="https://ilgazkuscu.github.io/p/${o.file}">
   <meta property="og:url" content="https://ilgazkuscu.github.io/p/${o.file}">
-  <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(o.image || "img/ilgaz-hero.jpg")}">
+  <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(o.image || "img/ilgaz-profile.jpg")}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="citation_title" content="${esc(o.title)}">
   ${(o.authors || []).map((a) => `<meta name="citation_author" content="${esc(a)}">`).join("\n  ")}
@@ -446,7 +461,7 @@ const axSub = (num, id, title, body) => `<div id="${id}"><h3><span>${num}</span>
 const axFig = (num, inner, cap) => `<figure class="ax-fig">${inner}<figcaption><span class="lab">Figure ${num}:</span>${cap}</figcaption></figure>`;
 const axTab = (num, cap, head, rows) => `<figure class="ax-fig"><p class="ax-tabcap"><span class="lab">Table ${num}:</span>${cap}</p><div class="ax-tabwrap"><table class="ax-tab"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div></figure>`;
 const axStatus = (pub, P) => esc(P.note && P.note.toLowerCase().startsWith(pub.status.toLowerCase()) ? P.note : [pub.status + ".", P.note].filter(Boolean).join(" "));
-const axImage = (pub) => (pub.cover && !/\.svg$/.test(pub.cover) ? pub.cover : "img/ilgaz-hero.jpg");
+const axImage = (pub) => (pub.cover && !/\.svg$/.test(pub.cover) ? pub.cover : "img/ilgaz-profile.jpg");
 
 function powerLawsPaperPage(pub, P) {
   const staticFigs = (P.staticFigs || []).map((f, i) => `<figure class="ax-fig"><img src="../${esc(f[0])}" alt="${esc(f[1])}" loading="lazy"><figcaption><span class="lab">Figure ${i + 1}:</span>${mdCode(f[2])}</figcaption></figure>`).join("\n      ");
@@ -461,7 +476,7 @@ function powerLawsPaperPage(pub, P) {
   ${axChrome({ toc, back: ["All papers", "../index.html#section-papers"] })}
   <main class="ax-main">
     ${axFront({ license: esc(P.badge || "Working paper"), title: pub.title, aff: P.aff, links: `<a id="pl-explorer-btn" href="#pl-explorer-msg">Interactive explorer (committee access)</a><button id="pl-manifest-btn" type="button" aria-expanded="false" aria-controls="pl-manifest-box">Export manifest</button>`, absLabel: P.absLabel || "Abstract", abstract: mdCode(P.abstract) })}
-    <p id="pl-explorer-msg" class="pl-explorer-msg" hidden>The password-gated interactive explorer is reserved for committee review and is not linked publicly.</p>
+    <p id="pl-explorer-msg" class="pl-explorer-msg" hidden>The interactive explorer is password-protected. For access, write to ilgazkuscu@gmail.com.</p>
     <div id="pl-manifest-box" class="pl-manifest" hidden></div>
 
     ${bgSec(P)}
@@ -778,7 +793,7 @@ function paperPage(pub) {
   if (P.fig) figs.push([FIG[P.fig] ? FIG[P.fig]() : art(P.fig), P.figCap]);
   const toc = [["", "Abstract", "abstract"], ...bgToc(P), ...P.key.map((k, i) => [String(i + 1), k[0], `S${i + 1}`])];
   const secs = P.key.map((k, i) => axSec(String(i + 1), `S${i + 1}`, esc(k[0]), `<p>${esc(k[1])}</p>`)).join("\n    ");
-  const links = [P.pdf ? `<a href="${esc(P.pdf)}">PDF</a>` : ""].filter(Boolean).join("");
+  const links = [P.pdf ? `<a href="${esc(P.pdf)}">PDF</a>` : "", ...(pub.links || []).map((k) => `<a href="${esc(k[1])}">${esc(k[0])}</a>`)].filter(Boolean).join("");
   return `${axHead({ title: pub.title, desc: (P.abstract || pub.line || pub.title).slice(0, 240), file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors })}
 <body>
   ${axChrome({ toc, back: ["All papers", "../index.html#section-papers"] })}
@@ -896,7 +911,7 @@ function blogIndexPage(entries) {
 `;
 }
 function blogPostPage(post) {
-  return `${axHead({ title: post.title, desc: post.summary || post.title, file: post.href, authors: ["Ilgaz Kuscu"], date: post.date, extraHead: BLOG_CSS })}
+  return `${axHead({ title: post.title, desc: post.summary || post.title, file: post.href, authors: ["Ilgaz Kuscu"], date: post.date, extraHead: BLOG_CSS + (post.status === "draft" ? '<meta name="robots" content="noindex">' : "") })}
 <body>
   ${axChrome({ back: ["Blog", "blog.html"] })}
   <main class="ax-main">
@@ -920,7 +935,7 @@ fs.writeFileSync("p/projects.html", folio("../", "projects", "Projects, Ilgaz Ku
 fs.writeFileSync("p/cv.html", folio("../", "cv", "CV, Ilgaz Kuscu"));
 {
   const posts = readPosts();
-  const entries = [...posts, ...(S.blogLinks || [])].sort((x, y) => (y.date || "").localeCompare(x.date || ""));
+  const entries = [...posts.filter((x) => SW.blogDrafts || x.status !== "draft"), ...(S.blogLinks || [])].sort((x, y) => (y.date || "").localeCompare(x.date || ""));
   fs.mkdirSync("p", { recursive: true });
   fs.writeFileSync("p/blog.html", blogIndexPage(entries));
   for (const post of posts) fs.writeFileSync(`p/${post.href}`, blogPostPage(post));
@@ -937,5 +952,16 @@ for (const pub of S.publications) {
 }
 for (const pub of S.publications) fs.writeFileSync(`p/paper-${S.paperPages[pub.project || "permission-history"].pid}.html`, paperPage(pub));
 // Unlinked project pages that duplicate a paper page redirect to it, so search visitors land on the current version.
-for (const [from, pub] of [["conflict-power-laws", "paper-power-laws"]]) fs.writeFileSync(`p/${from}.html`, `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Ilgaz Kuscu</title><link rel="canonical" href="https://ilgazkuscu.github.io/p/${pub}.html"><meta http-equiv="refresh" content="0; url=${pub}.html"></head><body><a href="${pub}.html">Continue to the paper</a></body></html>\n`);
+for (const [from, pub] of [["conflict-power-laws", "paper-power-laws"], ["paper-polytropos", "paper-meshalign"]]) fs.writeFileSync(`p/${from}.html`, `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Ilgaz Kuscu</title><link rel="canonical" href="https://ilgazkuscu.github.io/p/${pub}.html"><meta http-equiv="refresh" content="0; url=${pub}.html"></head><body><a href="${pub}.html">Continue to the paper</a></body></html>\n`);
+// ---------- sitemap.xml, robots.txt, 404.html ----------
+{
+  const posts = readPosts().filter((x) => x.status !== "draft").map((x) => `p/${x.href}`);
+  const urls = ["", "p/projects.html", "p/cv.html", "p/blog.html", ...posts,
+    ...(S.blogLinks || []).map((x) => x.href).filter((h) => h && !/^https?:/.test(h)).map((h) => `p/${h}`),
+    ...S.publications.filter((x) => !x.noPage).map((x) => `p/paper-${S.paperPages[x.project || "permission-history"].pid}.html`),
+    ...portfolio.map((x) => `p/project-${x.id}.html`)];
+  fs.writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(urls)].map((u) => `  <url><loc>${SITE_URL}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+  fs.writeFileSync("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`);
+  fs.writeFileSync("404.html", folio("/", "notfound", "Page not found, Ilgaz Kuscu"));
+}
 console.log(`built index.html and ${S.projects.length} project pages`);

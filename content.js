@@ -3,14 +3,21 @@
 // Status values: "Published" | "Accepted" | "Under review" | "Working paper" | "In progress" | "Pilot" | "Completed" | "Upcoming"
 
 window.SITE = {
-  // Fixed headline bar at the top of the site. Set to null to hide.
+  // Switches for features turned off on Dec 21, 2026 to match plain academic sites.
+  // Nothing was deleted: set a value to true to bring that feature back.
+  //   headliner: the fixed bar at the top.   bioHighlights: the <mark> highlights in the bio.
+  //   blogNavBadge: the "new" tag on the blog menu item.   blogDrafts: draft posts listed on the blog page.
+  switches: { headliner: false, bioHighlights: false, blogNavBadge: false, blogDrafts: false },
+
+  // Fixed headline bar at the top of the site. Shown when switches.headliner is true.
   headliner: { tag: "New", date: "Dec 2026", text: "DataPol Club: is France heading for another May 1968?", href: "p/datapol-france.html" },
 
   // News table on the home page, newest first. html may contain links.
   newsItems: [
+    { date: "Dec 2026", html: 'New preprint on arXiv: <a href="https://arxiv.org/abs/2612.24764">Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions</a>.' },
+    { date: "Dec 2026", html: '<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788838">Faces of Diplomacy</a>, a corpus of filmed meetings between American presidents and foreign leaders (with Cantay Caliskan), is on SSRN.' },
     { date: "Dec 2026", html: 'DataPol Club: <a href="p/datapol-france.html">is France heading for another May 1968?</a>' },
     { date: "Dec 2026", html: 'The <a href="p/paper-signalos.html">SignalOS working paper</a> is online.' },
-    { date: "Dec 2026", html: "Polytropos submitted to IEEE Computer Architecture Letters." },
     { date: "Oct 2026", html: "Started as Graduate Research Assistant, GWU ECE." },
     { date: "Oct 2026", html: "Learning to Act on Permission History submitted to ACL Rolling Review." },
     { date: "Jun 2026", html: "Started as Research Assistant with Cantay Caliskan, Rochester." }
@@ -23,13 +30,14 @@ window.SITE = {
     headline2: "BS Physics, LMU Munich | CERN ATLAS Open Data",
     // Home page bio: paragraphs before and after the research interests. html allowed.
     bio: [
-      "I am an MS student in Data Science at George Washington University and a <mark>Graduate Research Assistant in Electrical and Computer Engineering</mark>. Previously, I completed my BS in Physics at LMU Munich, where my undergraduate thesis focused on <mark>Higgs boson reconstruction</mark> as part of the <mark>CERN ATLAS Open Data</mark> project.",
-      "I work with Professor Neil F. Johnson at GWU on the <mark>statistical physics of political conflict</mark>. Our research examines how the scaling behavior of political violence evolves over time and how measurement choices influence the dynamics we observe.",
-      "With Professor Cantay Caliskan at the University of Rochester, I study nonverbal behavior in international diplomacy. We <mark>developed a computer vision methodology</mark> to analyze approximately <mark>3,500 diplomatic meeting videos</mark>, examining what political leaders communicate beyond their official statements.",
-      "I <mark>independently developed SignalOS</mark>, a <mark>news reading system for prediction markets</mark>, to study information aggregation in <mark>geopolitical forecasting</mark>. I am particularly interested in how dependencies between news sources affect the reliability of forecasts and how these forecasts compare with prediction markets.",
-      "In electrical and computer engineering, I work with Professors Guru Venkataramani and Suresh Subramaniam on <mark>photonic computing architectures</mark>, focusing on workload-adaptive hardware, reconfiguration latency, and energy efficiency.",
+      "I am an MS student in <a href=\"https://datasci.columbian.gwu.edu/\">Data Science at George Washington University</a> and a <mark>Graduate Research Assistant in <a href=\"https://ece.engineering.gwu.edu/\">Electrical and Computer Engineering</a></mark>. Previously, I completed my BS in Physics at <a href=\"https://www.physik.lmu.de/en/\">LMU Munich</a>, where my undergraduate thesis focused on <mark>Higgs boson reconstruction</mark> as part of the <mark><a href=\"https://opendata.atlas.cern/\">CERN ATLAS Open Data</a></mark> project.",
+      "I want to understand how crises emerge, evolve and affect human behavior through observable data.",
+      "I work with Professor <a href=\"https://physics.columbian.gwu.edu/neil-johnson\">Neil F. Johnson</a> at GWU on the <mark>statistical physics of political conflict</mark>. Our research examines how the scaling behavior of political violence evolves over time and how measurement choices influence the dynamics we observe.",
+      "With Professor <a href=\"https://www.hajim.rochester.edu/dsc/people/faculty/caliskan-cantay/index.html\">Cantay Caliskan</a> at the University of Rochester, I study nonverbal behavior in international diplomacy. We <mark>developed a computer vision methodology</mark> to analyze approximately <mark>3,500 diplomatic meeting videos</mark>, examining what political leaders communicate beyond their official statements.",
+      "I <mark>independently developed <a href=\"p/paper-signalos.html\">SignalOS</a></mark>, a <mark>news reading system for prediction markets</mark>, to study information aggregation in <mark>geopolitical forecasting</mark>. I am particularly interested in how dependencies between news sources affect the reliability of forecasts and how these forecasts compare with prediction markets.",
+      "In electrical and computer engineering, I work with Professors <a href=\"https://ece.engineering.gwu.edu/guru-prasadh-v-venkataramani\">Guru Venkataramani</a> and <a href=\"https://ece.engineering.gwu.edu/suresh-subramaniam\">Suresh Subramaniam</a> on <mark>photonic computing architectures</mark>, focusing on workload-adaptive hardware, reconfiguration latency, and energy efficiency.",
       "I also work on the <mark>reliability of language model agents</mark>, particularly how the representation of permission history influences their decisions under identical action supervision.",
-      '<span class="fo-phd">I am interested in all of these different topics, and I am <mark>applying to PhD programs for Fall 2027</mark> to continue research at the intersection of <mark>physics, computation, and complex systems</mark>.</span>'
+      "I am <mark>applying to PhD programs for Fall 2027</mark> and am interested in continuing research at the intersection of <mark>physics, computation, and complex systems</mark>."
     ],
     bioEnd: [
       'Feel free to reach out to discuss any of my research. <a href="mailto:ilgazkuscu@gmail.com">ilgazkuscu@gmail.com</a> · <a href="files/Ilgaz_Kuscu_CV.pdf" data-cv>CV</a>'
@@ -170,10 +178,10 @@ window.SITE = {
     {
       id: "pact", featured: true,
       slides: [
-        { type: "title", kicker: "Paper under review: Polytropos", title: "PACT", sub: "Optical-domain computing: how much precision does signal processing need?", note: "With Profs. Guru Venkataramani and Suresh Subramaniam, GWU Electrical and Computer Engineering" },
+        { type: "title", kicker: "Preprint: arXiv:2612.24764", title: "PACT", sub: "Optical-domain computing: how much precision does signal processing need?", note: "With Profs. Guru Venkataramani and Suresh Subramaniam, GWU Electrical and Computer Engineering" },
         { type: "text", kicker: "The question", title: "Linear algebra is the bottleneck", body: "MIMO wireless processing is dominated by linear algebra that costs energy and time. The group works on computing in the optical domain. The question here: how much numerical precision does the algorithm really need?" },
         { type: "steps", kicker: "The approach", title: "Strip the algorithm down", steps: [{ h: "Start", t: "A MIMO algorithm in 64-bit arithmetic" }, { h: "Reduce", t: "Move the arithmetic to 8-bit" }, { h: "Simplify", t: "Rework the singular value decomposition step" }, { h: "Measure", t: "Energy and latency against the 64-bit version" }] },
-        { type: "stats", kicker: "Preliminary result", title: "Less energy, less waiting", stats: [{ v: "80%", l: "lower energy and latency, best case" }, { v: "8-bit", l: "down from 64-bit" }] },
+        { type: "stats", kicker: "Preliminary result", title: "Less energy, less waiting", stats: [{ v: "78%", l: "less execution time and photonic energy, 16 drivers" }, { v: "8-bit", l: "down from 64-bit" }] },
         { type: "text", kicker: "Where it stands", title: "Preliminary, not yet published", body: "The accuracy cost of 8-bit arithmetic is still being characterized across workloads. I joined the group as a Graduate Research Assistant in October 2026." }
       ],
       title: "PACT, Optical-Domain Computing",
@@ -181,12 +189,12 @@ window.SITE = {
       status: "In progress", period: "Oct 2026 - present",
       collaborators: "Profs. Guru Venkataramani and Suresh Subramaniam, GWU ECE",
       summary: "Cutting the energy and latency of signal-processing algorithms with lower precision and optical computation.",
-      metrics: [{ v: "80%", l: "less energy and latency, best case, preliminary" }],
+      metrics: [{ v: "78%", l: "less execution time and photonic energy with 16 drivers, in simulation" }],
       question: "MIMO wireless processing is dominated by linear algebra that is expensive in energy and time. How much precision does it really need?",
       method: "Reduce a MIMO algorithm from 64-bit to 8-bit arithmetic and simplify its singular value decomposition (SVD) step, as part of a group working on computation in the optical domain.",
       data: "Not disclosed before publication.",
       contribution: "Graduate Research Assistant on the project.",
-      results: "Preliminary: up to 80% lower energy and latency for the MIMO algorithm.",
+      results: "In simulations with 16 drivers, execution time fell by 77.6% and photonic energy use by 77.8% relative to canonical SVD (arXiv:2612.24764).",
       limitations: "Preliminary and unpublished. Accuracy cost at 8-bit is still being characterized across workloads.",
       reproducibility: "Lab-internal until publication.",
       implications: "Lower-precision linear algebra is the same lever that makes large models cheaper to run.",
@@ -275,9 +283,9 @@ window.SITE = {
       category: "Forecasting",
       status: "Upcoming", period: "Spring 2027",
       collaborators: "GWU Data Science capstone",
-      summary: "Capstone project on the IMF GeoPulse project. One of 3 students selected.",
+      summary: "GWU capstone with the IMF on economic exposure to conflict, planned for Spring 2027. One of 3 students selected.",
       metrics: [],
-      question: "Scope to be defined with the project team in Spring 2027.",
+      question: "IMF GeoPulse is a GWU Data Science capstone with the International Monetary Fund, planned for January to May 2027. The task is to estimate economic exposure to conflict by matching conflict events to 1 km grid cells. I was selected as one of three students. The project has not started.",
       method: "To be defined.",
       data: "To be defined.",
       contribution: "Selected as one of 3 students.",
@@ -304,7 +312,7 @@ window.SITE = {
     threads: [
       { title: "Faces, not statements", text: "What leaders do on camera when the communiqué says something else, and how the tail of violence moves during a war. Read from 3,500 meeting videos, conflict event logs and evacuation maps.", href: "#section-papers", cta: "Papers" },
       { title: "News as evidence", text: "An auditable hazard model that traces each forecast change to a dated report, discounts repeated coverage, and is evaluated against market prices.", href: "p/paper-signalos.html", cta: "Paper" },
-      { title: "Light, rewired", text: "Light multiplies matrices fast; reprogramming the chip is what costs. Polytropos programs photonic accelerators by hardware state and skips redundant reconfigurations, cutting latency and energy up to 80% on target workloads.", href: "p/paper-polytropos.html", cta: "Polytropos" }
+      { title: "Light, rewired", text: "Light multiplies matrices fast; reprogramming the chip is what costs. MeshAlign aligns consecutive matrix decompositions and skips redundant reconfigurations, which makes execution 4.46x faster with 16 drivers.", href: "p/paper-meshalign.html", cta: "MeshAlign" }
     ],
     next: "Next, I want to use the timing of evacuation orders and summits as natural experiments, to move from correlation to cause.",
     tools: "Toolkit: statistics, machine learning, computer vision and LLMs, and the habit of trying to break my own results."
@@ -327,7 +335,7 @@ window.SITE = {
       authors: ["Ilgaz Kuscu"],
       title: "SignalOS: An Auditable News-Driven Hazard Model for Political Event Forecasting, Evaluated Against a Prediction Market",
       venue: "", date: "Dec 2026",
-      tag: "Interactive figure", status: "Preprint", thumb: "signalos", venueLogo: "", cover: "img/logos/signalos.jpg",
+      tag: "Interactive figure", status: "Working paper", links: [["Code", "https://github.com/ilgazkuscu/SignalOS"]], thumb: "signalos", venueLogo: "", cover: "img/logos/signalos.jpg",
       line: "A transparent hazard model that traces every forecast change to a dated news report, evaluated against market prices on eight U.S.-Iran deadlines.",
       abstract: "",
       project: "signalos"
@@ -337,7 +345,7 @@ window.SITE = {
       authors: ["Cantay Caliskan", "Ilgaz Kuscu"],
       title: "Seeing Diplomacy: Measuring American Presidential Behavior in 3,500 Bilateral Meeting Videos",
       venue: "Southern Political Science Association (SPSA) Annual Meeting", date: "2027",
-      status: "Accepted", thumb: "seeing-diplomacy", venueLogo: "img/logos/spsa.png", cover: "img/papers/sd-reagan-hussein.jpg",
+      status: "Accepted for presentation", links: [["SSRN", "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788838"]], thumb: "seeing-diplomacy", venueLogo: "img/logos/spsa.png", cover: "img/papers/sd-reagan-hussein.jpg",
       line: "A computer-vision dataset built from these meetings, with 35,000+ reference photos of 1,750 world leaders.",
       abstract: "Treats presidential diplomatic video as behavioral data. A multimodal framework combining face recognition, facial emotion analysis, speech transcription and multimodal LLMs measures affect, distance, body language, hierarchy and signals of cooperation and tension, and tests whether they track the state of bilateral relations beyond what leaders say.",
       project: "seeing-diplomacy"
@@ -347,7 +355,7 @@ window.SITE = {
       authors: ["Melik Ozolcer", "Ilgaz Kuscu", "Sang Won Bae"],
       title: "Learning to Act on Permission History",
       venue: "ACL Rolling Review", date: "Oct 2026",
-      status: "Under review", thumb: "permission-history", venueLogo: "img/logos/acl-arr.svg", cover: "img/papers/ph-cover.svg",
+      status: "Under review", badge: "Under review", thumb: "permission-history", venueLogo: "img/logos/acl-arr.svg", cover: "img/papers/ph-cover.svg",
       line: "Teaching AI agents to remember which approvals still stand: act on approved work, skip what was withdrawn.",
       abstract: "",
       project: null
@@ -355,10 +363,10 @@ window.SITE = {
     {
       kind: "Research paper",
       authors: ["Ali Suvizi", "Srinija Ramichetty", "Ege Dogan", "Ilgaz Kuscu", "Suresh Subramaniam", "Guru Venkataramani"],
-      title: "Polytropos: State-Aware Matrix Programming of Photonic Accelerators",
-      venue: "IEEE Computer Architecture Letters (CAL)", date: "Dec 2026",
-      status: "Under review", thumb: "pact", venueLogo: "img/logos/ieee.svg", cover: "img/papers/polytropos-cover.jpg", coverPos: "center 55%",
-      line: "Programming photonic accelerators by hardware state, which cuts latency and energy up to 80% on target workloads.",
+      title: "Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions",
+      venue: "arXiv:2612.24764", date: "Dec 2026",
+      status: "Preprint", badge: "arXiv", links: [["arXiv", "https://arxiv.org/abs/2612.24764"]], thumb: "pact", venueLogo: "", cover: "img/papers/polytropos-cover.jpg", coverPos: "center 55%",
+      line: "MeshAlign aligns consecutive matrix decompositions so a photonic accelerator needs fewer phase-shifter updates between matrices.",
       abstract: "",
       project: "pact"
     },
@@ -366,8 +374,8 @@ window.SITE = {
       kind: "Conference paper",
       authors: ["Ali Suvizi", "Ilgaz Kuscu", "Guru Venkataramani"],
       title: "Prisma: A Workload-Adaptive Photonic Chiplet Architecture for Heterogeneous AI Computation",
-      venue: "IEEE/ACM International Symposium on Microarchitecture (MICRO)", date: "2027",
-      status: "In preparation", thumb: "pact", venueLogo: "img/logos/micro.svg", cover: "img/papers/prisma-cover.svg",
+      venue: "", date: "",
+      status: "In preparation", badge: "In prep", noPage: true, thumb: "pact", venueLogo: "", cover: "img/papers/prisma-cover.svg",
       line: "A photonic chiplet architecture for AI workloads.",
       abstract: "",
       project: "prisma"
@@ -385,7 +393,7 @@ window.SITE = {
   ],
 
   experience: [
-    { when: "Oct 2026 - present", role: "Graduate Research Assistant", org: "GWU Electrical and Computer Engineering", text: "Optical-domain computing with Profs. Guru Venkataramani and Suresh Subramaniam. Preliminary: up to 80% lower energy and latency for a MIMO algorithm.", project: "pact" },
+    { when: "Oct 2026 - present", role: "Graduate Research Assistant", org: "GWU Electrical and Computer Engineering", text: "Optical-domain computing with Profs. Guru Venkataramani and Suresh Subramaniam. In simulations with 16 drivers, our method cut execution time by 77.6% and photonic energy use by 77.8% relative to canonical SVD (arXiv:2612.24764).", project: "pact" },
     { when: "Jun 2026 - present", role: "Research Assistant (remote)", org: "University of Rochester", text: "With Prof. Cantay Caliskan. Built the image and validation pipelines for Seeing Diplomacy, accepted at SPSA 2027.", project: "seeing-diplomacy" },
     { when: "Jan 2026 - present", role: "Independent researcher, SignalOS", org: "Independent", text: "Designed, built and evaluated the model. Working paper, December 2026.", project: "signalos" },
     { when: "Apr 2024 - Nov 2024", role: "Research Assistant", org: "LMU Munich, ATLAS Open Data (CERN)", text: "Rebuilt the 2015-2016 Higgs diphoton analysis: up to 20× faster processing, about 50% more usable data.", project: "atlas" }
@@ -559,7 +567,7 @@ window.SITE.paperPages = {
    ]
   ],
   "pdf": "",
-  "note": "Paper forthcoming at the SPSA 2027 Annual Meeting."
+  "note": "Accepted for presentation at the SPSA 2027 Annual Meeting. Corpus paper on SSRN: Faces of Diplomacy."
  },
  "permission-history": {
   "background": {"paras": ["AI agents now act through tools: they search, send messages and edit files for a user (Yao et al. 2023). Work on agent safety tests whether an agent takes risky actions it should avoid (Ruan et al. 2024).", "Permission is more than a single yes or no. Privacy research treats an information flow as appropriate only within the norms of its context (Nissenbaum 2004). For an agent, that context includes time: a user can approve a task and later withdraw the approval. This project studies how agents track that history."], "refs": [["Nissenbaum 2004", "Helen Nissenbaum. Privacy as contextual integrity. Washington Law Review, 79(1), 2004."], ["Yao et al. 2023", "Shunyu Yao et al. ReAct: Synergizing reasoning and acting in language models. International Conference on Learning Representations (ICLR), 2023."], ["Ruan et al. 2024", "Yangjun Ruan et al. Identifying the risks of LM agents with an LM-emulated sandbox. International Conference on Learning Representations (ICLR), 2024."]]},
@@ -593,24 +601,24 @@ window.SITE.paperPages = {
   "abstract": "A photonic chiplet architecture for AI workloads. Details will follow with the paper.",
   "key": [],
   "pdf": "",
-  "note": "In preparation for IEEE/ACM MICRO 2027."
+  "note": "In preparation."
  },
  "pact": {
-  "background": {"paras": ["Photonic processors compute a matrix product by sending light through a mesh of interferometers. Any unitary matrix can be built from such a mesh (Reck et al. 1994; Clements et al. 2016), and Shen et al. (2017) used one to run neural network computations.", "Phase shifters in the mesh set the matrix, so changing the matrix means retuning the hardware. Work on these accelerators therefore asks how to program them so that reconfiguration costs less. Polytropos addresses that question."], "refs": [["Reck et al. 1994", "Michael Reck, Anton Zeilinger, Herbert J. Bernstein, Philip Bertani. Experimental realization of any discrete unitary operator. Physical Review Letters, 73(1), 1994."], ["Clements et al. 2016", "William R. Clements et al. Optimal design for universal multiport interferometers. Optica, 3(12), 2016."], ["Shen et al. 2017", "Yichen Shen et al. Deep learning with coherent nanophotonic circuits. Nature Photonics, 11, 2017."]]},
-  "pid": "polytropos",
+  "background": {"paras": ["Photonic processors compute a matrix product by sending light through a mesh of interferometers. Any unitary matrix can be built from such a mesh (Reck et al. 1994; Clements et al. 2016), and Shen et al. (2017) used one to run neural network computations.", "Phase shifters in the mesh set the matrix, so changing the matrix means retuning the hardware. Work on these accelerators therefore asks how to program them so that reconfiguration costs less. MeshAlign addresses that question."], "refs": [["Reck et al. 1994", "Michael Reck, Anton Zeilinger, Herbert J. Bernstein, Philip Bertani. Experimental realization of any discrete unitary operator. Physical Review Letters, 73(1), 1994."], ["Clements et al. 2016", "William R. Clements et al. Optimal design for universal multiport interferometers. Optica, 3(12), 2016."], ["Shen et al. 2017", "Yichen Shen et al. Deep learning with coherent nanophotonic circuits. Nature Photonics, 11, 2017."]]},
+  "pid": "meshalign",
   "aff": [["Ali Suvizi",""],["Srinija Ramichetty",""],["Ege Dogan",""],["Ilgaz Kuscu",""],["Suresh Subramaniam",""],["Guru Venkataramani",""]],
   "absLabel": "Summary",
-  "abstract": "Photonic accelerators compute matrix operations with light, which changes the cost model of programming them: every reconfiguration of the hardware costs latency and energy. We examine reconfiguration from first principles and propose a state-aware method that skips operations that leave the hardware state unchanged. On target workloads the method reduces latency and energy by about 80%. Replicating published results before comparison revealed discrepancies of up to 3x.",
+  "abstract": "Photonic accelerators compute matrix operations with light, which changes the cost model of programming them: every reconfiguration of the hardware costs latency and energy. We examine reconfiguration from first principles and propose a state-aware method that skips operations that leave the hardware state unchanged. With 16 programming drivers the method, MeshAlign, runs 4.46x faster than canonical SVD and uses 77.8% less modeled photonic-side energy. With 128 drivers the gains are 1.55x and 36.0%. Replicating published results before comparison revealed discrepancies of up to 3x.",
   "fig": "pact",
   "figCap": "Schematic of an optical computing element: one input beam split into several outputs.",
   "key": [
    [
     "Key result",
-    "About 80% lower latency and energy on target workloads, because redundant reconfiguration operations are skipped. The result is preliminary and limited to the target workloads."
+    "On 128 successive MIMO channel matrices, MeshAlign updates 219 of 512 phase shifters per matrix on average, down from 403 with canonical SVD. With 16 programming drivers it runs 4.46x faster and uses 77.8% less modeled photonic-side energy. With 128 drivers the gains are 1.55x and 36.0%. All results come from simulation."
    ]
   ],
   "pdf": "",
-  "note": "Under review at IEEE Computer Architecture Letters (CAL)."
+  "note": "Preprint, arXiv:2612.24764, December 2026."
  },
  "conflict-power-laws": {
   "background": {"paras": ["Wars and attacks have heavy tails: a few events cause most of the deaths. Richardson (1948) found that the number of wars falls as a power of their death toll. Clauset, Young and Gleditsch (2007) found the same law for terrorist attacks.", "Two explanations compete. Cederman (2003) models war sizes as self-organized criticality, where tension builds across the state system and is released in events of every size. Johnson and coauthors model a single conflict, in which armed groups keep merging and splitting; their fusion-fission model predicts an exponent near 2.5 (Bohorquez et al. 2009). In both, the exponent says something about how violence is organized, so a change in the exponent points to a change in the groups or in the constraints on them.", "Bargaining theory treats war as a failure to agree, driven by private information and commitment problems (Fearon 1995). This paper asks whether shifts in the tail of event sizes line up with changes in the conditions of the conflict, such as the restrictions on Gaza that it maps."], "refs": [["Richardson 1948", "Lewis F. Richardson. Variation of the frequency of fatal quarrels with magnitude. Journal of the American Statistical Association, 43(244), 1948."], ["Fearon 1995", "James D. Fearon. Rationalist explanations for war. International Organization, 49(3), 1995."], ["Cederman 2003", "Lars-Erik Cederman. Modeling the size of wars: From billiard balls to sandpiles. American Political Science Review, 97(1), 2003."], ["Clauset et al. 2007", "Aaron Clauset, Maxwell Young, Kristian S. Gleditsch. On the frequency of severe terrorist events. Journal of Conflict Resolution, 51(1), 2007."], ["Bohorquez et al. 2009", "Juan C. Bohorquez, Sean Gourley, Alexander R. Dixon, Michael Spagat, Neil F. Johnson. Common ecology quantifies human insurgency. Nature, 462, 2009."]]},
@@ -697,13 +705,13 @@ window.SITE.decks = {
     ]
   },
   "pact": {
-    cite: "Suvizi, Ramichetty, Dogan, Kuscu, Subramaniam and Venkataramani, under review",
-    cover: { title: "Reconfiguring by state saves about 80% latency and energy", text: "PACT is our work on programming photonic accelerators, which compute matrix operations with light.", meta: "Ali Suvizi, Srinija Ramichetty, Ege Dogan, Ilgaz Kuscu, Suresh Subramaniam and Guru Venkataramani. Polytropos: State-Aware Matrix Programming of Photonic Accelerators. Under review. GWU Electrical and Computer Engineering." },
+    cite: "Suvizi, Ramichetty, Dogan, Kuscu, Subramaniam and Venkataramani, arXiv:2612.24764",
+    cover: { title: "MeshAlign runs 4.46x faster than canonical SVD with 16 drivers", text: "PACT is our work on programming photonic accelerators, which compute matrix operations with light.", meta: "Ali Suvizi, Srinija Ramichetty, Ege Dogan, Ilgaz Kuscu, Suresh Subramaniam and Guru Venkataramani. Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions. arXiv:2612.24764. GWU Electrical and Computer Engineering." },
     slides: [
       { ch: "Motivation", title: "Photonic hardware spends time on redundant reconfiguration", bullets: ["Moving from electronic to photonic computing changes the cost model", "Each reconfiguration adds latency and energy", "So operations that repeat a state are wasted"] },
       { ch: "Method", title: "We examine reconfiguration from first principles", bullets: ["Model which operations change the hardware state", "Skip operations that leave the state unchanged", "Replicate published results before comparing"] },
-      { ch: "Result", title: "About 80% lower latency and energy on target workloads", bullets: ["Preliminary, measured on target workloads only", "Replication found discrepancies of up to $3\\times$ in published results"] },
-      { ch: "Open questions", title: "Does the saving hold beyond the target workloads?", bullets: ["Characterize accuracy and cost across workloads", "Paper under review"], link: { label: "Code", href: "https://github.com/ilgazkuscu", note: "lab-internal until publication" } }
+      { ch: "Result", title: "4.46x faster and 77.8% less photonic energy with 16 drivers", bullets: ["Simulation on 128 successive MIMO channel matrices", "With 128 drivers: 1.55x faster and 36.0% less energy", "Replication found discrepancies of up to $3\\times$ in published results"] },
+      { ch: "Open questions", title: "Does the saving hold beyond the target workloads?", bullets: ["Characterize accuracy and cost across workloads", "Preprint on arXiv"], link: { label: "Code", href: "https://github.com/ilgazkuscu", note: "lab-internal until publication" } }
     ]
   },
   "atlas": {
