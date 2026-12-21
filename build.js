@@ -416,7 +416,7 @@ function axHead(o) {
   <meta name="twitter:card" content="summary_large_image">
   <meta name="citation_title" content="${esc(o.title)}">
   ${(o.authors || []).map((a) => `<meta name="citation_author" content="${esc(a)}">`).join("\n  ")}
-  ${o.date ? `<meta name="citation_publication_date" content="${esc(o.date)}">` : ""}
+  ${o.date ? `<meta name="citation_publication_date" content="${esc(o.date)}">` : ""}${o.pdf ? `\n  <meta name="citation_pdf_url" content="${SITE_URL}${esc(o.pdf)}">` : ""}
   <link rel="me" href="https://orcid.org/0009-0006-0860-7327">
   ${AX_ICON}
   ${AX_CSS}${o.extraHead || ""}
@@ -667,7 +667,7 @@ function signalosPaperPage(pub, P) {
   };
   const toc = [["", "Abstract", "abstract"], ["", "Figure 1 (interactive)", "so-fig"], ...bgToc(P), ["1", T.s1, "S1"], ["2", T.s2, "S2"], ["3", T.s3, "S3", [["3.1", T.s31, "S3.SS1"], ["3.2", T.s32, "S3.SS2"], ["3.3", T.s33, "S3.SS3"], ["3.4", T.s34, "S3.SS4"]]], ["4", T.s4, "S4", [["4.1", T.s41, "S4.SS1"], ["4.2", T.s42, "S4.SS2"]]], ["5", T.s5, "S5"], ["6", T.s6, "S6"], ["7", T.s7, "S7"], ["", "Code and citation", "S8"], ["", "References", "bib"]];
   const links = `<a class="ax-screen" href="#so-fig">Interactive Figure 1</a>${P.pdf ? `<a class="ax-screen" href="../${esc(P.pdf)}">PDF</a>` : ""}<a href="${esc(P.code)}">Code</a><a class="ax-screen" href="#S8">Cite</a><a class="ax-print" href="${SITE_URL}p/paper-${P.pid}.html">Web version with the interactive figure</a>`;
-  return `${axHead({ title: pub.title, desc: pub.line, file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors, date: "2026/12" })}
+  return `${axHead({ title: pub.title, desc: pub.line, file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors, date: "2026/12", pdf: P.pdf })}
 <body>
   ${axChrome({ toc, back: ["All papers", "../index.html#section-papers"] })}
   <main class="ax-main">
