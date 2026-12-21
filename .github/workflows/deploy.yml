@@ -31,7 +31,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site
-          cp -r index.html 404.html sitemap.xml robots.txt .nojekyll css js img p fonts vendor signalos _site/
+          cp -r index.html 404.html sitemap.xml robots.txt googleda999b238bee7e31.html .nojekyll css js img p fonts vendor signalos _site/
           if [ -d files ]; then cp -r files _site/; fi
 
       - name: Upload artifact
