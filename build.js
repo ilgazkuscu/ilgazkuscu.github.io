@@ -119,6 +119,7 @@ const sectionHeading = (light, bold, mb = "mb-5") => `<div class="row ${mb}"><di
 // ---------- index.html (al-folio layout) ----------
 const ABBR = [[/SPSA/, "SPSA"], [/ACL Rolling Review/, "ARR"], [/Computer Architecture Letters/, "IEEE CAL"], [/MICRO/, "MICRO"]];
 const abbr = (x) => x.badge || (ABBR.find(([re]) => re.test(x.venue || "")) || [0, x.status === "Preprint" ? "Preprint" : "Working paper"])[1];
+const abbrCls = (x) => (/accepted/i.test(x.status || "") ? "pub-acc" : /^arXiv$/i.test(abbr(x)) ? "pub-arx" : /working/i.test(x.status || "") ? "pub-wp" : /review/i.test(x.status || "") ? "pub-rev" : "pub-prep");
 function folio(base, active, title, main) {
   const p = S.person;
   const nav = [["index.html", "about"], ["index.html#section-papers", "publications"], ["p/projects.html", "projects"], ["p/blog.html", "blog"], ["p/cv.html", "cv"]];
@@ -156,7 +157,7 @@ function folio(base, active, title, main) {
       <h2 id="section-papers">publications</h2>
       <ol class="fo-pubs">
         ${S.publications.map((x) => `<li>
-          <div class="fo-abbr"><abbr>${esc(abbr(x))}</abbr></div>
+          <div class="fo-abbr"><abbr class="${abbrCls(x)}">${esc(abbr(x))}</abbr></div>
           <div class="fo-pub">
             <div class="fo-title">${esc(x.title)}</div>
             <div class="fo-author">${au(x.authors)}</div>
