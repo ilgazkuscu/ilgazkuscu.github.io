@@ -2,12 +2,13 @@
 :root{--fo-bg:#fff;--fo-text:#000;--fo-light:#6e6e6e;--fo-theme:#0b7f7a;--fo-div:rgba(0,0,0,.1);--fo-foot:#1c1c1d;--fo-foot-text:#e8e8e8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;padding:57px 0 60px;background:var(--fo-bg);color:var(--fo-text);font:300 16px/1.6 Roboto,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;flex-direction:column;margin:0;padding:57px 0 0;background:var(--fo-bg);color:var(--fo-text);font:300 16px/1.6 Roboto,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--fo-theme);text-decoration:none}
 a:hover{text-decoration:underline}
 b,strong{font-weight:500}
 .fo-wrap{max-width:930px;margin:0 auto;padding:0 15px}
 /* Safari paints selection highlights out to the nearest positioned box; keep them inside the text column */
+main.fo-wrap{flex:1 0 auto;width:100%;padding-bottom:2.5rem}
 main.fo-wrap,.fo-head,.fo-bio,.fo-profile,article{position:relative}
 ::selection{background:rgba(14,143,138,.22)}
 .fo-skip{position:absolute;left:-9999px}
@@ -29,7 +30,7 @@ main.fo-wrap,.fo-head,.fo-bio,.fo-profile,article{position:relative}
 .fo-menu-box,.fo-burger{display:none}
 
 /* Heading and bio */
-.fo-head{margin:3rem 0 2rem}
+.fo-head{margin:2.2rem 0 1.6rem}
 .fo-head h1{margin:0 0 .5rem;font-size:2.6rem;font-weight:300;line-height:1.2}
 .fo-head h1 b{font-weight:700}
 .fo-desc{margin:0;color:var(--fo-light)}
@@ -83,7 +84,7 @@ th{width:20%;font-weight:700;white-space:nowrap}
 /* Contact icons and footer */
 .fo-orcid{font:700 13px Arial,sans-serif;width:27px;height:27px;border-radius:50%;border:2px solid currentColor;align-items:center;justify-content:center}
 .fo-note{margin:.9rem 0 0;font-size:.9rem}
-.fo-foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--fo-foot);color:var(--fo-foot-text);font-size:.75rem;text-align:center}
+.fo-foot{margin-top:auto;background:var(--fo-foot);color:var(--fo-foot-text);font-size:.75rem;text-align:center}
 .fo-foot .fo-wrap{padding-top:9px;padding-bottom:8px}
 
 @media (max-width:760px){
