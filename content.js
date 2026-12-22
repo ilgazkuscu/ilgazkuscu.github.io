@@ -16,6 +16,7 @@ window.SITE = {
   newsItems: [
     { date: "Dec 2026", html: 'New preprint on arXiv: <a href="https://arxiv.org/abs/2612.24764">Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions</a>.' },
     { date: "Dec 2026", html: '<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788838">Faces of Diplomacy</a>, a corpus of filmed meetings between American presidents and foreign leaders (with Cantay Caliskan), is on SSRN.' },
+    { date: "Dec 2026", html: 'Selected (1 of 3 students) for the Spring 2027 GWU capstone with the International Monetary Fund (<a href="p/project-imf-geopulse.html">IMF GeoPulse</a>), measuring economic exposure to conflict at 1 km resolution.' },
     { date: "Dec 2026", html: 'DataPol Club: <a href="p/datapol-france.html">is France heading for another May 1968?</a>' },
     { date: "Dec 2026", html: 'The <a href="p/paper-signalos.html">SignalOS working paper</a> is online.' },
     { date: "Oct 2026", html: "Started as Graduate Research Assistant, GWU ECE." },
