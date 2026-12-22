@@ -3,11 +3,25 @@
   var q = new URLSearchParams(location.search);
   var onGo = /\/p\/go\.html$/.test(location.pathname);
   var file = onGo && { cv: "Ilgaz_Kuscu_CV.pdf", signalos: "Kuscu_2026_SignalOS_working_paper.pdf" }[q.get("to")];
-  function leave() { if (onGo) location.replace(file ? "../files/" + file : "/"); }
+  var left = false;
+  function leave() {
+    if (!onGo || left) return;
+    left = true;
+    location.replace(file ? "../files/" + file : "/");
+  }
+  function strip(k) {
+    try {
+      var u = new URL(location.href);
+      u.searchParams.delete(k);
+      if (history && history.replaceState) history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
   try {
     var L = localStorage, S = sessionStorage;
-    if (q.has("notrack")) L.setItem("nt", "1");
+    if (q.has("notrack")) { L.setItem("nt", "1"); strip("notrack"); }
+    if (q.has("track")) { L.removeItem("nt"); strip("track"); }
     if (L.getItem("nt") || navigator.webdriver) return leave();
+    if (location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\]|::1)$/.test(location.hostname)) return leave();
     if (q.get("r")) S.setItem("r", q.get("r"));
     var U = "https://site-visits.clever-carson.workers.dev/v";
     var id = Math.random().toString(36).slice(2, 12), ts = Date.now(), sc = 0, clicks = [];
@@ -30,10 +44,16 @@
     function read() {
       return Object.keys(secs).sort(function (x, y) { return secs[y] - secs[x]; }).slice(0, 4).map(function (k) { return k + ":" + secs[k]; }).join(",");
     }
-    function send(c) {
+    function send(c, cb) {
       if (typeof c === "string" && c && clicks.indexOf(c) < 0 && clicks.length < 5) clicks.push(c);
       var d = JSON.stringify({ id: id, ts: ts, p: location.pathname, r: from, ref: S.getItem("r") || "", t: Math.round((Date.now() - ts) / 1000), sc: sc, c: clicks, s: read() });
-      if (!navigator.sendBeacon || !navigator.sendBeacon(U, d)) fetch(U, { method: "POST", body: d, keepalive: true });
+      if (cb) {
+        var timer = setTimeout(cb, 260);
+        if (navigator.sendBeacon && navigator.sendBeacon(U, d)) { clearTimeout(timer); setTimeout(cb, 90); return; }
+        fetch(U, { method: "POST", body: d, keepalive: true }).then(function () { clearTimeout(timer); cb(); }, function () { clearTimeout(timer); cb(); });
+        return;
+      }
+      if (!navigator.sendBeacon || !navigator.sendBeacon(U, d)) fetch(U, { method: "POST", body: d, keepalive: true }).catch(function () {});
     }
     addEventListener("scroll", function () {
       var h = document.documentElement, m = h.scrollHeight - innerHeight;
@@ -49,8 +69,8 @@
       if (c) send(c);
     }, true);
     document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") send(); });
-    addEventListener("pagehide", send);
-    send(file ? "pdf:" + file : "");
-  } catch (e) {}
-  leave();
+    addEventListener("pagehide", function () { send(); });
+    if (onGo) { send(file ? "pdf:" + file : "", leave); return; }
+    send("");
+  } catch (e) { leave(); }
 })();

@@ -37,7 +37,7 @@ window.SITE = {
       "I <mark>independently developed <a href=\"p/paper-signalos.html\">SignalOS</a></mark>, a <mark>news reading system for prediction markets</mark>, to study information aggregation in <mark>geopolitical forecasting</mark>. I am particularly interested in how dependencies between news sources affect the reliability of forecasts and how these forecasts compare with prediction markets.",
       "In electrical and computer engineering, I work with Professors <a href=\"https://ece.engineering.gwu.edu/guru-prasadh-v-venkataramani\">Guru Venkataramani</a> and <a href=\"https://ece.engineering.gwu.edu/suresh-subramaniam\">Suresh Subramaniam</a> on <mark>photonic computing architectures</mark>, focusing on workload-adaptive hardware, reconfiguration latency, and energy efficiency.",
       "I also work on the <mark>reliability of language model agents</mark>, particularly how the representation of permission history influences their decisions under identical action supervision.",
-      "I am <mark>applying to PhD programs for Fall 2027</mark> and am interested in continuing research at the intersection of <mark>physics, computation, and complex systems</mark>."
+      "I am <mark>applying to PhD programs for Fall 2027</mark> and plan to continue studying <mark>complex systems through physics and computation</mark>."
     ],
     bioEnd: [
       'Feel free to reach out to discuss any of my research. <a href="mailto:ilgazkuscu@gmail.com">ilgazkuscu@gmail.com</a> · <a href="files/Ilgaz_Kuscu_CV.pdf" data-cv>CV</a>'
@@ -328,7 +328,7 @@ window.SITE = {
     applyos: { aff: "Independent project", code: "", status: "Piloting with first users at GW." },
     atlas: { aff: "LMU Munich, ATLAS Open Data", code: "https://github.com/ilgazkuscu/CERN-THESIS", status: "Completed November 2024.", img: ["img/projects/atlas-diphoton.png", "Diphoton invariant mass spectrum with signal plus background fit", "Diphoton invariant-mass spectrum from ATLAS Open Data (13 TeV, 10 fb$^{-1}$) after photon identification, transverse-momentum, isolation and pseudorapidity cuts, with a fourth-order polynomial background and a signal-plus-background fit at $m_H = 125$ GeV. The lower panel shows data minus background."] }
   },
-  paperOrder: ["conflict-power-laws", "seeing-diplomacy", "signalos", null, "pact", "prisma"],
+  paperOrder: ["conflict-power-laws", "seeing-diplomacy", "signalos", null, "pact"],
   portfolioOrder: ["signalos", "atlas", "portwatch", "imf-geopulse", "oasis", "gdp-nowcast", "applyos"],
 
   publications: [
@@ -337,7 +337,7 @@ window.SITE = {
       authors: ["Ilgaz Kuscu"],
       title: "SignalOS: An Auditable News-Driven Hazard Model for Political Event Forecasting, Evaluated Against a Prediction Market",
       venue: "", date: "Dec 2026",
-      tag: "Interactive figure", status: "Working paper", links: [["PDF", "files/Kuscu_2026_SignalOS_working_paper.pdf"], ["Code", "https://github.com/ilgazkuscu/SignalOS"]], thumb: "signalos", venueLogo: "", cover: "img/logos/signalos.jpg",
+      tag: "Interactive figure", tagHref: "#so-fig", status: "Working paper", links: [["PDF", "files/Kuscu_2026_SignalOS_working_paper.pdf"], ["Code", "https://github.com/ilgazkuscu/SignalOS"]], thumb: "signalos", venueLogo: "", cover: "img/logos/signalos.jpg",
       line: "A transparent hazard model that traces every forecast change to a dated news report, evaluated against market prices on eight U.S.-Iran deadlines.",
       abstract: "",
       project: "signalos"
@@ -371,16 +371,6 @@ window.SITE = {
       line: "MeshAlign aligns consecutive matrix decompositions so a photonic accelerator needs fewer phase-shifter updates between matrices.",
       abstract: "",
       project: "pact"
-    },
-    {
-      kind: "Conference paper",
-      authors: ["Ali Suvizi", "Ilgaz Kuscu", "Guru Venkataramani"],
-      title: "Prisma: A Workload-Adaptive Photonic Chiplet Architecture for Heterogeneous AI Computation",
-      venue: "", date: "",
-      status: "In preparation", badge: "In prep", noPage: true, thumb: "pact", venueLogo: "", cover: "img/papers/prisma-cover.svg",
-      line: "A photonic chiplet architecture for AI workloads.",
-      abstract: "",
-      project: "prisma"
     },
     {
       kind: "Working paper",

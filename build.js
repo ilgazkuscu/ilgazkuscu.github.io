@@ -144,10 +144,10 @@ function folio(base, active, title, main) {
       </div>
       <div class="fo-bio" id="section-research">
         ${p.bio.map((t) => `<p>${bioHtml(t)}</p>`).join("\n        ")}
-        ${p.bioEnd.map((t) => `<p>${t}</p>`).join("\n        ")}
+        ${p.bioEnd.map((t, i) => `<p${i === 0 ? ' id="section-contact"' : ""}>${t}</p>`).join("\n        ")}
       </div>
 
-      <h2>news</h2>
+      <h2 id="section-news">news</h2>
       <table class="fo-news">
         ${S.newsItems.map((n) => `<tr><th scope="row">${esc(n.date)}</th><td>${n.html}</td></tr>`).join("\n        ")}
       </table>
@@ -160,7 +160,7 @@ function folio(base, active, title, main) {
             <div class="fo-title">${esc(x.title)}</div>
             <div class="fo-author">${au(x.authors)}</div>
             <div class="fo-venue">${x.venue ? `<i>${esc(x.venue)}</i>, ` : ""}${esc([x.date, x.status].filter(Boolean).join(". "))}</div>
-            ${x.noPage && !(x.links || []).length ? "" : `<div class="fo-links">${x.noPage ? "" : `<a class="fo-btn" href="${paperHref(x)}">Read</a>${x.tag ? `<a class="fo-btn" href="${paperHref(x)}">${esc(x.tag)}</a>` : ""}`}${(x.links || []).map((k) => `<a class="fo-btn" href="${/^(https?:|mailto:)/.test(k[1]) ? "" : base}${esc(k[1])}">${esc(k[0])}</a>`).join("")}</div>`}
+            ${x.noPage && !(x.links || []).length ? "" : `<div class="fo-links">${x.noPage ? "" : `<a class="fo-btn" href="${paperHref(x)}">Read</a>${x.tag ? `<a class="fo-btn" href="${paperHref(x)}${esc(x.tagHref || "")}">${esc(x.tag)}</a>` : ""}`}${(x.links || []).map((k) => `<a class="fo-btn" href="${/^(https?:|mailto:)/.test(k[1]) ? "" : base}${esc(k[1])}">${esc(k[0])}</a>`).join("")}</div>`}
           </div>
         </li>`).join("\n        ")}
       </ol>
@@ -169,7 +169,7 @@ function folio(base, active, title, main) {
 `;
   const projMain = `    <header class="fo-head"><h1>projects</h1></header>
     <article>
-      <div class="fo-grid">
+      <div class="fo-grid" id="section-projects">
         ${portfolio.map((x) => `<a class="fo-card" href="${base}p/project-${x.id}.html">
           <div class="fo-cover">${cover(x.id, 300, base)}</div>
           <div class="fo-card-body"><h3>${esc(x.title)}</h3><p>${esc(x.summary || "")}</p><span class="fo-cat">${esc(x.category)}</span></div>
@@ -181,14 +181,14 @@ function folio(base, active, title, main) {
   const cvMain = `    <header class="fo-head"><h1>cv</h1></header>
     <article>
       <p><a class="fo-btn" href="${base}${esc(p.links.cv)}" data-cv>Download CV (PDF)</a></p>
-      <h3 class="fo-sub">Education</h3>
+      <h3 class="fo-sub" id="section-education">Education</h3>
       <table class="fo-cv">${S.education.map((e) => row(e.when, e.degree, e.org, e.text)).join("")}</table>
-      <h3 class="fo-sub">Experience</h3>
+      <h3 class="fo-sub" id="section-experience">Experience</h3>
       <table class="fo-cv">${S.experience.map((e) => row(e.when, e.role, e.org, e.text, e.project)).join("")}</table>
-      <h3 class="fo-sub">Community</h3>
+      <h3 class="fo-sub" id="section-community">Community</h3>
       <table class="fo-cv">${(S.community || []).filter((x) => x.tag).map((x) => `<tr><th scope="row">${esc(x.tag)}</th><td><span class="fo-cv-title">${esc(x.name)}</span><br><span class="fo-cv-text">${esc(x.text)}${x.link ? ` <a href="${base}${esc(x.link[1])}">${esc(x.link[0])}</a>` : ""}</span></td></tr>`).join("")}</table>
 
-      <h3 class="fo-sub">About</h3>
+      <h3 class="fo-sub" id="section-about">About</h3>
       ${p.aboutLines.map((t) => `<p>${t}</p>`).join("")}
     </article>`;
   const nfMain = `    <header class="fo-head"><h1>page not found</h1></header>
@@ -227,7 +227,7 @@ function folio(base, active, title, main) {
   ${HL ? `<a class="fo-top" href="${base}${esc(HL.href)}"><span class="fo-top-tag">${esc(HL.tag)}</span><span class="fo-top-date">${esc(HL.date)}</span><span class="fo-top-text">${esc(HL.text)}</span></a>` : ""}
   <header class="fo-nav" id="pb-navbar">
     <nav class="fo-wrap" aria-label="Main navigation">
-      ${active === "about" ? `<div class="fo-brand" id="section-contact">
+      ${active === "about" ? `<div class="fo-brand">
           ${icons}
         </div>` : `<a class="fo-brand" href="${base}index.html"><span><b>${esc(first)}</b> ${esc(rest.join(" "))}</span></a>`}
       <input type="checkbox" id="fo-menu" class="fo-menu-box" aria-label="Toggle navigation">
@@ -240,7 +240,7 @@ function folio(base, active, title, main) {
   <main id="main-content" class="fo-wrap">
 ${inner}
   </main>
-  <footer class="fo-foot"><div class="fo-wrap">&copy; Copyright ${new Date().getFullYear()} Ilgaz Kuscu.</div></footer>
+  <footer class="fo-foot"><div class="fo-wrap">&copy; Copyright ${new Date().getFullYear()} Ilgaz Kuscu. Page counts only, no cookies or stored IP (?notrack to opt out).</div></footer>
   <script src="${base}js/site.js"></script>
 </body>
 </html>
@@ -417,10 +417,9 @@ function axHead(o) {
   <link rel="canonical" href="https://ilgazkuscu.github.io/p/${o.file}">
   <meta property="og:url" content="https://ilgazkuscu.github.io/p/${o.file}">
   <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(o.image || "img/ilgaz-profile.jpg")}">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary_large_image">${o.scholar ? `
   <meta name="citation_title" content="${esc(o.title)}">
-  ${(o.authors || []).map((a) => `<meta name="citation_author" content="${esc(a)}">`).join("\n  ")}
-  ${o.date ? `<meta name="citation_publication_date" content="${esc(o.date)}">` : ""}${o.pdf ? `\n  <meta name="citation_pdf_url" content="${SITE_URL}${esc(o.pdf)}">` : ""}
+  ${(o.authors || []).map((a) => `<meta name="citation_author" content="${esc(a)}">`).join("\n  ")}${o.date ? `\n  <meta name="citation_publication_date" content="${esc(o.date)}">` : ""}${o.pdf ? `\n  <meta name="citation_pdf_url" content="${SITE_URL}${esc(o.pdf)}">` : ""}` : ""}
   <link rel="me" href="https://orcid.org/0009-0006-0860-7327">
   ${AX_ICON}
   ${AX_CSS}${o.extraHead || ""}
@@ -474,7 +473,7 @@ function powerLawsPaperPage(pub, P) {
 
   const toc = [["", "Abstract", "abstract"], ...bgToc(P), ["1", "Data and estimation", "S1"], ["2", "Causal timeline, spatial footprint and mean-field mechanism", "S2", [["2.1", "No-look-ahead timeline", "S2.SS1"], ["2.2", "Spatial footprint", "S2.SS2"], ["2.3", "Fusion-fission simulator", "S2.SS3"]]], ["3", "Distributions and rolling exponent", "S3"], ["4", "Verification and confounders", "S4"]];
   const dataRows = [["Date range", "2001-08-09 to 2025-12-30"], ["Events", "UCDP GED v26.1, strict: 9,453 events; 7,510 after 7 October 2023; 7,048 in the Gaza Strip"], ["Spatial series", "18 dated Gaza restriction maps, WGS 84 geodesic total 365.01 km&sup2;"], ["Rolling estimate", "797 days, trailing 91-day causal window"], ["Verification", "42 of 42 automated checks; SciPy agreement within 2.80e-14"]].map((r) => `<tr><td>${r[0]}</td><td class="wrap">${r[1]}</td></tr>`).join("");
-  return `${axHead({ title: pub.title, desc: pub.line || pub.title, file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors, extraHead: `
+  return `${axHead({ scholar: true, title: pub.title, desc: pub.line || pub.title, file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors, extraHead: `
   <link rel="stylesheet" href="../css/power-laws.css">
   <style>:root{--pl-sans:var(--ax-sans)}.pl-module{margin:0 0 30px}.pl-mod-head h3{font-family:var(--ax-sans)}.pl-play-btn,.pl-play-btn.ghost{background:#fff!important;color:#000!important;border:1px solid #333!important;border-radius:2px!important;font-family:var(--ax-sans)!important;font-weight:400!important}.pl-play-btn:hover{background:#f0f0f0!important}.pl-scrubber{accent-color:#2a2a2a}.pl-ro-val,.pl-kv-list strong{font-family:var(--ax-serif)}</style>` })}
 <body>
@@ -672,7 +671,7 @@ function signalosPaperPage(pub, P) {
   };
   const toc = [["", "Abstract", "abstract"], ["", "Figure 1 (interactive)", "so-fig"], ...bgToc(P), ["1", T.s1, "S1"], ["2", T.s2, "S2"], ["3", T.s3, "S3", [["3.1", T.s31, "S3.SS1"], ["3.2", T.s32, "S3.SS2"], ["3.3", T.s33, "S3.SS3"], ["3.4", T.s34, "S3.SS4"]]], ["4", T.s4, "S4", [["4.1", T.s41, "S4.SS1"], ["4.2", T.s42, "S4.SS2"]]], ["5", T.s5, "S5"], ["6", T.s6, "S6"], ["7", T.s7, "S7"], ["", "Code and citation", "S8"], ["", "References", "bib"]];
   const links = `<a class="ax-screen" href="#so-fig">Interactive Figure 1</a>${P.pdf ? `<a class="ax-screen" href="../${esc(P.pdf)}">PDF</a>` : ""}<a href="${esc(P.code)}">Code</a><a class="ax-screen" href="#S8">Cite</a><a class="ax-print" href="${SITE_URL}p/paper-${P.pid}.html">Web version with the interactive figure</a>`;
-  return `${axHead({ title: pub.title, desc: pub.line, file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors, date: "2026/12", pdf: P.pdf })}
+  return `${axHead({ scholar: true, title: pub.title, desc: pub.line, file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors, date: "2026/12", pdf: P.pdf })}
 <body>
   ${axChrome({ toc, back: ["All papers", "../index.html#section-papers"] })}
   <main class="ax-main">
@@ -817,7 +816,7 @@ function paperPage(pub) {
   const toc = [["", "Abstract", "abstract"], ...bgToc(P), ...P.key.map((k, i) => [String(i + 1), k[0], `S${i + 1}`])];
   const secs = P.key.map((k, i) => axSec(String(i + 1), `S${i + 1}`, esc(k[0]), `<p>${esc(k[1])}</p>`)).join("\n    ");
   const links = [P.pdf ? `<a href="${esc(P.pdf)}">PDF</a>` : "", ...(pub.links || []).map((k) => `<a href="${esc(k[1])}">${esc(k[0])}</a>`)].filter(Boolean).join("");
-  return `${axHead({ title: pub.title, desc: (P.abstract || pub.line || pub.title).slice(0, 240), file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors })}
+  return `${axHead({ scholar: true, title: pub.title, desc: (P.abstract || pub.line || pub.title).slice(0, 240), file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors })}
 <body>
   ${axChrome({ toc, back: ["All papers", "../index.html#section-papers"] })}
   <main class="ax-main">
