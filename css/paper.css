@@ -4,7 +4,7 @@
 *{box-sizing:border-box}
 :root{--ax-ink:#000;--ax-muted:#5b5b5b;--ax-rule:#292929;--ax-hair:#d0d0d0;--ax-link:#06900c;--ax-acc:#06900c;--ax-blue:#1b559b;--ax-sans:"Fira Sans","Source Sans 3","Segoe UI","Helvetica Neue",Arial,sans-serif;--ax-serif:"Times New Roman",Times,"STIX Two Text",serif}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:#fff;color:var(--ax-ink);font-family:var(--ax-sans);font-weight:300;font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--ax-ink);font-family:var(--ax-sans);font-weight:400;font-size:16px;line-height:24px}
 a{color:var(--ax-link);text-decoration:none}
 a:hover{text-decoration:underline}
 b,strong,th{font-weight:600}
@@ -173,7 +173,7 @@ table.ax-tab{margin:0 auto;border-collapse:collapse;font-family:var(--ax-serif);
 .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}
 
 /* Top menu matches the home page */
-.ax-bar{height:auto;min-height:56px;padding:6px max(15px,calc((100% - 900px)/2));background:#fff;color:#000;border-bottom:1px solid rgba(0,0,0,.1);font-family:Roboto,"Fira Sans","Segoe UI",Arial,sans-serif;font-weight:300;font-size:16px;flex-wrap:wrap}
+.ax-bar{height:auto;min-height:56px;padding:6px max(15px,calc((100% - 900px)/2));background:#fff;color:#000;border-bottom:1px solid rgba(0,0,0,.1);font-family:Roboto,"Fira Sans","Segoe UI",Arial,sans-serif;font-weight:400;font-size:16px;flex-wrap:wrap}
 .ax-bar a,.ax-bar button{color:#000}
 .ax-bar a:hover,.ax-bar button:hover{color:#06900c;text-decoration:none}
 .ax-home{font-weight:500}

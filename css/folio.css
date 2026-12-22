@@ -2,7 +2,7 @@
 :root{--fo-bg:#fff;--fo-text:#000;--fo-light:#6e6e6e;--fo-theme:#06900c;--fo-div:rgba(0,0,0,.1);--fo-foot:#1c1c1d;--fo-foot-text:#e8e8e8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{min-height:100vh;display:flex;flex-direction:column;margin:0;padding:57px 0 0;background:var(--fo-bg);color:var(--fo-text);font:300 16px/1.6 Roboto,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;flex-direction:column;margin:0;padding:57px 0 0;background:var(--fo-bg);color:var(--fo-text);font:400 16px/1.55 Roboto,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif}
 a{color:var(--fo-theme);text-decoration:none}
 a:hover{text-decoration:underline}
 b,strong{font-weight:500}
@@ -25,7 +25,7 @@ main.fo-wrap,.fo-head,.fo-bio,.fo-profile,article{position:relative}
 .fo-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
 .fo-nav a{display:block;padding:8px 10px;color:var(--fo-text);font-size:1rem}
 .fo-nav a:hover{color:var(--fo-theme);text-decoration:none}
-.fo-nav a.active{font-weight:500;color:var(--fo-theme)}
+.fo-nav a.active{font-weight:700;color:var(--fo-theme)}
 .fo-new{margin-left:6px;padding:1px 6px;border-radius:3px;background:#fce8e6;color:#c5221f;font-size:11px;font-weight:500;vertical-align:2px}
 .fo-menu-box,.fo-burger{display:none}
 
