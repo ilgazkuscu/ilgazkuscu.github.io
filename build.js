@@ -211,7 +211,7 @@ function folio(base, active, title, main) {
   <meta name="description" content="Ilgaz (John) Kuscu. MS Data Science candidate at The George Washington University. Papers and research on diplomacy, conflict and markets.">
   <meta name="author" content="Ilgaz Kuscu">
   ${canon}
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e8f8a'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306900c'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Ilgaz Kuscu">
   <meta property="og:description" content="MS Data Science candidate at The George Washington University. Papers and research on diplomacy, conflict and markets.">
@@ -388,7 +388,7 @@ const FIG = {
 
 // ---------- p/paper-<pid>.html: arXiv HTML (LaTeXML) style paper pages ----------
 const mdCode = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
-const AX_ICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e8f8a'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">`;
+const AX_ICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306900c'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">`;
 const AX_CSS = `<link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap">

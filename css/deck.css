@@ -1,5 +1,5 @@
 /* Project decks in the Stanford house style: white, Cardinal headings, unboxed, one claim per slide. */
-:root{--cardinal:#0e8f8a;--ink:#212427;--rule:#d4d4d4;--muted:#696969;--light:#f4f4f2}
+:root{--cardinal:#06900c;--ink:#212427;--rule:#d4d4d4;--muted:#696969;--light:#f4f4f2}
 *{box-sizing:border-box}
 html,body{margin:0;background:#fff;color:var(--ink);font-family:Helvetica,"Helvetica Neue",Arial,sans-serif}
 a{color:var(--cardinal)}
@@ -34,7 +34,7 @@ a{color:var(--cardinal)}
 .sd-nav a[aria-disabled=true]{color:var(--rule);pointer-events:none}
 .sd-nav span{color:var(--muted);min-width:56px;text-align:center}
 /* drawing palette for the project art on white */
-:root{--t-bg:#f4f4f2;--t-ink:#212427;--t-mid:#b5b5b5;--t-acc:#0e8f8a}
+:root{--t-bg:#f4f4f2;--t-ink:#212427;--t-mid:#b5b5b5;--t-acc:#06900c}
 .t-bg{fill:var(--t-bg)}.t-ink{fill:var(--t-ink)}.t-mid{fill:var(--t-mid)}.t-acc{fill:var(--t-acc)}
 .t-ink-s{stroke:var(--t-ink);fill:none}.t-mid-s{stroke:var(--t-mid);stroke-width:2;fill:none}.t-acc-s{stroke:var(--t-acc);stroke-width:3;fill:none}
 .t-txt{fill:var(--ink);font:800 28px sans-serif}

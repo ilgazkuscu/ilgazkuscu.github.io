@@ -2,7 +2,7 @@
    Light humanist sans body, justified text, centered front matter, numbered sections,
    booktabs tables in serif, numbered references. One style for every paper page. */
 *{box-sizing:border-box}
-:root{--ax-ink:#000;--ax-muted:#5b5b5b;--ax-rule:#292929;--ax-hair:#d0d0d0;--ax-link:#0b7f7a;--ax-acc:#0e8f8a;--ax-blue:#1b559b;--ax-sans:"Fira Sans","Source Sans 3","Segoe UI","Helvetica Neue",Arial,sans-serif;--ax-serif:"Times New Roman",Times,"STIX Two Text",serif}
+:root{--ax-ink:#000;--ax-muted:#5b5b5b;--ax-rule:#292929;--ax-hair:#d0d0d0;--ax-link:#06900c;--ax-acc:#06900c;--ax-blue:#1b559b;--ax-sans:"Fira Sans","Source Sans 3","Segoe UI","Helvetica Neue",Arial,sans-serif;--ax-serif:"Times New Roman",Times,"STIX Two Text",serif}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:#fff;color:var(--ax-ink);font-family:var(--ax-sans);font-weight:300;font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased}
 a{color:var(--ax-link);text-decoration:none}
@@ -175,11 +175,11 @@ table.ax-tab{margin:0 auto;border-collapse:collapse;font-family:var(--ax-serif);
 /* Top menu matches the home page */
 .ax-bar{height:auto;min-height:56px;padding:6px max(15px,calc((100% - 900px)/2));background:#fff;color:#000;border-bottom:1px solid rgba(0,0,0,.1);font-family:Roboto,"Fira Sans","Segoe UI",Arial,sans-serif;font-weight:300;font-size:16px;flex-wrap:wrap}
 .ax-bar a,.ax-bar button{color:#000}
-.ax-bar a:hover,.ax-bar button:hover{color:#0e8f8a;text-decoration:none}
+.ax-bar a:hover,.ax-bar button:hover{color:#06900c;text-decoration:none}
 .ax-home{font-weight:500}
 .ax-nav{gap:18px;flex-wrap:wrap}
 @media (max-width:600px){.ax-bar{font-size:14.5px}.ax-nav{gap:12px}}
 
 /* Keep Safari selection highlights inside the text column */
 main,article,.ax-main,.ax-paper{position:relative}
-::selection{background:rgba(14,143,138,.22)}
+::selection{background:rgba(6,144,12,.22)}
