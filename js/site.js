@@ -62,4 +62,56 @@
       a.href = "mailto:ilgazkuscu@gmail.com?subject=CV%20request"; a.textContent = "Request CV";
     });
   });
+
+  // Hidden owner-only live color picker (?palette). Zero UI for normal visitors.
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has("palette")) sessionStorage.setItem("ik_pal_on", "1");
+    var saved = sessionStorage.getItem("ik_pal_hex");
+    if (saved) document.documentElement.style.setProperty("--fo-theme", saved);
+    if (sessionStorage.getItem("ik_pal_on") === "1") {
+      var presets = [
+        ["Forest", "#1b5e20"], ["Pine", "#145a32"], ["Cardinal", "#8c1515"],
+        ["Navy", "#16425b"], ["Indigo", "#2c3e75"], ["Deep Teal", "#075e5a"], ["Current", "#0b7f7a"]
+      ];
+      function contrast(hex) {
+        var r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255;
+        var lin = function (c) { return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+        var L = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+        return (1.05 / (L + 0.05));
+      }
+      var bar = document.createElement("div");
+      bar.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9999;background:#fff;border:1px solid #ccc;border-radius:6px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.16);font:400 13px/1.3 -apple-system,sans-serif;color:#212427;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:460px;";
+      var info = document.createElement("span");
+      info.style.cssText = "font:600 12px monospace;min-width:118px;";
+      var pick = document.createElement("input");
+      pick.type = "color"; pick.value = saved || "#0b7f7a"; pick.style.cssText = "width:26px;height:26px;border:0;padding:0;cursor:pointer;background:none;";
+      function apply(hex) {
+        document.documentElement.style.setProperty("--fo-theme", hex);
+        sessionStorage.setItem("ik_pal_hex", hex);
+        pick.value = hex;
+        var cr = contrast(hex);
+        info.textContent = hex + " " + cr.toFixed(1) + ":1 " + (cr >= 7 ? "AAA" : cr >= 4.5 ? "AA" : "LOW");
+      }
+      presets.forEach(function (pr) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = pr[0];
+        b.style.cssText = "border:1px solid #d4d4d4;background:#fff;color:" + pr[1] + ";padding:4px 8px;border-radius:3px;font:600 12px -apple-system,sans-serif;cursor:pointer;border-left:4px solid " + pr[1] + ";";
+        b.onclick = function () { apply(pr[1]); };
+        bar.appendChild(b);
+      });
+      pick.oninput = function () { apply(pick.value); };
+      var cp = document.createElement("button");
+      cp.type = "button"; cp.textContent = "Copy";
+      cp.style.cssText = "border:1px solid #212427;background:#212427;color:#fff;padding:4px 8px;border-radius:3px;font:600 12px sans-serif;cursor:pointer;";
+      cp.onclick = function () { navigator.clipboard && navigator.clipboard.writeText(pick.value); cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy"; }, 1200); };
+      var cl = document.createElement("button");
+      cl.type = "button"; cl.textContent = "x";
+      cl.style.cssText = "border:0;background:none;color:#696969;font:700 14px sans-serif;cursor:pointer;padding:2px 6px;";
+      cl.onclick = function () { sessionStorage.removeItem("ik_pal_on"); sessionStorage.removeItem("ik_pal_hex"); document.documentElement.style.removeProperty("--fo-theme"); bar.remove(); };
+      bar.appendChild(pick); bar.appendChild(info); bar.appendChild(cp); bar.appendChild(cl);
+      document.body.appendChild(bar);
+      apply(saved || "#145a32");
+    }
+  } catch (e) {}
 })();
