@@ -9,6 +9,8 @@ const S = window.SITE, T = window.THUMBS;
 // Feature switches from content.js. A switch that is missing counts as on.
 const SW = Object.assign({ headliner: true, bioHighlights: true, blogNavBadge: true, blogDrafts: true }, S.switches || {});
 const HL = SW.headliner ? S.headliner : null;
+// Inline SVG: Chrome on Windows does not draw flag emoji.
+const FLAG_FR = `<svg viewBox="0 0 3 2" width="18" height="12" role="img" aria-label="Flag of France" style="display:inline-block;vertical-align:-1px;margin-left:5px;outline:1px solid rgba(0,0,0,.15)"><path fill="#fff" d="M0 0h3v2H0z"/><path fill="#000091" d="M0 0h1v2H0z"/><path fill="#e1000f" d="M2 0h1v2H2z"/></svg>`;
 const bioHtml = (t) => (SW.bioHighlights ? t : t.replace(/<\/?mark>/g, ""));
 const SITE_URL = "https://ilgazkuscu.github.io/";
 
@@ -225,7 +227,7 @@ function folio(base, active, title, main) {
 </head>
 <body${HL ? ' class="has-top"' : ""}>
   <a href="#main-content" class="fo-skip">Skip to main content</a>
-  ${HL ? `<a class="fo-top" href="${base}${esc(HL.href)}"><span class="fo-top-tag">${esc(HL.tag)}</span><span class="fo-top-date">${esc(HL.date)}</span><span class="fo-top-text">${esc(HL.text)}</span></a>` : ""}
+  ${HL ? `<a class="fo-top" href="${base}${esc(HL.href)}"><span class="fo-top-tag">${esc(HL.tag)}</span><span class="fo-top-date">${esc(HL.date)}</span><span class="fo-top-text">${esc(HL.text).replace("France", `France${HL.flag === "fr" ? FLAG_FR : ""}`)}</span></a>` : ""}
   <header class="fo-nav" id="pb-navbar">
     <nav class="fo-wrap" aria-label="Main navigation">
       ${active === "about" ? `<div class="fo-brand">

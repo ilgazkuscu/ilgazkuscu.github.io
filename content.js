@@ -10,7 +10,7 @@ window.SITE = {
   switches: { headliner: true, bioHighlights: false, blogNavBadge: true, blogDrafts: false },
 
   // Fixed headline bar at the top of the site. Shown when switches.headliner is true.
-  headliner: { tag: "New", date: "Dec 2026", text: "DataPol Club: is France heading for another May 1968?", href: "p/datapol-france.html" },
+  headliner: { tag: "New", date: "Dec 2026", text: "DataPol Club: is France heading for another May 1968?", href: "p/datapol-france.html", flag: "fr" },
 
   // News table on the home page, newest first. html may contain links.
   newsItems: [
