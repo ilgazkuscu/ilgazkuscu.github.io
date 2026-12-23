@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions | Ilgaz Kuscu</title>
-  <meta name="description" content="Photonic accelerators compute matrix operations with light, which changes the cost model of programming them: every reconfiguration of the hardware costs latency and energy. We examine reconfiguration from first principles and propose a sta">
+  <meta name="description" content="Photonic accelerators can perform a matrix-vector multiplication (MVM) in nanoseconds using a mesh of Mach-Zehnder interferometers (MZIs). However, in wireless multiple-input multiple-output (MIMO) and radar processing, matrices change freq">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions">
-  <meta property="og:description" content="Photonic accelerators compute matrix operations with light, which changes the cost model of programming them: every reconfiguration of the hardware costs latency and energy. We examine reconfiguration from first principles and propose a sta">
+  <meta property="og:description" content="Photonic accelerators can perform a matrix-vector multiplication (MVM) in nanoseconds using a mesh of Mach-Zehnder interferometers (MZIs). However, in wireless multiple-input multiple-output (MIMO) and radar processing, matrices change freq">
   <link rel="canonical" href="https://ilgazkuscu.github.io/p/paper-meshalign.html">
   <meta property="og:url" content="https://ilgazkuscu.github.io/p/paper-meshalign.html">
   <meta property="og:image" content="https://ilgazkuscu.github.io/img/papers/polytropos-cover.jpg">
@@ -19,6 +19,10 @@
   <meta name="citation_author" content="Ilgaz Kuscu">
   <meta name="citation_author" content="Suresh Subramaniam">
   <meta name="citation_author" content="Guru Venkataramani">
+  <meta name="citation_publication_date" content="2026/12/15">
+  <meta name="citation_arxiv_id" content="2612.24764">
+  <meta name="citation_doi" content="10.48550/arXiv.2612.24764">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.24764">
   <link rel="me" href="https://orcid.org/0009-0006-0860-7327">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306900c'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,20 +34,31 @@
 </head>
 <body>
   <header class="ax-bar"><a class="ax-home" href="../index.html">Ilgaz Kuscu</a><nav class="ax-nav"><button id="ax-toc-btn" type="button" aria-controls="ax-toc">Contents</button><a href="../index.html">about</a><a href="../index.html#section-papers" class="active">publications</a><a href="projects.html">projects</a><a href="blog.html">blog<span class="ax-new">new</span></a><a href="cv.html">cv</a></nav></header>
-  <nav id="ax-toc" class="ax-toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#abstract"><span class="n"></span>Abstract</a></li><li><a href="#Sbg"><span class="n"></span>Background</a></li><li><a href="#S1"><span class="n">1</span>Key result</a></li></ol></nav>
+  <nav id="ax-toc" class="ax-toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#abstract"><span class="n"></span>Abstract</a></li><li><a href="#Sbg"><span class="n"></span>Background</a></li><li><a href="#cite"><span class="n"></span>Citation and indexing</a></li></ol></nav>
   <main class="ax-main">
-    <p class="ax-license">Preprint, arXiv:2612.24764, December 2026.</p>
+    <p class="ax-license">Preprint &middot; Hardware Architecture (cs.AR) &middot; Submitted 15 Dec 2026 &middot; <a href="https://arxiv.org/abs/2612.24764">arXiv:2612.24764</a> &middot; DOI: <a href="https://doi.org/10.48550/arXiv.2612.24764">10.48550/arXiv.2612.24764</a></p>
     <h1 class="ax-title">Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions</h1>
-    <div class="ax-authors"><span class="ax-author"><span class="nm">Ali Suvizi</span></span><span class="ax-author"><span class="nm">Srinija Ramichetty</span></span><span class="ax-author"><span class="nm">Ege Dogan</span></span><span class="ax-author"><span class="nm">Ilgaz Kuscu</span></span><span class="ax-author"><span class="nm">Suresh Subramaniam</span></span><span class="ax-author"><span class="nm">Guru Venkataramani</span></span></div>
-    <div class="ax-links"><a href="https://arxiv.org/abs/2612.24764">arXiv</a></div>
-    <div class="ax-abstract" id="abstract"><h6>Summary</h6><p>Photonic accelerators compute matrix operations with light, which changes the cost model of programming them: every reconfiguration of the hardware costs latency and energy. We examine reconfiguration from first principles and propose a state-aware method that skips operations that leave the hardware state unchanged. With 16 programming drivers the method, MeshAlign, runs 4.46x faster than canonical SVD and uses 77.8% less modeled photonic-side energy. With 128 drivers the gains are 1.55x and 36.0%. Replicating published results before comparison revealed discrepancies of up to 3x.</p></div>
+    <div class="ax-authors"><span class="ax-author"><span class="nm">Ali Suvizi</span></span><span class="ax-author"><span class="nm">Srinija Ramichetty</span></span><span class="ax-author"><span class="nm">Ege Dogan</span></span><span class="ax-author"><span class="nm">Ilgaz Kuscu</span><span class="af">The George Washington University</span></span><span class="ax-author"><span class="nm">Suresh Subramaniam</span><span class="af">The George Washington University</span></span><span class="ax-author"><span class="nm">Guru Venkataramani</span><span class="af">The George Washington University</span></span></div>
+    <div class="ax-links"><a href="https://arxiv.org/abs/2612.24764">arXiv</a><a href="https://arxiv.org/pdf/2612.24764">PDF</a><a href="https://arxiv.org/html/2612.24764v1">HTML</a><a href="https://doi.org/10.48550/arXiv.2612.24764">DOI</a><a href="https://arxiv.org/src/2612.24764">TeX Source</a><a href="https://arxiv.org/audio/2612.24764">Audio Summary</a><a href="#cite">Cite</a></div>
+    <div class="ax-abstract" id="abstract"><h6>Abstract</h6><p>Photonic accelerators can perform a matrix-vector multiplication (MVM) in nanoseconds using a mesh of Mach-Zehnder interferometers (MZIs). However, in wireless multiple-input multiple-output (MIMO) and radar processing, matrices change frequently, requiring repeated mesh reconfiguration. Programming a new matrix may involve updating hundreds of thermo-optic phase shifters through a limited number of electrical drivers. With each phase shifter taking microseconds to settle, reconfiguration can dominate execution time. We observe that when singular values repeat, equivalent decompositions of the same matrix can produce different phase-shifter settings. Selecting each decomposition independently can therefore cause substantial reprogramming even when consecutive matrices differ only slightly. We present MeshAlign, a compilation algorithm that uses a closed-form transformation to align consecutive singular value decompositions (SVDs), reducing both the number and magnitude of phase-shifter updates while preserving the target matrix to numerical precision without modifying the optical hardware. We evaluate MeshAlign using an extension of Hewlett Packard Labs&#39; BYOD simulator within the Structural Simulation Toolkit (SST), processing 128 successive MIMO channel matrices generated from DeepMIMO. Compared with canonical SVD, which selects each decomposition independently using a fixed convention, MeshAlign reduces the average number of phase shifters updated per matrix from 403 to 219 out of 512 and the total phase change by 90.8%. With 16 and 128 programming drivers, MeshAlign achieves execution speedups of 4.46x and 1.55x and reduces modeled photonic-side energy by 77.8% and 36.0%, respectively.</p></div>
     <hr class="ax-rule"><hr class="ax-rule2">
     <figure class="ax-fig"><svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" class="t-bg"/>
       <line x1="40" y1="150" x2="170" y2="150" class="t-mid-s" stroke-width="8"/>
       <polygon points="200,80 260,210 140,210" class="t-ink"/>
       <line x1="232" y1="160" x2="370" y2="90" class="t-mid-s" stroke-width="6"/><line x1="232" y1="164" x2="370" y2="130" class="t-acc-s" stroke-width="6"/><line x1="232" y1="168" x2="370" y2="170" class="t-mid-s" stroke-width="6"/><line x1="232" y1="172" x2="370" y2="210" class="t-mid-s" stroke-width="6"/></svg><figcaption><span class="lab">Figure 1:</span>Schematic of an optical computing element: one input beam split into several outputs.</figcaption></figure>
     <section class="ax-sec" id="Sbg"><h2><span></span>Background</h2><p>Photonic processors compute a matrix product by sending light through a mesh of interferometers. Any unitary matrix can be built from such a mesh (Reck et al. 1994; Clements et al. 2016), and Shen et al. (2017) used one to run neural network computations.</p><p>Phase shifters in the mesh set the matrix, so changing the matrix means retuning the hardware. Work on these accelerators therefore asks how to program them so that reconfiguration costs less. MeshAlign addresses that question.</p><p class="ax-bgcite">Works cited in this section</p><ol class="ax-bib ax-bgbib"><li><span class="k">Reck et al. 1994</span><span>Michael Reck, Anton Zeilinger, Herbert J. Bernstein, Philip Bertani. Experimental realization of any discrete unitary operator. Physical Review Letters, 73(1), 1994.</span></li><li><span class="k">Clements et al. 2016</span><span>William R. Clements et al. Optimal design for universal multiport interferometers. Optica, 3(12), 2016.</span></li><li><span class="k">Shen et al. 2017</span><span>Yichen Shen et al. Deep learning with coherent nanophotonic circuits. Nature Photonics, 11, 2017.</span></li></ol></section>
-    <section class="ax-sec" id="S1"><h2><span>1</span>Key result</h2><p>On 128 successive MIMO channel matrices, MeshAlign updates 219 of 512 phase shifters per matrix on average, down from 403 with canonical SVD. With 16 programming drivers it runs 4.46x faster and uses 77.8% less modeled photonic-side energy. With 128 drivers the gains are 1.55x and 36.0%. All results come from simulation.</p></section>
+    
+    <section class="ax-sec" id="cite"><h2><span></span>Citation and indexing</h2><dl class="ax-def"><dt>Version</dt><dd><a href="https://arxiv.org/abs/2612.24764v1">v1</a></dd><dt>Indexing</dt><dd><a href="https://scholar.google.com/scholar_lookup?arxiv_id=2612.24764">Google Scholar</a> &middot; <a href="https://api.semanticscholar.org/arXiv:2612.24764">Semantic Scholar</a> &middot; <a href="https://scixplorer.org/abs/arXiv:2612.24764">SciX</a></dd><dt>License</dt><dd><a href="https://arxiv.org/licenses/nonexclusive-distrib/1.0/">Non-exclusive distribute 1.0</a></dd></dl><pre class="ax-bibtex">@misc{suvizi2026meshalign,
+  author        = {Ali Suvizi and Srinija Ramichetty and Ege Dogan and Ilgaz Kuscu and Suresh Subramaniam and Guru Venkataramani},
+  title         = {Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions},
+  year          = {2026},
+  month         = {Dec},
+  eprint        = {2612.24764},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AR},
+  doi           = {10.48550/arXiv.2612.24764},
+  url           = {https://arxiv.org/abs/2612.24764}
+}</pre></section>
     
   </main>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>

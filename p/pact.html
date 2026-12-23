@@ -7,10 +7,10 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ilgazkuscu.github.io/p/pact.html">
   <meta property="og:image" content="https://ilgazkuscu.github.io/img/ilgaz-profile.jpg">
-  <meta name="description" content="PACT is our work on programming photonic accelerators, which compute matrix operations with light.">
+  <meta name="description" content="MeshAlign aligns consecutive matrix decompositions to cut phase-shifter reprogramming in MZI photonic accelerators.">
   <meta name="author" content="Ilgaz Kuscu">
   <meta property="og:title" content="PACT, Optical-Domain Computing | Ilgaz Kuscu">
-  <meta property="og:description" content="PACT is our work on programming photonic accelerators, which compute matrix operations with light.">
+  <meta property="og:description" content="MeshAlign aligns consecutive matrix decompositions to cut phase-shifter reprogramming in MZI photonic accelerators.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306900c'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="../css/deck.css">
@@ -26,38 +26,38 @@
       <section class="sd-slide sd-cover on" aria-label="Slide 1 of 5">
         <div class="sd-cover-grid"><div>
           <h1 class="sd-title">MeshAlign runs 4.46x faster than canonical SVD with 16 drivers</h1>
-          <p class="sd-text">PACT is our work on programming photonic accelerators, which compute matrix operations with light.</p>
-          <p class="sd-text">Ali Suvizi, Srinija Ramichetty, Ege Dogan, Ilgaz Kuscu, Suresh Subramaniam and Guru Venkataramani. Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions. arXiv:2612.24764. GWU Electrical and Computer Engineering.</p>
+          <p class="sd-text">MeshAlign aligns consecutive matrix decompositions to cut phase-shifter reprogramming in MZI photonic accelerators.</p>
+          <p class="sd-text">Ali Suvizi, Srinija Ramichetty, Ege Dogan, Ilgaz Kuscu, Suresh Subramaniam and Guru Venkataramani. Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions. arXiv:2612.24764 [cs.AR], 15 Dec 2026. DOI: 10.48550/arXiv.2612.24764.</p>
           <p class="sd-text">The deck covers motivation, method, result and open questions.</p>
         </div><div class="sd-figure"><svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" class="t-bg"/>
       <line x1="40" y1="150" x2="170" y2="150" class="t-mid-s" stroke-width="8"/>
       <polygon points="200,80 260,210 140,210" class="t-ink"/>
       <line x1="232" y1="160" x2="370" y2="90" class="t-mid-s" stroke-width="6"/><line x1="232" y1="164" x2="370" y2="130" class="t-acc-s" stroke-width="6"/><line x1="232" y1="168" x2="370" y2="170" class="t-mid-s" stroke-width="6"/><line x1="232" y1="172" x2="370" y2="210" class="t-mid-s" stroke-width="6"/></svg></div></div>
-        <footer class="sd-foot"><span class="sd-cite">Suvizi, Ramichetty, Dogan, Kuscu, Subramaniam and Venkataramani, arXiv:2612.24764</span><span class="sd-track"><span>Motivation</span><span>Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">1 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 2 of 5">
-        <h2 class="sd-title">Photonic hardware spends time on redundant reconfiguration</h2>
-        <ul class="sd-bullets"><li>Moving from electronic to photonic computing changes the cost model</li><li>Each reconfiguration adds latency and energy</li><li>So operations that repeat a state are wasted</li></ul>
+        <footer class="sd-foot"><span class="sd-cite">Suvizi et al., arXiv:2612.24764 · DOI: 10.48550/arXiv.2612.24764</span><span class="sd-track"><span>Motivation</span><span>Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">1 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 2 of 5">
+        <h2 class="sd-title">Thermo-optic settling dominates when matrices change frequently</h2>
+        <ul class="sd-bullets"><li>MZI meshes run MVM in nanoseconds, but phase shifters settle in microseconds</li><li>Repeated singular values allow different phase settings for the same matrix</li><li>Independent decompositions trigger needless reprogramming</li></ul>
         
         
         
-        <footer class="sd-foot"><span class="sd-cite">Suvizi, Ramichetty, Dogan, Kuscu, Subramaniam and Venkataramani, arXiv:2612.24764</span><span class="sd-track"><span class="on">Motivation</span><span>Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">2 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 3 of 5">
-        <h2 class="sd-title">We examine reconfiguration from first principles</h2>
-        <ul class="sd-bullets"><li>Model which operations change the hardware state</li><li>Skip operations that leave the state unchanged</li><li>Replicate published results before comparing</li></ul>
+        <footer class="sd-foot"><span class="sd-cite">Suvizi et al., arXiv:2612.24764 · DOI: 10.48550/arXiv.2612.24764</span><span class="sd-track"><span class="on">Motivation</span><span>Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">2 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 3 of 5">
+        <h2 class="sd-title">MeshAlign aligns consecutive SVDs in closed form</h2>
+        <ul class="sd-bullets"><li>Transforms each decomposition toward the prior hardware state</li><li>Preserves the target matrix to numerical precision</li><li>Requires no optical hardware modifications</li></ul>
         
         
         
-        <footer class="sd-foot"><span class="sd-cite">Suvizi, Ramichetty, Dogan, Kuscu, Subramaniam and Venkataramani, arXiv:2612.24764</span><span class="sd-track"><span>Motivation</span><span class="on">Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">3 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 4 of 5">
+        <footer class="sd-foot"><span class="sd-cite">Suvizi et al., arXiv:2612.24764 · DOI: 10.48550/arXiv.2612.24764</span><span class="sd-track"><span>Motivation</span><span class="on">Method</span><span>Result</span><span>Open questions</span></span><span class="sd-page">3 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 4 of 5">
         <h2 class="sd-title">4.46x faster and 77.8% less photonic energy with 16 drivers</h2>
-        <ul class="sd-bullets"><li>Simulation on 128 successive MIMO channel matrices</li><li>With 128 drivers: 1.55x faster and 36.0% less energy</li><li>Replication found discrepancies of up to $3\times$ in published results</li></ul>
+        <ul class="sd-bullets"><li>BYOD in SST across 128 DeepMIMO channel matrices</li><li>Updated phase shifters drop from 403 to 219 of 512, total phase change -90.8%</li><li>With 128 drivers: 1.55x faster and 36.0% less photonic energy</li></ul>
         
         
         
-        <footer class="sd-foot"><span class="sd-cite">Suvizi, Ramichetty, Dogan, Kuscu, Subramaniam and Venkataramani, arXiv:2612.24764</span><span class="sd-track"><span>Motivation</span><span>Method</span><span class="on">Result</span><span>Open questions</span></span><span class="sd-page">4 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 5 of 5">
-        <h2 class="sd-title">Does the saving hold beyond the target workloads?</h2>
-        <ul class="sd-bullets"><li>Characterize accuracy and cost across workloads</li><li>Preprint on arXiv</li></ul>
+        <footer class="sd-foot"><span class="sd-cite">Suvizi et al., arXiv:2612.24764 · DOI: 10.48550/arXiv.2612.24764</span><span class="sd-track"><span>Motivation</span><span>Method</span><span class="on">Result</span><span>Open questions</span></span><span class="sd-page">4 / 5</span></footer></section><section class="sd-slide" aria-label="Slide 5 of 5">
+        <h2 class="sd-title">Preprint available on arXiv (cs.AR)</h2>
+        <ul class="sd-bullets"><li>Submitted 15 Dec 2026, arXiv:2612.24764</li><li>DOI: 10.48550/arXiv.2612.24764</li></ul>
         
         
-        <p class="sd-link">Code: <a href="https://github.com/ilgazkuscu">github.com/ilgazkuscu</a>, lab-internal until publication</p>
-        <footer class="sd-foot"><span class="sd-cite">Suvizi, Ramichetty, Dogan, Kuscu, Subramaniam and Venkataramani, arXiv:2612.24764</span><span class="sd-track"><span>Motivation</span><span>Method</span><span>Result</span><span class="on">Open questions</span></span><span class="sd-page">5 / 5</span></footer></section>
+        <p class="sd-link">arXiv: <a href="https://arxiv.org/abs/2612.24764">arxiv.org/abs/2612.24764</a></p><p class="sd-link">DOI: <a href="https://doi.org/10.48550/arXiv.2612.24764">doi.org/10.48550/arXiv.2612.24764</a></p>
+        <footer class="sd-foot"><span class="sd-cite">Suvizi et al., arXiv:2612.24764 · DOI: 10.48550/arXiv.2612.24764</span><span class="sd-track"><span>Motivation</span><span>Method</span><span>Result</span><span class="on">Open questions</span></span><span class="sd-page">5 / 5</span></footer></section>
     </div>
     <nav class="sd-nav" aria-label="Slides"><a href="#" data-prev>Previous slide</a><a href="#" data-next>Next slide</a></nav>
   </main>

@@ -161,7 +161,7 @@ function folio(base, active, title, main) {
           <div class="fo-pub">
             <div class="fo-title">${esc(x.title)}</div>
             <div class="fo-author">${au(x.authors)}</div>
-            <div class="fo-venue">${x.venue ? `<i>${esc(x.venue)}</i>, ` : ""}${esc([x.date, x.status].filter(Boolean).join(". "))}</div>
+            <div class="fo-venue">${x.venue ? `<i>${esc(x.venue)}</i>, ` : ""}${esc([x.date, x.status].filter(Boolean).join(". "))}${x.doi ? ` &middot; DOI: <a href="https://doi.org/${esc(x.doi)}">${esc(x.doi)}</a>` : ""}</div>
             ${x.noPage && !(x.links || []).length ? "" : `<div class="fo-links">${x.noPage ? "" : `<a class="fo-btn" href="${paperHref(x)}">Read</a>${x.tag ? `<a class="fo-btn" href="${paperHref(x)}${esc(x.tagHref || "")}">${esc(x.tag)}</a>` : ""}`}${(x.links || []).map((k) => `<a class="fo-btn" href="${/^(https?:|mailto:)/.test(k[1]) ? "" : base}${esc(k[1])}">${esc(k[0])}</a>`).join("")}</div>`}
           </div>
         </li>`).join("\n        ")}
@@ -420,7 +420,7 @@ function axHead(o) {
   <meta property="og:image" content="https://ilgazkuscu.github.io/${esc(o.image || "img/ilgaz-profile.jpg")}">
   <meta name="twitter:card" content="summary_large_image">${o.scholar ? `
   <meta name="citation_title" content="${esc(o.title)}">
-  ${(o.authors || []).map((a) => `<meta name="citation_author" content="${esc(a)}">`).join("\n  ")}${o.date ? `\n  <meta name="citation_publication_date" content="${esc(o.date)}">` : ""}${o.pdf ? `\n  <meta name="citation_pdf_url" content="${SITE_URL}${esc(o.pdf)}">` : ""}` : ""}
+  ${(o.authors || []).map((a) => `<meta name="citation_author" content="${esc(a)}">`).join("\n  ")}${o.date ? `\n  <meta name="citation_publication_date" content="${esc(o.date)}">` : ""}${o.arxivId ? `\n  <meta name="citation_arxiv_id" content="${esc(o.arxivId)}">` : ""}${o.doi ? `\n  <meta name="citation_doi" content="${esc(o.doi)}">` : ""}${o.pdf ? `\n  <meta name="citation_pdf_url" content="${/^https?:\/\//.test(o.pdf) ? esc(o.pdf) : `${SITE_URL}${esc(o.pdf)}`}">` : ""}` : ""}
   <link rel="me" href="https://orcid.org/0009-0006-0860-7327">
   ${AX_ICON}
   ${AX_CSS}${o.extraHead || ""}
@@ -814,17 +814,19 @@ function paperPage(pub) {
   for (const im of P.imgs || []) figs.push([`<img class="ax-photo" src="../${esc(im[0])}" alt="${esc(im[1])}" loading="lazy">`, im[2]]);
   if (P.img) figs.push([`<picture><source srcset="../${esc(P.img.replace(/\.(png|jpg)$/, ".webp"))}" type="image/webp"><img class="ax-photo" src="../${esc(P.img)}" alt="${esc(P.imgAlt || "")}"></picture>`, P.imgCap]);
   if (P.fig) figs.push([FIG[P.fig] ? FIG[P.fig]() : art(P.fig), P.figCap]);
-  const toc = [["", "Abstract", "abstract"], ...bgToc(P), ...P.key.map((k, i) => [String(i + 1), k[0], `S${i + 1}`])];
+  const toc = [["", "Abstract", "abstract"], ...bgToc(P), ...P.key.map((k, i) => [String(i + 1), k[0], `S${i + 1}`]), ...(P.cite ? [["", P.cite.title || "Citation", "cite"]] : [])];
   const secs = P.key.map((k, i) => axSec(String(i + 1), `S${i + 1}`, esc(k[0]), `<p>${esc(k[1])}</p>`)).join("\n    ");
-  const links = [P.pdf ? `<a href="${esc(P.pdf)}">PDF</a>` : "", ...(pub.links || []).map((k) => `<a href="${esc(k[1])}">${esc(k[0])}</a>`)].filter(Boolean).join("");
-  return `${axHead({ scholar: true, title: pub.title, desc: (P.abstract || pub.line || pub.title).slice(0, 240), file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors })}
+  const citeSec = P.cite ? axSec("", "cite", esc(P.cite.title || "Citation"), `${P.cite.rows && P.cite.rows.length ? `<dl class="ax-def">${P.cite.rows.map((r) => `<dt>${esc(r[0])}</dt><dd>${r[1].map((l) => `<a href="${esc(l[1])}">${esc(l[0])}</a>`).join(" &middot; ")}</dd>`).join("")}</dl>` : ""}${P.cite.bibtex ? `<pre class="ax-bibtex">${esc(P.cite.bibtex)}</pre>` : ""}`) : "";
+  const hasPdfLink = (pub.links || []).some((k) => /^pdf$/i.test(k[0]));
+  const links = [P.pdf && !hasPdfLink ? `<a href="${esc(P.pdf)}">PDF</a>` : "", ...(pub.links || []).map((k) => `<a href="${esc(k[1])}">${esc(k[0])}</a>`), ...(P.extraLinks || []).map((k) => `<a href="${esc(k[1])}">${esc(k[0])}</a>`)].filter(Boolean).join("");
+  return `${axHead({ scholar: true, title: pub.title, desc: (P.abstract || pub.line || pub.title).slice(0, 240), file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors, date: P.date, arxivId: pub.arxivId || P.arxivId, doi: pub.doi || P.doi, pdf: P.pdf })}
 <body>
   ${axChrome({ toc, active: "publications", back: ["All papers", "../index.html#section-papers"] })}
   <main class="ax-main">
-    ${axFront({ license: axStatus(pub, P), title: pub.title, aff: P.aff, links, absLabel: P.absLabel || "Abstract", abstract: P.abstract ? esc(P.abstract) : `<i>${esc(P.absNote || "")}</i>` })}
+    ${axFront({ license: P.licenseHtml || axStatus(pub, P), title: pub.title, aff: P.aff, links, absLabel: P.absLabel || "Abstract", abstract: P.abstract ? esc(P.abstract) : `<i>${esc(P.absNote || "")}</i>` })}
     ${figs.map((f, j) => axFig(j + 1, f[0], esc(f[1]))).join("")}
     ${bgSec(P)}
-    ${secs}
+    ${secs}${citeSec ? `\n    ${citeSec}` : ""}
     ${P.credit ? `<p class="ax-credit"><img src="../${esc(P.credit[0])}" alt="">${esc(P.credit[1])}</p>` : ""}
   </main>
   ${AX_JS}

@@ -14,7 +14,7 @@ window.SITE = {
 
   // News table on the home page, newest first. html may contain links.
   newsItems: [
-    { date: "Dec 2026", html: 'Preprint on arXiv: <a href="https://arxiv.org/abs/2612.24764">Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions</a>.' },
+    { date: "Dec 2026", html: 'Preprint on arXiv: <a href="https://arxiv.org/abs/2612.24764">Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions</a> (<a href="https://arxiv.org/pdf/2612.24764">PDF</a>, <a href="https://doi.org/10.48550/arXiv.2612.24764">DOI</a>).' },
     { date: "Dec 2026", html: '<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788838">Faces of Diplomacy</a>, the Seeing Diplomacy corpus of filmed U.S. presidential meetings (with Cantay Caliskan), is on SSRN.' },
     { date: "Dec 2026", html: 'Selected (1 of 3 students) for the Spring 2027 GWU capstone with the International Monetary Fund (<a href="p/project-imf-geopulse.html">IMF GeoPulse</a>), measuring economic exposure to conflict at 1 km resolution.' },
     { date: "Dec 2026", html: 'Published GWU DataPol Club\'s first crisis analysis: <a href="p/datapol-france.html">France protests vs. May 1968</a>.' },
@@ -187,19 +187,19 @@ window.SITE = {
       ],
       title: "PACT, Optical-Domain Computing",
       category: "Physics and Computing",
-      status: "In progress", period: "Oct 2026 - present",
+      status: "Preprint", period: "Oct 2026 - present",
       collaborators: "Profs. Guru Venkataramani and Suresh Subramaniam, GWU ECE",
-      summary: "Cutting the energy and latency of signal-processing algorithms with lower precision and optical computation.",
-      metrics: [{ v: "78%", l: "less execution time and photonic energy with 16 drivers, in simulation" }],
-      question: "MIMO wireless processing is dominated by linear algebra that is expensive in energy and time. How much precision does it really need?",
-      method: "Reduce a MIMO algorithm from 64-bit to 8-bit arithmetic and simplify its singular value decomposition (SVD) step, as part of a group working on computation in the optical domain.",
-      data: "Not disclosed before publication.",
-      contribution: "Graduate Research Assistant on the project.",
-      results: "In simulations with 16 drivers, execution time fell by 77.6% and photonic energy use by 77.8% relative to canonical SVD (arXiv:2612.24764).",
-      limitations: "Preliminary and unpublished. Accuracy cost at 8-bit is still being characterized across workloads.",
-      reproducibility: "Lab-internal until publication.",
-      implications: "Lower-precision linear algebra is the same lever that makes large models cheaper to run.",
-      stack: ["Python", "Numerical linear algebra", "Quantization"]
+      summary: "Aligning consecutive matrix decompositions to cut reprogramming latency and energy in MZI photonic accelerators.",
+      metrics: [{ v: "4.46x", l: "speedup and 77.8% less photonic energy with 16 drivers, in simulation" }],
+      question: "MIMO and radar processing update matrices frequently, so thermo-optic phase-shifter settling dominates photonic accelerator execution time.",
+      method: "MeshAlign applies a closed-form transformation to align consecutive SVDs, reducing phase-shifter updates while preserving the target matrix to numerical precision without optical hardware changes.",
+      data: "128 successive MIMO channel matrices generated from DeepMIMO, evaluated on Hewlett Packard Labs' BYOD simulator within SST.",
+      contribution: "Graduate Research Assistant and co-author on MeshAlign (arXiv:2612.24764).",
+      results: "Updates fall from 403 to 219 of 512 phase shifters per matrix and total phase change drops 90.8%. Speedups are 4.46x (16 drivers) and 1.55x (128 drivers); modeled photonic energy falls 77.8% and 36.0% (DOI: 10.48550/arXiv.2612.24764).",
+      limitations: "Evaluated in simulation on DeepMIMO channel sequences.",
+      reproducibility: "Preprint available at https://arxiv.org/abs/2612.24764.",
+      implications: "Software-level decomposition alignment cuts photonic reconfiguration overhead without modifying the optical mesh.",
+      stack: ["Python", "Numerical linear algebra", "SST", "BYOD", "DeepMIMO"]
     },
     {
       id: "atlas", featured: true, badge: "CERN · ATLAS Open Data", logo: "img/logos/cern.png",
@@ -365,8 +365,16 @@ window.SITE = {
       kind: "Research paper",
       authors: ["Ali Suvizi", "Srinija Ramichetty", "Ege Dogan", "Ilgaz Kuscu", "Suresh Subramaniam", "Guru Venkataramani"],
       title: "Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions",
-      venue: "arXiv:2612.24764", date: "Dec 2026",
-      status: "Preprint", badge: "arXiv", links: [["arXiv", "https://arxiv.org/abs/2612.24764"]], thumb: "pact", venueLogo: "", cover: "img/papers/polytropos-cover.jpg", coverPos: "center 55%",
+      venue: "arXiv:2612.24764 [cs.AR]", date: "15 Dec 2026",
+      doi: "10.48550/arXiv.2612.24764", arxivId: "2612.24764",
+      status: "Preprint", badge: "arXiv",
+      links: [
+        ["arXiv", "https://arxiv.org/abs/2612.24764"],
+        ["PDF", "https://arxiv.org/pdf/2612.24764"],
+        ["HTML", "https://arxiv.org/html/2612.24764v1"],
+        ["DOI", "https://doi.org/10.48550/arXiv.2612.24764"]
+      ],
+      thumb: "pact", venueLogo: "", cover: "img/papers/polytropos-cover.jpg", coverPos: "center 55%",
       line: "MeshAlign aligns consecutive matrix decompositions so a photonic accelerator needs fewer phase-shifter updates between matrices.",
       abstract: "",
       project: "pact"
@@ -600,19 +608,32 @@ window.SITE.paperPages = {
  "pact": {
   "background": {"paras": ["Photonic processors compute a matrix product by sending light through a mesh of interferometers. Any unitary matrix can be built from such a mesh (Reck et al. 1994; Clements et al. 2016), and Shen et al. (2017) used one to run neural network computations.", "Phase shifters in the mesh set the matrix, so changing the matrix means retuning the hardware. Work on these accelerators therefore asks how to program them so that reconfiguration costs less. MeshAlign addresses that question."], "refs": [["Reck et al. 1994", "Michael Reck, Anton Zeilinger, Herbert J. Bernstein, Philip Bertani. Experimental realization of any discrete unitary operator. Physical Review Letters, 73(1), 1994."], ["Clements et al. 2016", "William R. Clements et al. Optimal design for universal multiport interferometers. Optica, 3(12), 2016."], ["Shen et al. 2017", "Yichen Shen et al. Deep learning with coherent nanophotonic circuits. Nature Photonics, 11, 2017."]]},
   "pid": "meshalign",
-  "aff": [["Ali Suvizi",""],["Srinija Ramichetty",""],["Ege Dogan",""],["Ilgaz Kuscu",""],["Suresh Subramaniam",""],["Guru Venkataramani",""]],
-  "absLabel": "Summary",
-  "abstract": "Photonic accelerators compute matrix operations with light, which changes the cost model of programming them: every reconfiguration of the hardware costs latency and energy. We examine reconfiguration from first principles and propose a state-aware method that skips operations that leave the hardware state unchanged. With 16 programming drivers the method, MeshAlign, runs 4.46x faster than canonical SVD and uses 77.8% less modeled photonic-side energy. With 128 drivers the gains are 1.55x and 36.0%. Replicating published results before comparison revealed discrepancies of up to 3x.",
+  "date": "2026/12/15",
+  "arxivId": "2612.24764",
+  "doi": "10.48550/arXiv.2612.24764",
+  "aff": [["Ali Suvizi",""],["Srinija Ramichetty",""],["Ege Dogan",""],["Ilgaz Kuscu","The George Washington University"],["Suresh Subramaniam","The George Washington University"],["Guru Venkataramani","The George Washington University"]],
+  "licenseHtml": "Preprint &middot; Hardware Architecture (cs.AR) &middot; Submitted 15 Dec 2026 &middot; <a href=\"https://arxiv.org/abs/2612.24764\">arXiv:2612.24764</a> &middot; DOI: <a href=\"https://doi.org/10.48550/arXiv.2612.24764\">10.48550/arXiv.2612.24764</a>",
+  "absLabel": "Abstract",
+  "abstract": "Photonic accelerators can perform a matrix-vector multiplication (MVM) in nanoseconds using a mesh of Mach-Zehnder interferometers (MZIs). However, in wireless multiple-input multiple-output (MIMO) and radar processing, matrices change frequently, requiring repeated mesh reconfiguration. Programming a new matrix may involve updating hundreds of thermo-optic phase shifters through a limited number of electrical drivers. With each phase shifter taking microseconds to settle, reconfiguration can dominate execution time. We observe that when singular values repeat, equivalent decompositions of the same matrix can produce different phase-shifter settings. Selecting each decomposition independently can therefore cause substantial reprogramming even when consecutive matrices differ only slightly. We present MeshAlign, a compilation algorithm that uses a closed-form transformation to align consecutive singular value decompositions (SVDs), reducing both the number and magnitude of phase-shifter updates while preserving the target matrix to numerical precision without modifying the optical hardware. We evaluate MeshAlign using an extension of Hewlett Packard Labs' BYOD simulator within the Structural Simulation Toolkit (SST), processing 128 successive MIMO channel matrices generated from DeepMIMO. Compared with canonical SVD, which selects each decomposition independently using a fixed convention, MeshAlign reduces the average number of phase shifters updated per matrix from 403 to 219 out of 512 and the total phase change by 90.8%. With 16 and 128 programming drivers, MeshAlign achieves execution speedups of 4.46x and 1.55x and reduces modeled photonic-side energy by 77.8% and 36.0%, respectively.",
+  "extraLinks": [
+   ["TeX Source", "https://arxiv.org/src/2612.24764"],
+   ["Audio Summary", "https://arxiv.org/audio/2612.24764"],
+   ["Cite", "#cite"]
+  ],
   "fig": "pact",
   "figCap": "Schematic of an optical computing element: one input beam split into several outputs.",
-  "key": [
-   [
-    "Key result",
-    "On 128 successive MIMO channel matrices, MeshAlign updates 219 of 512 phase shifters per matrix on average, down from 403 with canonical SVD. With 16 programming drivers it runs 4.46x faster and uses 77.8% less modeled photonic-side energy. With 128 drivers the gains are 1.55x and 36.0%. All results come from simulation."
-   ]
-  ],
-  "pdf": "",
-  "note": "Preprint, arXiv:2612.24764, December 2026."
+  "key": [],
+  "cite": {
+   "title": "Citation and indexing",
+   "rows": [
+    ["Version", [["v1", "https://arxiv.org/abs/2612.24764v1"]]],
+    ["Indexing", [["Google Scholar", "https://scholar.google.com/scholar_lookup?arxiv_id=2612.24764"], ["Semantic Scholar", "https://api.semanticscholar.org/arXiv:2612.24764"], ["SciX", "https://scixplorer.org/abs/arXiv:2612.24764"]]],
+    ["License", [["Non-exclusive distribute 1.0", "https://arxiv.org/licenses/nonexclusive-distrib/1.0/"]]]
+   ],
+   "bibtex": "@misc{suvizi2026meshalign,\n  author        = {Ali Suvizi and Srinija Ramichetty and Ege Dogan and Ilgaz Kuscu and Suresh Subramaniam and Guru Venkataramani},\n  title         = {Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions},\n  year          = {2026},\n  month         = {Dec},\n  eprint        = {2612.24764},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.AR},\n  doi           = {10.48550/arXiv.2612.24764},\n  url           = {https://arxiv.org/abs/2612.24764}\n}"
+  },
+  "pdf": "https://arxiv.org/pdf/2612.24764",
+  "note": "Preprint, arXiv:2612.24764, 15 Dec 2026."
  },
  "conflict-power-laws": {
   "background": {"paras": ["Wars and attacks have heavy tails: a few events cause most of the deaths. Richardson (1948) found that the number of wars falls as a power of their death toll. Clauset, Young and Gleditsch (2007) found the same law for terrorist attacks.", "Two explanations compete. Cederman (2003) models war sizes as self-organized criticality, where tension builds across the state system and is released in events of every size. Johnson and coauthors model a single conflict, in which armed groups keep merging and splitting; their fusion-fission model predicts an exponent near 2.5 (Bohorquez et al. 2009). In both, the exponent says something about how violence is organized, so a change in the exponent points to a change in the groups or in the constraints on them.", "Bargaining theory treats war as a failure to agree, driven by private information and commitment problems (Fearon 1995). This paper asks whether shifts in the tail of event sizes line up with changes in the conditions of the conflict, such as the restrictions on Gaza that it maps."], "refs": [["Richardson 1948", "Lewis F. Richardson. Variation of the frequency of fatal quarrels with magnitude. Journal of the American Statistical Association, 43(244), 1948."], ["Fearon 1995", "James D. Fearon. Rationalist explanations for war. International Organization, 49(3), 1995."], ["Cederman 2003", "Lars-Erik Cederman. Modeling the size of wars: From billiard balls to sandpiles. American Political Science Review, 97(1), 2003."], ["Clauset et al. 2007", "Aaron Clauset, Maxwell Young, Kristian S. Gleditsch. On the frequency of severe terrorist events. Journal of Conflict Resolution, 51(1), 2007."], ["Bohorquez et al. 2009", "Juan C. Bohorquez, Sean Gourley, Alexander R. Dixon, Michael Spagat, Neil F. Johnson. Common ecology quantifies human insurgency. Nature, 462, 2009."]]},
@@ -699,13 +720,13 @@ window.SITE.decks = {
     ]
   },
   "pact": {
-    cite: "Suvizi, Ramichetty, Dogan, Kuscu, Subramaniam and Venkataramani, arXiv:2612.24764",
-    cover: { title: "MeshAlign runs 4.46x faster than canonical SVD with 16 drivers", text: "PACT is our work on programming photonic accelerators, which compute matrix operations with light.", meta: "Ali Suvizi, Srinija Ramichetty, Ege Dogan, Ilgaz Kuscu, Suresh Subramaniam and Guru Venkataramani. Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions. arXiv:2612.24764. GWU Electrical and Computer Engineering." },
+    cite: "Suvizi et al., arXiv:2612.24764 · DOI: 10.48550/arXiv.2612.24764",
+    cover: { title: "MeshAlign runs 4.46x faster than canonical SVD with 16 drivers", text: "MeshAlign aligns consecutive matrix decompositions to cut phase-shifter reprogramming in MZI photonic accelerators.", meta: "Ali Suvizi, Srinija Ramichetty, Ege Dogan, Ilgaz Kuscu, Suresh Subramaniam and Guru Venkataramani. Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions. arXiv:2612.24764 [cs.AR], 15 Dec 2026. DOI: 10.48550/arXiv.2612.24764." },
     slides: [
-      { ch: "Motivation", title: "Photonic hardware spends time on redundant reconfiguration", bullets: ["Moving from electronic to photonic computing changes the cost model", "Each reconfiguration adds latency and energy", "So operations that repeat a state are wasted"] },
-      { ch: "Method", title: "We examine reconfiguration from first principles", bullets: ["Model which operations change the hardware state", "Skip operations that leave the state unchanged", "Replicate published results before comparing"] },
-      { ch: "Result", title: "4.46x faster and 77.8% less photonic energy with 16 drivers", bullets: ["Simulation on 128 successive MIMO channel matrices", "With 128 drivers: 1.55x faster and 36.0% less energy", "Replication found discrepancies of up to $3\\times$ in published results"] },
-      { ch: "Open questions", title: "Does the saving hold beyond the target workloads?", bullets: ["Characterize accuracy and cost across workloads", "Preprint on arXiv"], link: { label: "Code", href: "https://github.com/ilgazkuscu", note: "lab-internal until publication" } }
+      { ch: "Motivation", title: "Thermo-optic settling dominates when matrices change frequently", bullets: ["MZI meshes run MVM in nanoseconds, but phase shifters settle in microseconds", "Repeated singular values allow different phase settings for the same matrix", "Independent decompositions trigger needless reprogramming"] },
+      { ch: "Method", title: "MeshAlign aligns consecutive SVDs in closed form", bullets: ["Transforms each decomposition toward the prior hardware state", "Preserves the target matrix to numerical precision", "Requires no optical hardware modifications"] },
+      { ch: "Result", title: "4.46x faster and 77.8% less photonic energy with 16 drivers", bullets: ["BYOD in SST across 128 DeepMIMO channel matrices", "Updated phase shifters drop from 403 to 219 of 512, total phase change -90.8%", "With 128 drivers: 1.55x faster and 36.0% less photonic energy"] },
+      { ch: "Open questions", title: "Preprint available on arXiv (cs.AR)", bullets: ["Submitted 15 Dec 2026, arXiv:2612.24764", "DOI: 10.48550/arXiv.2612.24764"], link: { label: "arXiv", href: "https://arxiv.org/abs/2612.24764" }, link2: { label: "DOI", href: "https://doi.org/10.48550/arXiv.2612.24764" } }
     ]
   },
   "atlas": {
