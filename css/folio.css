@@ -53,6 +53,20 @@ th{width:20%;font-weight:700;white-space:nowrap}
 .fo-cv td{padding-bottom:.9rem}
 .fo-cv-title{font-weight:500}
 .fo-cv-text{font-size:.94rem}
+.fo-cv-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:.4rem}
+.fo-pdf-ico{display:inline-flex;align-items:center;color:var(--fo-theme);padding:4px}
+.fo-pdf-ico:hover{opacity:.78;text-decoration:none}
+.fo-cv-sub{margin:0 0 1.4rem}
+.fo-cv-frame{border:1px solid var(--fo-div);border-radius:4px;overflow:hidden;background:#f7f7f7}
+.fo-cv-frame iframe{display:block;width:100%;height:1140px;border:0}
+.fo-blog{list-style:none;margin:0;padding:0}
+.fo-blog li{padding:1.25rem 0;border-bottom:1px solid var(--fo-div)}
+.fo-blog li:first-child{border-top:1px solid var(--fo-div)}
+.fo-blog-date{display:block;font-size:.85rem;color:var(--fo-light);margin-bottom:.25rem}
+.fo-blog-title{font-size:1.2rem;font-weight:500;color:var(--fo-text)}
+.fo-blog-title:hover{color:var(--fo-theme);text-decoration:none}
+.fo-blog-kind{margin-left:.6rem;font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--fo-theme)}
+.fo-blog-sum{margin:.35rem 0 0;color:#3a4654}
 
 /* Publications */
 .fo-pubs{list-style:none;margin:0;padding:0}
@@ -108,6 +122,7 @@ th{width:20%;font-weight:700;white-space:nowrap}
   .fo-grid{grid-template-columns:1fr}
   .fo-pubs li{flex-direction:column;gap:.4rem}
   .fo-abbr abbr{display:inline-block;padding:3px 10px}
+  .fo-cv-frame iframe{height:640px}
   th{width:28%}
 }
 @media print{.fo-nav,.fo-foot{position:static}body{padding:0}}

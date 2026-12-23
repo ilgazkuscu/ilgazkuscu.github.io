@@ -15,13 +15,13 @@ window.SITE = {
   // News table on the home page, newest first. html may contain links.
   newsItems: [
     { date: "Dec 2026", html: 'New preprint on arXiv: <a href="https://arxiv.org/abs/2612.24764">Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions</a>.' },
-    { date: "Dec 2026", html: '<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788838">Faces of Diplomacy</a>, a corpus of filmed meetings between American presidents and foreign leaders (with Cantay Caliskan), is on SSRN.' },
+    { date: "Dec 2026", html: '<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788838">Faces of Diplomacy</a>, the Seeing Diplomacy corpus of filmed U.S. presidential meetings (with Cantay Caliskan), is on SSRN.' },
     { date: "Dec 2026", html: 'Selected (1 of 3 students) for the Spring 2027 GWU capstone with the International Monetary Fund (<a href="p/project-imf-geopulse.html">IMF GeoPulse</a>), measuring economic exposure to conflict at 1 km resolution.' },
     { date: "Dec 2026", html: 'DataPol Club: <a href="p/datapol-france.html">is France heading for another May 1968?</a>' },
     { date: "Dec 2026", html: 'The <a href="p/paper-signalos.html">SignalOS working paper</a> is online.' },
-    { date: "Oct 2026", html: "Started as Graduate Research Assistant, GWU ECE." },
-    { date: "Oct 2026", html: "Learning to Act on Permission History submitted to ACL Rolling Review." },
-    { date: "Jun 2026", html: "Started as Research Assistant with Cantay Caliskan, Rochester." }
+    { date: "Oct 2026", html: "Joined the optical-computing group (PACT) as a graduate researcher." },
+    { date: "Oct 2026", html: '<a href="p/paper-permission-history.html">Learning to Act on Permission History</a> submitted to ACL Rolling Review.' },
+    { date: "Jun 2026", html: "Began remote visual-diplomacy fieldwork with Rochester's data science group." }
   ],
 
   person: {
@@ -34,7 +34,7 @@ window.SITE = {
       "I am an MS student in <a href=\"https://datasci.columbian.gwu.edu/\">Data Science at George Washington University</a> and a Graduate Research Assistant in <a href=\"https://ece.engineering.gwu.edu/\">Electrical and Computer Engineering</a>. Previously, I completed my BS in Physics at <a href=\"https://www.physik.lmu.de/en/\">LMU Munich</a>, where my undergraduate thesis focused on Higgs boson reconstruction as part of the <a href=\"https://opendata.atlas.cern/\">CERN ATLAS Open Data</a> project.",
       "<strong>My research models how political crises shift regimes and how public information moves before markets reprice, using conflict event data, diplomatic video, and prediction markets.</strong>",
       "With Professor <a href=\"https://physics.columbian.gwu.edu/neil-johnson\">Neil F. Johnson</a> at GWU, I study the <a href=\"p/paper-power-laws.html\">statistical physics of political conflict</a> across 9,453 UCDP Israel-Palestine events, showing that whether the 2023-2025 fatality tail appears flatter or steeper reverses sign depending on how the minimum-fatality cutoff is chosen.",
-      "With Professor <a href=\"https://www.hajim.rochester.edu/dsc/people/faculty/caliskan-cantay/index.html\">Cantay Caliskan</a> at the University of Rochester, I built a 4,200-video, 1,750-leader multimodal archive for <a href=\"p/paper-seeing-diplomacy.html\">Seeing Diplomacy</a> (accepted at SPSA 2027), testing whether leaders' facial affect and body language on camera carry systematic information about interstate relations that official transcripts miss.",
+      "With Professor <a href=\"https://www.hajim.rochester.edu/dsc/people/faculty/caliskan-cantay/index.html\">Cantay Caliskan</a> at the University of Rochester, I built a 4,200+-video, 1,750-leader archive for <a href=\"p/paper-seeing-diplomacy.html\">Seeing Diplomacy</a> (accepted at SPSA 2027), coding 3,382 meetings to test whether leaders' facial affect and body language on camera carry systematic information about interstate relations that official transcripts miss.",
       "I independently built <a href=\"p/paper-signalos.html\">SignalOS</a>, an auditable news-driven hazard model tested against Polymarket across eight U.S.-Iran contracts: it tied the market overall (Brier 0.073 vs. 0.072), yet removing all news barely moved the score (0.074), showing that the calendar drove more of the forecast than the headlines.",
       "Outside political systems, I work with Professors <a href=\"https://ece.engineering.gwu.edu/guru-prasadh-v-venkataramani\">Guru Venkataramani</a> and <a href=\"https://ece.engineering.gwu.edu/suresh-subramaniam\">Suresh Subramaniam</a> on <a href=\"p/paper-meshalign.html\">photonic computing architectures</a> (<a href=\"https://arxiv.org/abs/2612.24764\">arXiv:2612.24764</a>, cutting reconfiguration latency and energy by 78% in 16-driver simulations) and study how <a href=\"p/paper-permission-history.html\">permission history</a> shapes language-model agent reliability (submitted to ACL Rolling Review).",
       "<span class=\"fo-phd\">I am applying to PhD programs for Fall 2027 and plan to continue studying complex systems through physics and computation.</span>"
@@ -329,7 +329,7 @@ window.SITE = {
     atlas: { aff: "LMU Munich, ATLAS Open Data", code: "https://github.com/ilgazkuscu/CERN-THESIS", status: "Completed November 2024.", img: ["img/projects/atlas-diphoton.png", "Diphoton invariant mass spectrum with signal plus background fit", "Diphoton invariant-mass spectrum from ATLAS Open Data (13 TeV, 10 fb$^{-1}$) after photon identification, transverse-momentum, isolation and pseudorapidity cuts, with a fourth-order polynomial background and a signal-plus-background fit at $m_H = 125$ GeV. The lower panel shows data minus background."] }
   },
   paperOrder: ["seeing-diplomacy", "pact", "signalos", null, "conflict-power-laws"],
-  portfolioOrder: ["signalos", "atlas", "portwatch", "imf-geopulse", "oasis", "gdp-nowcast", "applyos"],
+  portfolioOrder: ["atlas", "portwatch", "imf-geopulse", "oasis", "gdp-nowcast"],
 
   publications: [
     {

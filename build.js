@@ -16,7 +16,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const byId = Object.fromEntries(S.projects.map((p) => [p.id, p]));
 const paperIds = new Set(S.publications.map((p) => p.project).filter(Boolean));
-const portfolio = S.projects.filter((p) => !paperIds.has(p.id)).sort((a, b) => (S.portfolioOrder || []).indexOf(a.id) - (S.portfolioOrder || []).indexOf(b.id));
+const portfolio = (S.portfolioOrder || []).map((id) => byId[id]).filter((p) => p && !paperIds.has(p.id));
 if (S.paperOrder) S.publications.sort((a, b) => S.paperOrder.indexOf(a.project) - S.paperOrder.indexOf(b.project));
 const art = (id, h = 300) => (T[id] ? T[id](h) : T["imf-geopulse"](h));
 const logoImg = (p, base) => `<picture><source srcset="${base || ""}${esc(p.logo.replace(/\.(png|jpg)$/, ".webp"))}" type="image/webp"><img class="cover-full" src="${base || ""}${esc(p.logo)}" alt="${esc(p.badge || p.title)}" loading="lazy" style="${p.logoFit ? `object-fit:${p.logoFit};padding:${p.logoPad ?? "8%"};` : ""}${p.logoBg ? `background:${p.logoBg};` : ""}${p.logoPos ? `object-position:${p.logoPos};` : ""}"></picture>`;
@@ -180,26 +180,25 @@ function folio(base, active, title, main) {
       <p class="fo-more">More projects and code on <a href="${esc(p.links.github)}">GitHub</a>.</p>
 
     </article>`;
-  const cvMain = `    <header class="fo-head"><h1>cv</h1></header>
+  const cvMain = `    <header class="fo-head fo-cv-head">
+      <h1>cv</h1>
+      <a class="fo-pdf-ico" href="${base}${esc(p.links.cv)}" target="_blank" rel="noopener noreferrer" aria-label="Download CV (PDF)" title="Download CV (PDF)"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg></a>
+    </header>
+    <p class="fo-desc fo-cv-sub">Last updated December 2026. <a href="${base}${esc(p.links.cv)}" target="_blank" rel="noopener noreferrer" data-cv>Download PDF</a></p>
     <article>
-      <p><a class="fo-btn" href="${base}${esc(p.links.cv)}" data-cv>Download CV (PDF)</a></p>
-      <h3 class="fo-sub" id="section-education">Education</h3>
-      <table class="fo-cv">${S.education.map((e) => row(e.when, e.degree, e.org, e.text)).join("")}</table>
-      <h3 class="fo-sub" id="section-experience">Experience</h3>
-      <table class="fo-cv">${S.experience.map((e) => row(e.when, e.role, e.org, e.text, e.project)).join("")}</table>
-      <h3 class="fo-sub" id="section-community">Community</h3>
-      <table class="fo-cv">${(S.community || []).filter((x) => x.tag).map((x) => `<tr><th scope="row">${esc(x.tag)}</th><td><span class="fo-cv-title">${esc(x.name)}</span><br><span class="fo-cv-text">${esc(x.text)}${x.link ? ` <a href="${base}${esc(x.link[1])}">${esc(x.link[0])}</a>` : ""}</span></td></tr>`).join("")}</table>
-
-      <h3 class="fo-sub" id="section-about">About</h3>
-      ${p.aboutLines.map((t) => `<p>${t}</p>`).join("")}
+      <div class="fo-cv-frame">
+        <iframe src="${base}${esc(p.links.cv)}#view=FitH" title="Ilgaz Kuscu CV" width="100%" height="1140">
+          <p>Your browser does not display embedded PDFs. <a href="${base}${esc(p.links.cv)}">Download CV (PDF)</a>.</p>
+        </iframe>
+      </div>
     </article>`;
   const nfMain = `    <header class="fo-head"><h1>page not found</h1></header>
     <article>
       <p>The page you opened does not exist or has moved.</p>
       <p class="fo-links"><a class="fo-btn" href="${base}index.html">About</a><a class="fo-btn" href="${base}index.html#section-papers">Publications</a><a class="fo-btn" href="${base}p/projects.html">Projects</a><a class="fo-btn" href="${base}p/cv.html">CV</a></p>
     </article>`;
-  const inner = { about: homeMain, projects: projMain, cv: cvMain, notfound: nfMain }[active];
-  const pagePath = { about: "", projects: "p/projects.html", cv: "p/cv.html" }[active];
+  const inner = main || { about: homeMain, projects: projMain, cv: cvMain, notfound: nfMain }[active];
+  const pagePath = { about: "", projects: "p/projects.html", blog: "p/blog.html", cv: "p/cv.html" }[active];
   const canon = pagePath === undefined ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE_URL}${pagePath}">`;
   const ld = active === "about" ? `\n  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: p.name, url: SITE_URL, image: SITE_URL + "img/ilgaz-profile.jpg", affiliation: { "@type": "CollegeOrUniversity", name: "The George Washington University" }, alumniOf: { "@type": "CollegeOrUniversity", name: "LMU Munich" }, sameAs: [p.links.github, p.links.linkedin, p.links.orcid, p.links.scholar, p.links.semanticscholar] })}</script>` : "";
   return `<!DOCTYPE html>
@@ -316,7 +315,7 @@ function detail(p) {
   <meta name="author" content="Ilgaz Kuscu">
   <meta property="og:title" content="${esc(p.title)} | Ilgaz Kuscu">
   <meta property="og:description" content="${esc(D.cover.text)}">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c1515'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306900c'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="../css/deck.css">
   <script defer src="/js/v.js"></script>
@@ -920,19 +919,16 @@ function readPosts() {
 const fmtDate = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? `${["January","February","March","April","May","June","July","August","September","October","November","December"][+m[2] - 1]} ${+m[3]}, ${m[1]}` : (d || ""); };
 const BLOG_CSS = `<style>.bl-list{list-style:none;margin:0;padding:0}.bl-list li{padding:22px 0;border-bottom:1px solid var(--ax-hair)}.bl-list li:first-child{border-top:1px solid var(--ax-hair)}.bl-date{display:block;font-size:14px;color:var(--ax-muted);margin-bottom:4px}.bl-list a{font-size:21px;font-weight:500;color:var(--ax-ink);text-decoration:none}.bl-list a:hover{color:var(--ax-link)}.bl-kind{margin-left:10px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ax-link)}.bl-wip{display:inline-block;margin-left:10px;padding:2px 8px;border-radius:4px;background:#fce8e6;color:#c5221f;font-size:12.5px;font-weight:500;letter-spacing:.01em;vertical-align:3px}.bl-wipline{text-align:center;margin:0 0 6px}.bl-wipline .bl-wip{margin-left:0}.bl-sum{margin:6px 0 0;color:#333}.bl-post{font-size:17px;line-height:1.75}.bl-post p{margin:0 0 20px}.bl-post h2{font-size:22px;font-weight:700;margin:34px 0 14px}.bl-post h3{font-size:19px;font-weight:700;margin:28px 0 12px}.bl-post ul,.bl-post ol{margin:0 0 20px;padding-left:24px}.bl-post li{margin-bottom:6px}.bl-post blockquote{margin:0 0 20px;padding:2px 0 2px 18px;border-left:3px solid var(--ax-hair);color:#444}.bl-post blockquote p{margin:0}.bl-post a{color:var(--ax-link)}.bl-post code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:#f4f4f2;padding:1px 5px;border-radius:3px}.bl-back{margin-top:44px;padding-top:18px;border-top:1px solid var(--ax-hair)}.bl-back a{color:var(--ax-link);text-decoration:none}</style>`;
 function blogIndexPage(entries) {
-  return `${axHead({ title: "Blog", desc: "Notes and ideas by Ilgaz Kuscu.", file: "blog.html", authors: ["Ilgaz Kuscu"], extraHead: BLOG_CSS })}
-<body>
-  ${axChrome({ back: ["Home", "../index.html"] })}
-  <main class="ax-main">
-    <p class="ax-license">Notes and ideas by Ilgaz Kuscu.</p>
-    <h1 class="ax-title">Blog</h1>
-    <ul class="bl-list">
-      ${entries.map((e) => `<li><span class="bl-date">${esc(fmtDate(e.date))}</span><a href="${esc(e.href)}">${esc(e.title)}</a>${e.status === "draft" ? `<span class="bl-wip">In progress</span>` : ""}${e.kind ? `<span class="bl-kind">${esc(e.kind)}</span>` : ""}${e.summary ? `<p class="bl-sum">${esc(e.summary)}</p>` : ""}</li>`).join("\n      ")}
-    </ul>
-  </main>
-</body>
-</html>
-`;
+  const blogMain = `    <header class="fo-head">
+      <h1>blog</h1>
+      <p class="fo-desc">Notes and analyses by Ilgaz Kuscu.</p>
+    </header>
+    <article>
+      <ul class="fo-blog">
+        ${entries.map((e) => `<li><span class="fo-blog-date">${esc(fmtDate(e.date))}</span><a class="fo-blog-title" href="${esc(e.href)}">${esc(e.title)}</a>${e.status === "draft" ? `<span class="fo-new">In progress</span>` : ""}${e.kind ? `<span class="fo-blog-kind">${esc(e.kind)}</span>` : ""}${e.summary ? `<p class="fo-blog-sum">${esc(e.summary)}</p>` : ""}</li>`).join("\n        ")}
+      </ul>
+    </article>`;
+  return folio("../", "blog", "Blog, Ilgaz Kuscu", blogMain);
 }
 function blogPostPage(post) {
   return `${axHead({ title: post.title, desc: post.summary || post.title, file: post.href, authors: ["Ilgaz Kuscu"], date: post.date, extraHead: BLOG_CSS + (post.status === "draft" ? '<meta name="robots" content="noindex">' : "") })}
