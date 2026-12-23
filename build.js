@@ -9,8 +9,8 @@ const S = window.SITE, T = window.THUMBS;
 // Feature switches from content.js. A switch that is missing counts as on.
 const SW = Object.assign({ headliner: true, bioHighlights: true, blogNavBadge: true, blogDrafts: true }, S.switches || {});
 const HL = SW.headliner ? S.headliner : null;
-// Emoji: the device's own flag. fonts/flag-fr.woff2 (Twemoji, CC BY 4.0) covers Windows, which has no flag emoji.
-const FLAG_FR = ` <span class="fo-flag" role="img" aria-label="Flag of France">\u{1F1EB}\u{1F1F7}</span>`;
+// Flag of France from Twemoji, the emoji set Twitter uses (CC BY 4.0). Inline SVG, so every device shows the same flag.
+const FLAG_FR = ` <svg class="fo-flag" width="18" height="13" viewBox="0 5 36 26" role="img" aria-label="Flag of France"><path fill="#ED2939" d="M36 27a4 4 0 0 1-4 4h-8V5h8a4 4 0 0 1 4 4v18z"/><path fill="#002495" d="M4 5a4 4 0 0 0-4 4v18a4 4 0 0 0 4 4h8V5H4z"/><path fill="#EEE" d="M12 5h12v26H12z"/></svg>`;
 const bioHtml = (t) => (SW.bioHighlights ? t : t.replace(/<\/?mark>/g, ""));
 const SITE_URL = "https://ilgazkuscu.github.io/";
 

@@ -134,8 +134,7 @@ th{width:20%;font-weight:700;white-space:nowrap}
 .fo-top-tag{padding:1px 7px;border-radius:3px;background:rgba(255,255,255,.55);border:1px solid rgba(6,144,12,.5);color:#05720a;backdrop-filter:blur(4px);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .fo-top-date{font-weight:500}
 .fo-top-text{overflow:hidden;text-overflow:ellipsis;color:#000;font-weight:500;text-decoration:underline;text-decoration-color:var(--fo-theme);text-underline-offset:3px}
-@font-face{font-family:"Flag FR";src:url(../fonts/flag-fr.woff2) format("woff2");unicode-range:U+1F1EB,U+1F1F7}
-.fo-flag{display:inline-block;text-decoration:none;font-family:"Apple Color Emoji","Noto Color Emoji","Flag FR",sans-serif;font-size:1.15em;line-height:1}
+.fo-flag{display:inline-block;width:1.25em;height:.9em;vertical-align:-.08em}
 .has-top{padding-top:91px}
 .has-top .fo-nav{top:34px}
 .has-top .fo-head{margin:1.5rem 0 1.3rem}
