@@ -35,7 +35,7 @@ window.SITE = {
       "I built a 4,200+-video archive of 1,750 world leaders with Prof. <a href=\"https://www.hajim.rochester.edu/dsc/people/faculty/caliskan-cantay/index.html\">Cantay Caliskan</a> for <a href=\"p/paper-seeing-diplomacy.html\">Seeing Diplomacy</a> (SPSA 2027), testing what leaders' on-camera behavior reveals beyond transcripts.",
       "I independently built a political news-reading system (<a href=\"p/paper-signalos.html\">SignalOS</a>), introducing a novel hazard-rate approach that outperformed live Polymarket traders and points to a promising future direction for news-driven forecasting.",
       "On <a href=\"p/paper-meshalign.html\">MeshAlign</a> (<a href=\"https://arxiv.org/abs/2612.24764\">arXiv:2612.24764</a>) with Profs. <a href=\"https://ece.engineering.gwu.edu/guru-prasadh-v-venkataramani\">Guru Venkataramani</a> and <a href=\"https://ece.engineering.gwu.edu/suresh-subramaniam\">Suresh Subramaniam</a>, we cut optical AI chip reprogramming time and energy by 78% in simulations.",
-      "On LLM agents, studying <a href=\"p/paper-permission-history.html\">permission history</a> showed that models often got misled by wording because they relied on the latest message instead of updated rules (submitted, ACL Rolling Review).",
+      "On <a href=\"p/paper-permission-history.html\">permission history</a>, LLM agents often followed the latest message, not the updated rules (ACL ARR, under review).",
       "<span class=\"fo-phd\">Applying to Fall 2027 PhD programs to study complex systems through physics and computation.</span>"
     ],
     bioEnd: [
