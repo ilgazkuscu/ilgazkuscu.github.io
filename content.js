@@ -14,20 +14,18 @@ window.SITE = {
 
   // News table on the home page, newest first. html may contain links.
   newsItems: [
-    { date: "Dec 2026", html: 'New preprint on arXiv: <a href="https://arxiv.org/abs/2612.24764">Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions</a>.' },
+    { date: "Dec 2026", html: 'Preprint on arXiv: <a href="https://arxiv.org/abs/2612.24764">Reducing Photonic Accelerator Reprogramming by Aligning Consecutive Matrix Decompositions</a>.' },
     { date: "Dec 2026", html: '<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788838">Faces of Diplomacy</a>, the Seeing Diplomacy corpus of filmed U.S. presidential meetings (with Cantay Caliskan), is on SSRN.' },
     { date: "Dec 2026", html: 'Selected (1 of 3 students) for the Spring 2027 GWU capstone with the International Monetary Fund (<a href="p/project-imf-geopulse.html">IMF GeoPulse</a>), measuring economic exposure to conflict at 1 km resolution.' },
-    { date: "Dec 2026", html: 'DataPol Club: <a href="p/datapol-france.html">is France heading for another May 1968?</a>' },
-    { date: "Dec 2026", html: 'The <a href="p/paper-signalos.html">SignalOS working paper</a> is online.' },
-    { date: "Oct 2026", html: "Joined the optical-computing group (PACT) as a graduate researcher." },
-    { date: "Oct 2026", html: '<a href="p/paper-permission-history.html">Learning to Act on Permission History</a> submitted to ACL Rolling Review.' },
-    { date: "Jun 2026", html: "Began remote visual-diplomacy fieldwork with Rochester's data science group." }
+    { date: "Dec 2026", html: 'Published GWU DataPol Club\'s first crisis analysis: <a href="p/datapol-france.html">France protests vs. May 1968</a>.' },
+    { date: "Dec 2026", html: 'Released the <a href="p/paper-signalos.html">SignalOS working paper</a> and interactive Polymarket benchmark.' },
+    { date: "Oct 2026", html: '<a href="p/paper-permission-history.html">Learning to Act on Permission History</a> submitted to ACL Rolling Review.' }
   ],
 
   person: {
     name: "Ilgaz Kuscu",
     goesBy: "John",
-    headline: "MS Data Science candidate, The George Washington University",
+    headline: "MS Data Science, The George Washington University",
     headline2: "BS Physics, LMU Munich | CERN ATLAS Open Data",
     // Home page bio: paragraphs before and after the research interests. html allowed.
     bio: [
@@ -36,11 +34,11 @@ window.SITE = {
       "With Prof. <a href=\"https://physics.columbian.gwu.edu/neil-johnson\">Neil F. Johnson</a>, I study the <a href=\"p/paper-power-laws.html\">statistical physics of conflict</a> across 9,453 UCDP Israel-Palestine events, showing that the 2023-2025 fatality tail reverses sign depending on the minimum-fatality cutoff.",
       "With Prof. <a href=\"https://www.hajim.rochester.edu/dsc/people/faculty/caliskan-cantay/index.html\">Cantay Caliskan</a> (Rochester), I built a 4,200+-video, 1,750-leader archive for <a href=\"p/paper-seeing-diplomacy.html\">Seeing Diplomacy</a> (SPSA 2027), coding 3,382 meetings to test what leaders' on-camera behavior reveals beyond transcripts.",
       "I independently built <a href=\"p/paper-signalos.html\">SignalOS</a>, a news-driven hazard model tested against Polymarket across eight U.S.-Iran contracts: it tied the market (Brier 0.073 vs. 0.072), yet removing all news barely moved the score (0.074), showing the calendar drove more than the headlines.",
-      "In photonic computing, I work with Profs. <a href=\"https://ece.engineering.gwu.edu/guru-prasadh-v-venkataramani\">Guru Venkataramani</a> and <a href=\"https://ece.engineering.gwu.edu/suresh-subramaniam\">Suresh Subramaniam</a> on <a href=\"p/paper-meshalign.html\">optical AI chips</a> (<a href=\"https://arxiv.org/abs/2612.24764\">arXiv:2612.24764</a>, cutting reprogramming latency and energy by 78% in 16-driver simulations). In LLM theory, I study how <a href=\"p/paper-permission-history.html\">permission history</a> governs rule generalization versus surface cues across multi-turn conversations (submitted to ACL Rolling Review).",
+      "In photonic computing, I work with Profs. <a href=\"https://ece.engineering.gwu.edu/guru-prasadh-v-venkataramani\">Guru Venkataramani</a> and <a href=\"https://ece.engineering.gwu.edu/suresh-subramaniam\">Suresh Subramaniam</a> on <a href=\"p/paper-meshalign.html\">optical AI chips</a> (<a href=\"https://arxiv.org/abs/2612.24764\">arXiv:2612.24764</a>, cutting reprogramming latency and energy by 78% in 16-driver simulations). In LLM theory, I study how <a href=\"p/paper-permission-history.html\">permission history</a> tests whether models follow rules or surface cues across conversations (submitted to ACL Rolling Review).",
       "<span class=\"fo-phd\">Applying to Fall 2027 PhD programs to study complex systems through physics and computation.</span>"
     ],
     bioEnd: [
-      'Feel free to reach out to discuss any of my research. <a href="mailto:ilgazkuscu@gmail.com">ilgazkuscu@gmail.com</a> · <a href="files/Ilgaz_Kuscu_CV.pdf" data-cv>CV</a>'
+      'Contact: <a href="mailto:ilgazkuscu@gmail.com">ilgazkuscu@gmail.com</a> · <a href="files/Ilgaz_Kuscu_CV.pdf" data-cv>CV</a>'
     ],
     // About block on the CV page.
     aboutLines: [

@@ -207,13 +207,13 @@ function folio(base, active, title, main) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
-  <meta name="description" content="Ilgaz (John) Kuscu. MS Data Science candidate at The George Washington University. Papers and research on diplomacy, conflict and markets.">
+  <meta name="description" content="Ilgaz (John) Kuscu. MS Data Science at The George Washington University. Research on political crises, optical AI chips, and LLM agents.">
   <meta name="author" content="Ilgaz Kuscu">
   ${canon}
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306900c'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23fff' font-family='Arial'%3EIK%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Ilgaz Kuscu">
-  <meta property="og:description" content="MS Data Science candidate at The George Washington University. Papers and research on diplomacy, conflict and markets.">
+  <meta property="og:description" content="MS Data Science at The George Washington University. Research on political crises, optical AI chips, and LLM agents.">
   <meta property="og:url" content="${SITE_URL}${pagePath || ""}">
   <meta property="og:image" content="https://ilgazkuscu.github.io/img/ilgaz-profile.jpg">
   <meta name="twitter:card" content="summary">${ld}
