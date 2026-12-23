@@ -327,7 +327,7 @@ window.SITE = {
     applyos: { aff: "Independent project", code: "", status: "Piloting with first users at GW." },
     atlas: { aff: "LMU Munich, ATLAS Open Data", code: "https://github.com/ilgazkuscu/CERN-THESIS", status: "Completed November 2024.", img: ["img/projects/atlas-diphoton.png", "Diphoton invariant mass spectrum with signal plus background fit", "Diphoton invariant-mass spectrum from ATLAS Open Data (13 TeV, 10 fb$^{-1}$) after photon identification, transverse-momentum, isolation and pseudorapidity cuts, with a fourth-order polynomial background and a signal-plus-background fit at $m_H = 125$ GeV. The lower panel shows data minus background."] }
   },
-  paperOrder: ["seeing-diplomacy", "pact", "signalos", null, "conflict-power-laws"],
+  paperOrder: ["seeing-diplomacy", "faces-of-diplomacy", "pact", "signalos", null, "conflict-power-laws"],
   portfolioOrder: ["atlas", "portwatch", "imf-geopulse", "oasis", "gdp-nowcast"],
 
   publications: [
@@ -346,10 +346,21 @@ window.SITE = {
       authors: ["Cantay Caliskan", "Ilgaz Kuscu"],
       title: "Seeing Diplomacy: Measuring American Presidential Behavior in 3,500 Bilateral Meeting Videos",
       venue: "Southern Political Science Association (SPSA) Annual Meeting", date: "2027",
-      status: "Accepted for presentation", links: [["SSRN", "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788838"]], thumb: "seeing-diplomacy", venueLogo: "img/logos/spsa.png", cover: "img/papers/sd-reagan-hussein.jpg",
+      status: "Accepted for presentation", links: [], thumb: "seeing-diplomacy", venueLogo: "img/logos/spsa.png", cover: "img/papers/sd-reagan-hussein.jpg",
       line: "A computer-vision dataset built from these meetings, with 35,000+ reference photos of 1,750 world leaders.",
       abstract: "Treats presidential diplomatic video as behavioral data. A multimodal framework combining face recognition, facial emotion analysis, speech transcription and multimodal LLMs measures affect, distance, body language, hierarchy and signals of cooperation and tension, and tests whether they track the state of bilateral relations beyond what leaders say.",
       project: "seeing-diplomacy"
+    },
+    {
+      kind: "Research paper",
+      authors: ["Cantay Caliskan", "Ilgaz Kuscu"],
+      title: "Faces of Diplomacy: A Corpus of Filmed Meetings between American Presidents and Foreign Leaders",
+      venue: "SSRN 7788838", date: "2026",
+      doi: "10.2139/ssrn.7788838",
+      status: "Preprint", badge: "SSRN", noPage: true,
+      links: [["SSRN", "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788838"], ["DOI", "https://doi.org/10.2139/ssrn.7788838"]],
+      line: "", abstract: "",
+      project: "faces-of-diplomacy"
     },
     {
       kind: "Submitted manuscript",

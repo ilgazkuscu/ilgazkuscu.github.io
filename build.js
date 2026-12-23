@@ -968,11 +968,11 @@ for (const p of S.projects) fs.writeFileSync(`p/${p.id}.html`, detail(p));
 // ---------- p/project-<id>.html: arXiv-style project page ----------
 for (const p of portfolio) fs.writeFileSync(`p/project-${p.id}.html`, projectPage(p));
 // A project that became a paper keeps its old project URL as a redirect to the paper page.
-for (const pub of S.publications) {
+for (const pub of S.publications.filter((x) => !x.noPage)) {
   const f = `p/project-${pub.project}.html`;
   if (pub.project && fs.existsSync(f)) { const to = `paper-${S.paperPages[pub.project].pid}.html`; fs.writeFileSync(f, `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>${esc(pub.title)}</title><link rel="canonical" href="https://ilgazkuscu.github.io/p/${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><a href="${to}">${esc(pub.title)}</a></body></html>\n`); }
 }
-for (const pub of S.publications) fs.writeFileSync(`p/paper-${S.paperPages[pub.project || "permission-history"].pid}.html`, paperPage(pub));
+for (const pub of S.publications.filter((x) => !x.noPage)) fs.writeFileSync(`p/paper-${S.paperPages[pub.project || "permission-history"].pid}.html`, paperPage(pub));
 // Unlinked project pages that duplicate a paper page redirect to it, so search visitors land on the current version.
 for (const [from, pub] of [["conflict-power-laws", "paper-power-laws"], ["paper-polytropos", "paper-meshalign"]]) fs.writeFileSync(`p/${from}.html`, `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Ilgaz Kuscu</title><link rel="canonical" href="https://ilgazkuscu.github.io/p/${pub}.html"><meta http-equiv="refresh" content="0; url=${pub}.html"></head><body><a href="${pub}.html">Continue to the paper</a></body></html>\n`);
 // ---------- sitemap.xml, robots.txt, 404.html ----------
