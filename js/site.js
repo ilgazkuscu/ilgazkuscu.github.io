@@ -62,4 +62,30 @@
       a.href = "mailto:ilgazkuscu@gmail.com?subject=CV%20request"; a.textContent = "Request CV";
     });
   });
+
+  // Highlight "publications" nav link when viewing #section-papers on the home page.
+  var papersEl = document.getElementById("section-papers");
+  var navAbout = document.querySelector('.fo-nav a[href="index.html"]');
+  var navPubs = document.querySelector('.fo-nav a[href="index.html#section-papers"]');
+  if (papersEl && navAbout && navPubs) {
+    function syncNav() {
+      var rect = papersEl.getBoundingClientRect();
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      var onPubs = (location.hash === "#section-papers" && rect.top < window.innerHeight * 0.7) || rect.top <= 160 || atBottom;
+      navAbout.classList.toggle("active", !onPubs);
+      navPubs.classList.toggle("active", onPubs);
+    }
+    navPubs.addEventListener("click", function () {
+      navAbout.classList.remove("active");
+      navPubs.classList.add("active");
+      setTimeout(syncNav, 60);
+    });
+    navAbout.addEventListener("click", function () {
+      navPubs.classList.remove("active");
+      navAbout.classList.add("active");
+    });
+    window.addEventListener("hashchange", syncNav);
+    window.addEventListener("scroll", syncNav, { passive: true });
+    syncNav();
+  }
 })();

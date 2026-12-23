@@ -136,6 +136,7 @@ th{width:20%;font-weight:700;white-space:nowrap}
 .fo-top-text{overflow:hidden;text-overflow:ellipsis;color:#000;font-weight:500;text-decoration:underline;text-decoration-color:var(--fo-theme);text-underline-offset:3px}
 .has-top{padding-top:91px}
 .has-top .fo-nav{top:34px}
+.has-top .fo-head{margin:1.5rem 0 1.3rem}
 html:has(.has-top){scroll-padding-top:106px}
 @media (max-width:575px){.fo-top{font-size:.78rem;gap:.4rem}.fo-top-date{display:none}}
 @media print{.fo-top{display:none}}

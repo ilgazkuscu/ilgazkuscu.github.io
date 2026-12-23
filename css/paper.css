@@ -176,6 +176,8 @@ table.ax-tab{margin:0 auto;border-collapse:collapse;font-family:var(--ax-serif);
 .ax-bar{height:auto;min-height:56px;padding:6px max(15px,calc((100% - 900px)/2));background:#fff;color:#000;border-bottom:1px solid rgba(0,0,0,.1);font-family:Roboto,"Fira Sans","Segoe UI",Arial,sans-serif;font-weight:400;font-size:16px;flex-wrap:wrap}
 .ax-bar a,.ax-bar button{color:#000}
 .ax-bar a:hover,.ax-bar button:hover{color:#06900c;text-decoration:none}
+.ax-bar a.active{font-weight:700;color:#06900c}
+.ax-new{margin-left:5px;padding:1px 6px;border-radius:3px;background:#fce8e6;color:#c5221f;font-size:11px;font-weight:500;vertical-align:2px}
 .ax-home{font-weight:500}
 .ax-nav{gap:18px;flex-wrap:wrap}
 @media (max-width:600px){.ax-bar{font-size:14.5px}.ax-nav{gap:12px}}

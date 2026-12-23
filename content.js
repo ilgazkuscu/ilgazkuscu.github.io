@@ -7,7 +7,7 @@ window.SITE = {
   // Nothing was deleted: set a value to true to bring that feature back.
   //   headliner: the fixed bar at the top.   bioHighlights: the <mark> highlights in the bio.
   //   blogNavBadge: the "new" tag on the blog menu item.   blogDrafts: draft posts listed on the blog page.
-  switches: { headliner: false, bioHighlights: false, blogNavBadge: false, blogDrafts: false },
+  switches: { headliner: true, bioHighlights: false, blogNavBadge: true, blogDrafts: false },
 
   // Fixed headline bar at the top of the site. Shown when switches.headliner is true.
   headliner: { tag: "New", date: "Dec 2026", text: "DataPol Club: is France heading for another May 1968?", href: "p/datapol-france.html" },
@@ -803,5 +803,5 @@ window.SITE.datapol = {
 
 // Blog entries that live elsewhere on the site. Markdown posts go in posts/.
 window.SITE.blogLinks = [
-  { date: "2026-12-15", title: "France Protests: Why This Is Not May 1968", kind: "DataPol analysis", summary: "Two members of GWU DataPol Club compare the 2026 protests in France with May 1968.", href: "datapol-france.html" }
+  { date: "2026-12-02", title: "France Protests: Why This Is Not May 1968", kind: "DataPol analysis", summary: "Two members of GWU DataPol Club compare the 2026 protests in France with May 1968.", href: "datapol-france.html" }
 ];

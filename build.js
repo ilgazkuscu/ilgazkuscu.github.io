@@ -69,7 +69,7 @@ function blogIsNew() {
   let dates = (S.blogLinks || []).map((x) => x.date || "");
   if (fs.existsSync("posts")) dates = dates.concat(fs.readdirSync("posts").filter((f) => /^\d{4}-\d{2}-\d{2}-.*\.md$/.test(f)).map((f) => f.slice(0, 10)));
   const newest = dates.sort().pop();
-  return !!newest && (Date.now() - new Date(newest).getTime()) < 30 * 864e5;
+  return !!newest && (Date.now() - new Date(newest).getTime()) < 90 * 864e5;
 }
 function navbar(base) {
   const link = (h, t) => `<li class="nav-item"><a class="nav-link" href="${base ? base + "index.html" : ""}#${h}">${t}</a></li>`;
@@ -432,7 +432,7 @@ function axHead(o) {
 function axChrome(o) {
   const li = (t) => `<li><a href="#${t[2]}"><span class="n">${esc(t[0])}</span>${esc(t[1])}</a>${t[3] && t[3].length ? `<ol>${t[3].map(li).join("")}</ol>` : ""}</li>`;
   const menu = [["../index.html", "about"], ["../index.html#section-papers", "publications"], ["projects.html", "projects"], ["blog.html", "blog"], ["cv.html", "cv"]];
-  return `<header class="ax-bar"><a class="ax-home" href="../index.html">Ilgaz Kuscu</a><nav class="ax-nav">${o.toc ? `<button id="ax-toc-btn" type="button" aria-controls="ax-toc">Contents</button>` : ""}${(o.links || []).map((k) => `<a href="${esc(k[1])}">${esc(k[0])}</a>`).join("")}${menu.map((k) => `<a href="${k[0]}">${k[1]}</a>`).join("")}</nav></header>
+  return `<header class="ax-bar"><a class="ax-home" href="../index.html">Ilgaz Kuscu</a><nav class="ax-nav">${o.toc ? `<button id="ax-toc-btn" type="button" aria-controls="ax-toc">Contents</button>` : ""}${(o.links || []).map((k) => `<a href="${esc(k[1])}">${esc(k[0])}</a>`).join("")}${menu.map((k) => `<a href="${k[0]}"${k[1] === o.active ? ' class="active"' : ""}>${k[1]}${k[1] === "blog" && blogIsNew() ? '<span class="ax-new">new</span>' : ""}</a>`).join("")}</nav></header>
   ${o.toc ? `<nav id="ax-toc" class="ax-toc" aria-label="Contents"><h2>Contents</h2><ol>${o.toc.map(li).join("")}</ol></nav>` : ""}`;
 }
 
@@ -478,7 +478,7 @@ function powerLawsPaperPage(pub, P) {
   <link rel="stylesheet" href="../css/power-laws.css">
   <style>:root{--pl-sans:var(--ax-sans)}.pl-module{margin:0 0 30px}.pl-mod-head h3{font-family:var(--ax-sans)}.pl-play-btn,.pl-play-btn.ghost{background:#fff!important;color:#000!important;border:1px solid #333!important;border-radius:2px!important;font-family:var(--ax-sans)!important;font-weight:400!important}.pl-play-btn:hover{background:#f0f0f0!important}.pl-scrubber{accent-color:#2a2a2a}.pl-ro-val,.pl-kv-list strong{font-family:var(--ax-serif)}</style>` })}
 <body>
-  ${axChrome({ toc, back: ["All papers", "../index.html#section-papers"] })}
+  ${axChrome({ toc, active: "publications", back: ["All papers", "../index.html#section-papers"] })}
   <main class="ax-main">
     ${axFront({ license: esc(P.badge || "Working paper"), title: pub.title, aff: P.aff, links: `<a id="pl-explorer-btn" href="#pl-explorer-msg">Interactive explorer (committee access)</a><button id="pl-manifest-btn" type="button" aria-expanded="false" aria-controls="pl-manifest-box">Export manifest</button>`, absLabel: P.absLabel || "Abstract", abstract: mdCode(P.abstract) })}
     <p id="pl-explorer-msg" class="pl-explorer-msg" hidden>The interactive explorer is password-protected. For access, write to ilgazkuscu@gmail.com.</p>
@@ -674,7 +674,7 @@ function signalosPaperPage(pub, P) {
   const links = `<a class="ax-screen" href="#so-fig">Interactive Figure 1</a>${P.pdf ? `<a class="ax-screen" href="../${esc(P.pdf)}">PDF</a>` : ""}<a href="${esc(P.code)}">Code</a><a class="ax-screen" href="#S8">Cite</a><a class="ax-print" href="${SITE_URL}p/paper-${P.pid}.html">Web version with the interactive figure</a>`;
   return `${axHead({ scholar: true, title: pub.title, desc: pub.line, file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors, date: "2026/12", pdf: P.pdf })}
 <body>
-  ${axChrome({ toc, back: ["All papers", "../index.html#section-papers"] })}
+  ${axChrome({ toc, active: "publications", back: ["All papers", "../index.html#section-papers"] })}
   <main class="ax-main">
     ${axFront({ license: esc(P.license), title: pub.title, aff: P.aff, links, abstract: mdCode(P.abstract), keywords: P.keywords })}
 
@@ -819,7 +819,7 @@ function paperPage(pub) {
   const links = [P.pdf ? `<a href="${esc(P.pdf)}">PDF</a>` : "", ...(pub.links || []).map((k) => `<a href="${esc(k[1])}">${esc(k[0])}</a>`)].filter(Boolean).join("");
   return `${axHead({ scholar: true, title: pub.title, desc: (P.abstract || pub.line || pub.title).slice(0, 240), file: `paper-${P.pid}.html`, image: axImage(pub), authors: pub.authors })}
 <body>
-  ${axChrome({ toc, back: ["All papers", "../index.html#section-papers"] })}
+  ${axChrome({ toc, active: "publications", back: ["All papers", "../index.html#section-papers"] })}
   <main class="ax-main">
     ${axFront({ license: axStatus(pub, P), title: pub.title, aff: P.aff, links, absLabel: P.absLabel || "Abstract", abstract: P.abstract ? esc(P.abstract) : `<i>${esc(P.absNote || "")}</i>` })}
     ${figs.map((f, j) => axFig(j + 1, f[0], esc(f[1]))).join("")}
@@ -843,7 +843,7 @@ function projectPage(p) {
   const links = [M.code ? `<a href="${esc(M.code)}">Code</a>` : ""].filter(Boolean).join("");
   return `${axHead({ title: p.title, desc: p.summary, file: `project-${p.id}.html`, image: M.img ? M.img[0] : p.logo, authors: ["Ilgaz Kuscu"] })}
 <body>
-  ${axChrome({ toc, back: ["All projects", "../index.html#section-portfolio"] })}
+  ${axChrome({ toc, active: "projects", back: ["All projects", "../index.html#section-portfolio"] })}
   <main class="ax-main">
     ${axFront({ license: esc([p.category, M.status].filter(Boolean).join(". ")), title: p.title, aff: [["Ilgaz Kuscu", M.aff || ""]], links, abstract: esc(abs || p.summary) })}
     ${M.img ? axFig(1, `<img class="ax-photo" src="../${esc(M.img[0])}" alt="${esc(M.img[1])}" loading="lazy">`, esc(M.img[2])) : ""}
@@ -862,7 +862,7 @@ function datapolPage(A) {
   const src = `<ul>${A.sources.map((x) => x[2] === "h" ? `</ul><p><strong>${esc(x[0])}</strong></p><ul>` : `<li>${x[1] ? `<a href="${esc(x[1])}">${esc(x[0])}</a>` : esc(x[0])}</li>`).join("")}</ul>`;
   return `${axHead({ title: A.title, desc: A.summary, file: "datapol-france.html", image: "img/papers/fr-count.svg", authors: ["Ilgaz Kuscu"] })}
 <body>
-  ${axChrome({ toc, back: ["About", "../index.html#section-about"] })}
+  ${axChrome({ toc, active: "blog", back: ["About", "../index.html#section-about"] })}
   <main class="ax-main">
     ${axFront({ license: esc(A.license), title: A.title, aff: A.authors, links: "", abstract: esc(A.summary) })}
     ${A.sections.map((s, i) => axSec(String(i + 1), `S${i + 1}`, esc(s[0]), `<p>${esc(s[1])}</p>${s[2] ? fig(s[2]) : ""}`)).join("\n    ")}
@@ -933,7 +933,7 @@ function blogIndexPage(entries) {
 function blogPostPage(post) {
   return `${axHead({ title: post.title, desc: post.summary || post.title, file: post.href, authors: ["Ilgaz Kuscu"], date: post.date, extraHead: BLOG_CSS + (post.status === "draft" ? '<meta name="robots" content="noindex">' : "") })}
 <body>
-  ${axChrome({ back: ["Blog", "blog.html"] })}
+  ${axChrome({ active: "blog", back: ["Blog", "blog.html"] })}
   <main class="ax-main">
     <p class="ax-license">${esc(fmtDate(post.date))} · Ilgaz Kuscu</p>
     ${post.status === "draft" ? `<p class="bl-wipline"><span class="bl-wip">In progress</span></p>` : ""}
