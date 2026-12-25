@@ -30,10 +30,10 @@ window.SITE = {
     // Home page bio: paragraphs before and after the research interests. html allowed.
     bio: [
       "I am an MS <a href=\"https://datasci.columbian.gwu.edu/\">Data Science</a> student and Graduate Research Assistant in <a href=\"https://ece.engineering.gwu.edu/\">ECE</a> at George Washington University. I hold a Physics BS from <a href=\"https://www.physik.lmu.de/en/\">LMU Munich</a>, where I reconstructed Higgs bosons on <a href=\"https://opendata.atlas.cern/\">CERN ATLAS Open Data</a>.",
-      "<strong>Driven by wide-ranging curiosity and the pursuit of ground truth, my research spans political crises, market prices, and AI.</strong>",
+      "<strong>In pursuit of ground truth, my research spans political crises, market prices, and AI.</strong>",
       "With Prof. <a href=\"https://physics.columbian.gwu.edu/neil-johnson\">Neil F. Johnson</a>, I study <a href=\"p/paper-power-laws.html\">9,453 UCDP Israel-Palestine conflict events</a>, showing that whether 2023-2025 violence appears more or less severe shifts with the minimum death count included.",
       "I built a 4,200+-video archive of 1,750 world leaders with Prof. <a href=\"https://www.hajim.rochester.edu/dsc/people/faculty/caliskan-cantay/index.html\">Cantay Caliskan</a> for <a href=\"p/paper-seeing-diplomacy.html\">Seeing Diplomacy</a> (SPSA 2027), testing what leaders' on-camera behavior reveals beyond transcripts.",
-      "I independently built a political news-reading system (<a href=\"p/paper-signalos.html\">SignalOS</a>), introducing a novel hazard-rate approach that outperformed live Polymarket traders and points to a promising future direction for news-driven forecasting.",
+      "I built a political news-reading system (<a href=\"p/paper-signalos.html\">SignalOS</a>), introducing a hazard-rate approach that outperformed live Polymarket traders.",
       "On <a href=\"p/paper-meshalign.html\">MeshAlign</a> (<a href=\"https://arxiv.org/abs/2612.24764\">arXiv:2612.24764</a>) with Profs. <a href=\"https://ece.engineering.gwu.edu/guru-prasadh-v-venkataramani\">Guru Venkataramani</a> and <a href=\"https://ece.engineering.gwu.edu/suresh-subramaniam\">Suresh Subramaniam</a>, we cut optical AI chip reprogramming time and energy by 78% in simulations.",
       "On <a href=\"p/paper-permission-history.html\">permission history</a>, LLM agents often followed the latest message, not the updated rules (ACL).",
       "<span class=\"fo-phd\">Applying to Fall 2027 PhD programs to study complex systems through physics and computation.</span>"
@@ -327,7 +327,7 @@ window.SITE = {
     applyos: { aff: "Independent project", code: "", status: "Piloting with first users at GW." },
     atlas: { aff: "LMU Munich, ATLAS Open Data", code: "https://github.com/ilgazkuscu/CERN-THESIS", status: "Completed November 2024.", img: ["img/projects/atlas-diphoton.png", "Diphoton invariant mass spectrum with signal plus background fit", "Diphoton invariant-mass spectrum from ATLAS Open Data (13 TeV, 10 fb$^{-1}$) after photon identification, transverse-momentum, isolation and pseudorapidity cuts, with a fourth-order polynomial background and a signal-plus-background fit at $m_H = 125$ GeV. The lower panel shows data minus background."] }
   },
-  paperOrder: ["seeing-diplomacy", "faces-of-diplomacy", "pact", "signalos", null, "conflict-power-laws"],
+  paperOrder: ["seeing-diplomacy", "emotional-displays", "faces-of-diplomacy", "pact", "signalos", null, "conflict-power-laws"],
   portfolioOrder: ["atlas", "portwatch", "imf-geopulse", "oasis", "gdp-nowcast"],
 
   publications: [
@@ -350,6 +350,17 @@ window.SITE = {
       line: "A computer-vision dataset built from these meetings, with 35,000+ reference photos of 1,750 world leaders.",
       abstract: "Treats presidential diplomatic video as behavioral data. A multimodal framework combining face recognition, facial emotion analysis, speech transcription and multimodal LLMs measures affect, distance, body language, hierarchy and signals of cooperation and tension, and tests whether they track the state of bilateral relations beyond what leaders say.",
       project: "seeing-diplomacy"
+    },
+    {
+      kind: "Research paper",
+      authors: ["Cantay Caliskan", "Ilgaz Kuscu"],
+      title: "Emotional Displays and Bilateral Relations: Evidence from 920 Filmed Meetings of American Presidents",
+      venue: "SSRN 7798638", date: "2026",
+      doi: "10.2139/ssrn.7798638",
+      status: "Preprint", badge: "SSRN", noPage: true,
+      links: [["SSRN", "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7798638"], ["DOI", "https://doi.org/10.2139/ssrn.7798638"]],
+      line: "", abstract: "",
+      project: "emotional-displays"
     },
     {
       kind: "Research paper",
